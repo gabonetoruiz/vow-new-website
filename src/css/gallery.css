@@ -1,82 +1,58 @@
-/* Gallery: filter chips and the infinite, draggable photo stage. */
+/* Gallery: rows of expanding photo panels and the full-screen viewer.
+   Layout adapted from the "ExpandableGallery" React component Gabriel shared (21st.dev). */
 
-.g-filters{margin-bottom:clamp(20px,3vw,32px)}
-.section:has(.g-stage){padding-bottom:0}
+.xg{display:grid;gap:8px}
+.xg-row{display:flex;gap:8px;height:clamp(240px,32vw,420px);list-style:none}
+.xg-item{flex:1 1 0;min-width:0;transition:flex-grow .7s var(--ease)}
+.xg-item a{position:relative;isolation:isolate;display:block;height:100%;overflow:hidden;border-radius:14px;background:var(--midnight);-webkit-tap-highlight-color:transparent}
+.xg-item img{display:block;width:100%;height:100%;object-fit:cover}
+.xg-item.is-in img{transition:transform 1.2s var(--ease)}
+/* a veil over every photo that lifts from the one being looked at */
+.xg-item a::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--ink);opacity:.34;transition:opacity .5s var(--ease)}
+.xg-item a:focus-visible{outline:2px solid var(--ice);outline-offset:-4px}
 
-/* ---------- stage ---------- */
-.g-stage{position:relative;isolation:isolate;overflow:hidden;width:100%;height:clamp(520px,80svh,880px);
-  background:var(--ink);border-block:1px solid var(--rule);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
-  perspective:1300px;perspective-origin:50% 50%;outline-offset:-3px}
-.g-stage.is-down{cursor:grabbing}
-.g-stage.is-open{cursor:default}
-/* Cursor spotlight + edge vignette */
-.g-stage::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
-  background:radial-gradient(520px circle at var(--sx,50%) var(--sy,50%),rgba(149,164,255,.16),transparent 70%)}
-.g-stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
-  box-shadow:inset 0 0 120px 40px var(--ink)}
-.g-world{position:absolute;inset:0;transform-style:preserve-3d}
-
-.g-card{position:absolute;left:0;top:0;overflow:hidden;border-radius:14px;background:var(--midnight);
-  border:1px solid var(--rule);will-change:transform;backface-visibility:hidden;contain:layout paint}
-.g-card img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
-/* Cards far from the cursor sit under a veil; the veil lifts near the pointer */
-.g-card::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:var(--veil,.5);pointer-events:none}
-.g-card.is-hidden{visibility:hidden}
-
-.g-hint{position:absolute;left:20px;bottom:18px;z-index:4;display:flex;align-items:center;gap:10px;margin:0;
-  padding:9px 14px;border-radius:999px;border:1px solid var(--rule);background:rgba(15,10,78,.7);
-  font:500 12px/1 var(--font-body);letter-spacing:.04em;color:var(--mist);
-  pointer-events:none;transition:opacity .5s var(--ease)}
-.g-hint-dot{width:6px;height:6px;border-radius:50%;background:var(--iris)}
-.g-stage.has-moved .g-hint{opacity:0}
-
-/* Arrow buttons */
-.g-pan{position:absolute;right:16px;bottom:16px;z-index:4;display:flex;gap:8px}
-.g-pan button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(207,224,255,.32);
-  background:rgba(15,10,78,.75);color:var(--paper);cursor:pointer;transition:background-color .2s,border-color .2s}
-.g-pan button:active{background:var(--royal)}
-.g-pan svg{width:20px;height:20px}
-.g-stage.is-open .g-pan{display:none}
-@media (hover:hover){.g-pan button:hover{border-color:var(--ice);background:var(--royal)}}
-
-/* Touch screens: an up or down swipe scrolls the page, so the canvas never traps the reader. A sideways swipe
-   moves the photos, and the arrow buttons move them up and down. */
-@media (pointer:coarse){
-  .g-stage{touch-action:pan-y pinch-zoom;height:clamp(420px,68svh,880px)}
+/* the open panel: keyboard focus, then the pointer */
+.xg-row:has(a:focus-visible) .xg-item{flex-grow:.5}
+.xg-row .xg-item:has(a:focus-visible){flex-grow:2}
+.xg-item a:focus-visible::before{opacity:0}
+@media (hover:hover){
+  .xg-row:hover .xg-item{flex-grow:.5}
+  .xg-row .xg-item:hover{flex-grow:2}
+  .xg-item a:hover::before{opacity:0}
+  .xg-item a:hover img{transform:scale(1.04)}
 }
+@media (hover:none){.xg-item a::before{opacity:.12}}
 
-/* ---------- focused photo ---------- */
-.g-focus{position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:20px;cursor:zoom-out;
-  background:rgba(11,7,60,.84);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .35s var(--ease)}
-.g-focus[hidden]{display:none}
-.g-focus.is-in{opacity:1}
-.g-focus-close{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
-  border:1px solid rgba(207,224,255,.32);background:rgba(15,10,78,.6);color:var(--paper);cursor:pointer}
-.g-focus-close .icon{width:20px;height:20px;stroke-width:1.75}
-@media (hover:hover){.g-focus-close:hover{border-color:var(--ice);background:rgba(207,224,255,.14)}}
-.g-focus-tilt{display:flex;flex-direction:column;align-items:stretch;gap:16px;transform-style:preserve-3d;will-change:transform;
-  transition:transform .18s ease-out}
-.g-focus-img{display:block;flex:none;border-radius:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.85);
-  border:1px solid var(--rule);transform-origin:center}
-.g-focus-cap{width:100%;margin:0;font:400 14px/1.6 var(--font-body);color:var(--mist);min-height:5.6em}
-.g-focus-cap p{margin:0}
-.g-t{color:var(--paper);font:600 clamp(18px,2vw,22px)/1.25 var(--font-display);letter-spacing:-.01em}
-.g-m{color:var(--iris);font-size:13px;margin:2px 0 8px!important}
-.g-focus-cap .is-typing::after{content:"▍";margin-left:2px;color:var(--ice);animation:gBlink 1s steps(2) infinite}
-@keyframes gBlink{50%{opacity:0}}
-
-/* No-JS fallback */
-.g-static{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding-top:12px}
-.g-static figure{margin:0}
-.g-static img{display:block;width:100%;height:auto;border-radius:var(--r-tile)}
-.g-static figcaption{padding:8px 2px;color:var(--faint);font-size:14px}
+/* ---------- viewer ---------- */
+.xg-view{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--paper);overflow:hidden;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
+.xg-view[open]{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:16px;padding:0 24px}
+.xg-view::backdrop{background:transparent}
+.xg-shade{position:absolute;inset:0;z-index:-1;background:rgba(9,6,52,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.xg-view figure{grid-area:1/2;display:grid;justify-items:center;gap:20px;margin:0;min-width:0}
+.xg-view figure img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);border-radius:14px;box-shadow:0 40px 90px -36px rgba(0,0,0,.9);user-select:none;-webkit-user-drag:none}
+.xg-view figcaption{min-height:22px;text-align:center}
+.xg-count{color:var(--iris);font-size:14px;font-variant-numeric:tabular-nums}
+.xg-btn{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid rgba(207,224,255,.32);background:rgba(15,10,78,.7);color:var(--paper);cursor:pointer;transition:background-color .25s,border-color .25s,transform .15s}
+.xg-btn .icon{width:22px;height:22px;stroke-width:1.75}
+.xg-btn:active{transform:scale(.95)}
+@media (hover:hover){.xg-btn:hover{border-color:var(--ice);background:var(--royal)}}
+.xg-close{position:absolute;top:max(18px,env(safe-area-inset-top));right:24px;z-index:1}
+.xg-prev{grid-area:1/1}
+.xg-next{grid-area:1/3}
 
 @media (max-width:600px){
-  .g-hint{left:12px;top:12px;bottom:auto;font-size:11px}
-  .g-pan{right:12px;bottom:12px}
-  .g-focus{padding:14px}
+  /* phones: one photo per line */
+  .xg-row{display:grid;gap:8px;height:auto}
+  .xg-item a{height:auto;aspect-ratio:4/3}
+  .xg-item a::before{opacity:0}
+  /* arrows move under the photo, within reach of the thumb */
+  .xg-view[open]{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;column-gap:14px;padding:76px 12px max(24px,env(safe-area-inset-bottom))}
+  .xg-view figure{grid-area:1/1/2/3}
+  .xg-view figure img{max-height:calc(100vh - 260px);max-height:calc(100dvh - 260px)}
+  .xg-prev{grid-area:2/1;justify-self:end}
+  .xg-next{grid-area:2/2;justify-self:start}
+  .xg-close{right:12px}
 }
 @media (prefers-reduced-motion:reduce){
-  .g-focus,.g-focus-tilt,.g-hint{transition:none}
-  .g-focus-cap .is-typing::after{animation:none}
+  .xg-item,.xg-item img,.xg-item a::before,.xg-btn{transition:none!important}
 }

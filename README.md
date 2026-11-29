@@ -88,12 +88,23 @@ Every page carries `<meta name="robots" content="noindex, nofollow">` (in `layou
 
 - Press items come from the current vow.app press page. Confirm usage rights for the thumbnails.
 - Sector, FAQ and other page copy is draft text written from the existing site content.
-- Gallery photos are real event photos supplied by the client (an infinite draggable canvas, `src/js/gallery.js`). Captions come only from visible signage; sector tags are editable in `gallery.json`. Confirm usage rights before the repo or site goes public beyond review.
+- Gallery photos are real event photos supplied by the client (rows of four expanding panels with a full-screen viewer, `src/js/gallery.js`; add one in `gallery.json`, with `focus` to choose what stays visible when cropped). Captions come only from visible signage; sector tags in `gallery.json` only decide which sector pages link to the gallery. Confirm usage rights before the repo or site goes public beyond review.
 - The Team USA demo link.
 
 ## Link previews and icons
 - Share image: `src/assets/img/og-image.jpg` (1200×630). Icons: `src/assets/favicon-48.png`, `icon-192.png`, `apple-touch-icon.png`. All are wired in `layouts/base.njk`.
 - `url` in `src/_data/site.json` builds the absolute share-image and page URLs. Change it when the site moves to its real domain.
+
+## Style standards
+Patterns are defined once and applied everywhere. Check them when adding or changing a page, at desktop, tablet and phone widths.
+
+- **Page spacing:** the space under the header is `--page-gap` (`css/inner.css`) on sector and inner pages; inner pages repeat it after the title and subtitle, Contact keeps its own header on purpose. Measure to the top of the letters, not to the text box.
+- **Between sections of a sector page:** one larger gap, the same everywhere (`.sector-hero ~ .section` in `css/inner.css`). Other pages are not affected.
+- **Alignment:** headings are left-aligned; blocks share their left and right edges (see the footer).
+- **Cards:** one style, that of the Clients page (hairline border, `--r-tile` corners, faint gradient).
+- **Spacing inside cards:** the gap between title and text equals the bottom padding.
+- **Home section headings:** eyebrow without dot, then a two-line `h2`.
+- **Icons:** see below.
 
 ## Icons
 All icons come from HugeIcons (free Stroke Rounded set, MIT; notice in `THIRD_PARTY_NOTICES.md`). Do not draw or paste SVG icons by hand: use `{% icon "Name" %}` in templates, or put the name in the data file (`"icon": "Calendar03"`). Names are listed on hugeicons.com, without the `Icon` suffix; an unknown name stops the build. Weight and size live in `css/components.css`. The one exception is the arrow of select fields, inlined in `css/contact.css`. The VOW logo, client logos and the ecosystem figures are artwork, not icons.

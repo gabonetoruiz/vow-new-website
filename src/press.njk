@@ -8,7 +8,8 @@ motion: [reveal, hover, cta]
 ---
 {#- Heading and intro as on the current vow.app press page -#}
 {#- Entries marked "sample" in press.json are never shown. With no real entries the page holds only the media contact. #}
-{%- set articles = press.items | rejectattr("sample") %}
+{#- Newest first, whatever the order in the data file #}
+{%- set articles = press.items | rejectattr("sample") | sort(true, false, "date") %}
 {%- set heroKicker = "Press" %}
 {%- set heroTitle = "Latest News & Insights from VOW" if articles.length else "Press" %}
 {%- set heroLede = "Stay updated on industry trends, product updates, success stories, and expert guides that power the future of event and guest experience technology." if articles.length else "How to reach the VOW team for media inquiries." %}
@@ -25,7 +26,7 @@ motion: [reveal, hover, cta]
         </div>
         <div>
           <p class="press-meta"><span class="press-outlet">{{ item.outlet }}</span> <time datetime="{{ item.date }}">{{ item.date | dateLong }}</time></p>
-          <h2 class="press-title"><a href="{{ item.url }}" rel="noopener">{{ item.title }}</a></h2>
+          <h2 class="press-title"><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}<span class="sr-only"> (opens in a new tab)</span></a></h2>
         </div>
         <span class="press-go" aria-hidden="true">{% icon "ArrowUpRight01" %}{% icon "ArrowUpRight01" %}</span>
       </li>
