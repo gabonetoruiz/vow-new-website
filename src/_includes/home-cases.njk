@@ -1,0 +1,28 @@
+{#- Shown when _data/proof.json has "caseStudies": true #}
+<!-- Case studies reel -->
+<section class="section cases" id="cases" aria-labelledby="cases-title" style="padding-top:0">
+  <div class="wrap head">
+    <h2 class="h2" id="cases-title">Case Studies</h2>
+    <div class="arrows">
+      <button type="button" aria-label="Previous case study" data-dir="-1" aria-controls="reel">{% icon "ArrowLeft01" %}</button>
+      <button type="button" aria-label="Next case study" data-dir="1" aria-controls="reel">{% icon "ArrowRight01" %}</button>
+    </div>
+  </div>
+  <div class="reel" id="reel" role="region" tabindex="0" aria-label="Case studies, scrollable">
+    <article class="case feature">
+      <div class="field"><img src="/assets/img/case-team-usa.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
+      <div class="info">
+        <h3>Team USA × VOW</h3>
+        <p>An interactive concept for event operations and guest experiences.</p>
+        <!-- TODO: replace with the live demo URL -->
+        <div class="case-links">
+          <a href="/case-studies/team-usa/" class="link">Read the Case Study {% icon "ArrowUpRight01" %}</a>
+          <a href="/contact/#demo" class="link">Request the Demo {% icon "ArrowUpRight01" %}</a>
+        </div>
+      </div>
+    </article>
+    <article class="case soon"><div class="field"><img src="/assets/img/case-entertainment.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"><span class="badge">Coming soon</span></div><div class="info"><h3>Media &amp; Entertainment</h3><p>A case study from the world of premieres, upfronts and award shows.</p></div></article>
+    <article class="case soon"><div class="field"><img src="/assets/img/case-philanthropy.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"><span class="badge">Coming soon</span></div><div class="info"><h3>Philanthropy &amp; Nonprofits</h3><p>A case study from the world of galas and donor events.</p></div></article>
+  </div>
+</section>
+

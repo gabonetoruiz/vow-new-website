@@ -1,10 +1,14 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
+import icon from "./lib/icon.js";
 
 export default function (eleventyConfig) {
   // Write root-absolute URLs in templates ("/gallery/", "/assets/img/x.jpg"). This plugin prefixes them with
   // the site's path prefix at build time, so the same source works on GitHub Pages (/vow-new-website/) and
   // on a custom domain (/). Set the prefix with the PATH_PREFIX environment variable.
   eleventyConfig.addPlugin(HtmlBasePlugin);
+
+  // {% icon "Calendar03", "extra-class" %}: every icon on the site, from HugeIcons (see lib/icon.js)
+  eleventyConfig.addShortcode("icon", icon);
 
   // Files copied as-is into the built site
   eleventyConfig.addPassthroughCopy({

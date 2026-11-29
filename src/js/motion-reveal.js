@@ -9,7 +9,7 @@
      Desktop gets longer travel plus two light scrubbed effects; mobile keeps it short and cheap. */
   const REVEAL = [
     '.segments li',
-    '.persp h2', '.persp .lede', '.outcomes li',
+    '.reality .intro > *', '.reality-cards li',
     '.products .head > *', '.prod',
     '.services .head > *', '.tile',
     '.sectors .intro > *', '.sector',

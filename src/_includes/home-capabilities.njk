@@ -1,0 +1,36 @@
+<section class="section capab" id="capabilities" aria-labelledby="capab-title">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <p class="eyebrow">PLATFORM CAPABILITIES</p>
+      <h2 class="h2" id="capab-title"><span>Everything you need.</span> <span>Working together in real-time.</span></h2>
+    </div>
+    <ul class="promises">
+      {%- for p in capabilities.promises %}
+      <li class="glow" data-reveal>{% icon p.icon %}<h3>{{ p.title }}</h3><p>{{ p.text }}</p></li>
+      {%- endfor %}
+    </ul>
+    {#- Descriptions are in the page and open without JavaScript; js/capabilities.js folds them, one open at a time #}
+    <div class="cap-cols" data-capabilities>
+      {%- for column in capabilities.columns %}
+      {%- set c = loop.index %}
+      <ul>
+        {%- for item in column %}
+        <li class="cap glow">
+          <h3><button type="button" aria-expanded="true" aria-controls="cap-{{ c }}-{{ loop.index }}">
+            {% icon item.icon, "cap-icon" %}
+            <span class="cap-name">{{ item.title }}{% if item.soon %}<span class="cap-soon">Coming soon</span>{% endif %}</span>
+            {% icon "ArrowDown01", "cap-chevron" %}
+          </button></h3>
+          <div class="cap-panel" id="cap-{{ c }}-{{ loop.index }}"><div><p>{{ item.text }}</p></div></div>
+        </li>
+        {%- endfor %}
+      </ul>
+      {%- endfor %}
+    </div>
+    <div class="cap-close" data-reveal>
+      <h3>Bring your entire ecosystem together.</h3>
+      <p>Your people. Your processes. Your platforms.</p>
+      <a href="/contact/#demo" class="btn btn-primary">Meet VOW</a>
+    </div>
+  </div>
+</section>

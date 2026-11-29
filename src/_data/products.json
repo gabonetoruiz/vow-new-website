@@ -1,0 +1,48 @@
+[
+  {
+    "key": "pro",
+    "name": "PRO",
+    "for": "For the people making it happen.",
+    "text": "Manage all your events and everything that lives within them, with unlimited stakeholders in one real-time environment. Plan, personalize, collaborate, and execute with confidence.",
+    "features": [
+      "Guests, groups & hosts",
+      "Invitations & communications",
+      "Inventory, seating & access",
+      "Collaboration & live operations"
+    ],
+    "bg": "/assets/img/product-pro.jpg",
+    "image": "/assets/img/product/pro-dashboard",
+    "imageW": 1400,
+    "imageH": 821,
+    "alt": "VOW PRO on a laptop: an event seating map beside a guest list with seat assignments"
+  },
+  {
+    "key": "go",
+    "name": "GO",
+    "for": "For the people experiencing it.",
+    "text": "Deliver branded, highly personalized, intuitive end-to-end experiences from first touch to departure and beyond, on web or through our mobile guest-facing app.",
+    "features": [
+      "Personalized guest journeys",
+      "Event details & itineraries",
+      "Digital passes & credentials",
+      "Live updates & guest support"
+    ],
+    "bg": "/assets/img/product-go.jpg",
+    "image": "/assets/img/product/go-access-pass",
+    "imageW": 900,
+    "imageH": 1153,
+    "alt": "VOW GO on two phones: a guest’s event home screen and a digital access pass with a QR code"
+  },
+  {
+    "key": "host",
+    "name": "HOST",
+    "for": "For the people bringing people together.",
+    "text": "Empower hosts, partners and relationship owners to manage their guests, groups, allocations and entitlements. Everything and everyone stays in sync across the event and organizers.",
+    "features": [
+      "Dedicated host access",
+      "Guest & group management",
+      "Allocations & live visibility"
+    ],
+    "icon": "UserGroup"
+  }
+]

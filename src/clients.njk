@@ -23,6 +23,8 @@ motion: [reveal, hover, cta]
   </div>
 </section>
 
+{#- Shown when _data/proof.json has "testimonial": true #}
+{%- if proof.testimonial %}
 <section class="section tight flush-top" aria-label="What a client says">
   <div class="wrap">
     <div class="testimonial" data-reveal>
@@ -30,5 +32,6 @@ motion: [reveal, hover, cta]
     </div>
   </div>
 </section>
+{%- endif %}
 
 {% include "cta.njk" %}

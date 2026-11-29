@@ -35,7 +35,7 @@
 .g-pan button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(207,224,255,.32);
   background:rgba(15,10,78,.75);color:var(--paper);cursor:pointer;transition:background-color .2s,border-color .2s}
 .g-pan button:active{background:var(--royal)}
-.g-pan svg{width:16px;height:16px}
+.g-pan svg{width:20px;height:20px}
 .g-stage.is-open .g-pan{display:none}
 @media (hover:hover){.g-pan button:hover{border-color:var(--ice);background:var(--royal)}}
 
@@ -52,7 +52,7 @@
 .g-focus.is-in{opacity:1}
 .g-focus-close{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
   border:1px solid rgba(207,224,255,.32);background:rgba(15,10,78,.6);color:var(--paper);cursor:pointer}
-.g-focus-close svg{width:16px;height:16px}
+.g-focus-close .icon{width:20px;height:20px;stroke-width:1.75}
 @media (hover:hover){.g-focus-close:hover{border-color:var(--ice);background:rgba(207,224,255,.14)}}
 .g-focus-tilt{display:flex;flex-direction:column;align-items:stretch;gap:16px;transform-style:preserve-3d;will-change:transform;
   transition:transform .18s ease-out}

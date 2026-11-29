@@ -44,7 +44,8 @@ src/
 | Press items | `src/_data/press.json` (`date`, `outlet`, `title`, `url`, `image`; thumbnails in `src/assets/img/press/`; newest first) |
 | Team bios | `src/_data/team.json` (page currently unpublished: `unpublished/team.njk`) |
 | An ecosystem diagram | `src/_data/ecosystem.json` (key `home`, or a sector slug to end that sector page with it) |
-| The testimonial | `src/_data/testimonial.json` (used on the home and Clients pages) |
+| The testimonial and case studies | Hidden for now. `src/_data/proof.json` turns each back on (home, Clients and `/case-studies/` pages); text in `testimonial.json` and `caseStudies.json` |
+| Built for Your Reality, Meet VOW, Platform Capabilities, Our Commitment | `src/_data/reality.json`, `products.json`, `capabilities.json`, `commitment.json` |
 | Colours, fonts, spacing | `src/css/tokens.css` |
 
 ## Contact page
@@ -94,7 +95,12 @@ Every page carries `<meta name="robots" content="noindex, nofollow">` (in `layou
 - Share image: `src/assets/img/og-image.jpg` (1200×630). Icons: `src/assets/favicon-48.png`, `icon-192.png`, `apple-touch-icon.png`. All are wired in `layouts/base.njk`.
 - `url` in `src/_data/site.json` builds the absolute share-image and page URLs. Change it when the site moves to its real domain.
 
+## Icons
+All icons come from HugeIcons (free Stroke Rounded set, MIT; notice in `THIRD_PARTY_NOTICES.md`). Do not draw or paste SVG icons by hand: use `{% icon "Name" %}` in templates, or put the name in the data file (`"icon": "Calendar03"`). Names are listed on hugeicons.com, without the `Icon` suffix; an unknown name stops the build. Weight and size live in `css/components.css`. The one exception is the arrow of select fields, inlined in `css/contact.css`. The VOW logo, client logos and the ecosystem figures are artwork, not icons.
+
 ## Case studies
+Pages are only generated while `src/_data/proof.json` has `"caseStudies": true`. The stored home blocks are `src/_includes/home-cases.njk`, `home-testimonial.njk` and `home-services.njk` (the last one is not included anywhere).
+
 One template for every case study: `src/case-studies/case-study.njk`, styled by `src/css/case.css` and animated by `src/js/motion-case.js`.
 To add a case, add an entry to `src/_data/caseStudies.json` (see `team-usa` for every field). A page appears at `/case-studies/<slug>/`.
 Media blocks are `full` (one photo), `device` (product screen over a tinted photo) and `pair` (two photos).

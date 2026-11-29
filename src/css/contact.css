@@ -20,7 +20,7 @@
   background:linear-gradient(var(--ice),var(--ice)) left calc(100% - 8px) / 0 1px no-repeat;transition:background-size .4s var(--ease)}
 .ct-social{list-style:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 32px;margin-top:clamp(40px,6vw,88px);border-top:1px solid var(--rule);padding-top:12px}
 .ct-social a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--mist);font-size:15px;transition:color .25s}
-.ct-social svg{width:11px;height:11px}
+.ct-social svg{width:15px;height:15px;stroke-width:2}
 
 /* ---------- photo ---------- */
 .ct-photo-wrap{padding:0 clamp(10px,1.6vw,28px)}
@@ -41,7 +41,8 @@
   color:var(--paper);font:400 17px/1.4 var(--font-body);color-scheme:dark;transition:border-color .25s,box-shadow .25s}
 .field input[type="date"]{-webkit-appearance:none;appearance:none}
 .field select{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:28px;
-  background:linear-gradient(45deg,transparent 50%,var(--ice) 50%) right 10px center/6px 6px no-repeat,linear-gradient(135deg,var(--ice) 50%,transparent 50%) right 4px center/6px 6px no-repeat}
+  /* HugeIcons ArrowDown01, inline because a select cannot hold an element */
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23CFE0FF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9'/%3E%3C/svg%3E") right 2px center/18px 18px no-repeat}
 .field select option{background:var(--midnight);color:var(--paper)}
 .field select:focus,.field input:focus{outline:2px solid transparent;border-bottom-color:var(--ice);box-shadow:0 1px 0 var(--ice)}
 .ct-form fieldset{border:0;min-width:0}

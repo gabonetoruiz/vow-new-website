@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 pagination:
-  data: caseStudies
+  data: publishedCases
   size: 1
   alias: cs
 permalink: "/case-studies/{{ cs.slug }}/"
@@ -110,7 +110,7 @@ motion: [reveal, hover, case, cta]
 
   <nav class="cs-back" aria-label="More case studies">
     <div class="wrap">
-      <a class="link" href="/#cases" data-reveal><svg class="back" aria-hidden="true"><use href="#chevron"/></svg> All Case Studies</a>
+      <a class="link" href="/#cases" data-reveal>{% icon "ArrowLeft01", "back" %} All Case Studies</a>
     </div>
   </nav>
 </article>

@@ -17,7 +17,7 @@
 .nav-item{position:relative}
 .nav-link{position:relative;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;color:var(--mist);
   font:inherit;background:none;border:0;cursor:pointer;transition:color .2s}
-.nav-link svg{width:10px;height:10px;transition:transform .25s var(--ease)}
+.nav-link svg{width:16px;height:16px;transition:transform .25s var(--ease)}
 .nav-link:hover,.nav-item.is-open > .nav-link{color:var(--paper)}
 .nav-link[aria-current="page"],.nav-item.is-current > .nav-link{color:var(--paper)}
 /* Current-page marker: a short line under the link */
@@ -46,13 +46,9 @@
 .nav-toggle{display:none;position:relative;z-index:3;width:44px;height:44px;border-radius:50%;
   border:1px solid rgba(207,224,255,.32);background:rgba(15,10,78,.4);color:var(--paper);cursor:pointer;place-items:center;
   transition:background-color .2s,border-color .2s}
-.nav-toggle .bars{position:relative;display:block;width:18px;height:10px}
-.nav-toggle .bars i{position:absolute;left:0;right:0;height:1.5px;border-radius:2px;background:currentColor;
-  transition:transform .3s var(--ease)}
-.nav-toggle .bars i:first-child{top:0}
-.nav-toggle .bars i:last-child{top:8.5px}
-.nav-open .nav-toggle .bars i:first-child{transform:translateY(4.25px) rotate(45deg)}
-.nav-open .nav-toggle .bars i:last-child{transform:translateY(-4.25px) rotate(-45deg)}
+.nav-toggle .icon{grid-area:1/1;width:22px;height:22px;stroke-width:1.75;transition:opacity .2s,transform .3s var(--ease)}
+.nav-toggle .i-close,.nav-open .nav-toggle .i-open{opacity:0;transform:rotate(-90deg)}
+.nav-open .nav-toggle .i-close{opacity:1;transform:none}
 @media (hover:hover){.nav-toggle:hover{border-color:var(--ice);background:rgba(207,224,255,.12)}}
 
 /* ---------- mobile menu ---------- */

@@ -24,7 +24,7 @@ motion: [reveal, hover, contact]
     <div class="wrap">
       <ul class="ct-social" aria-label="VOW on social media" data-ct="social">
         {%- for s in contact.social %}
-        <li><a href="{{ s.url }}" rel="noopener">{{ s.label }} <svg aria-hidden="true"><use href="#arrow-ne"/></svg></a></li>
+        <li><a href="{{ s.url }}" rel="noopener">{{ s.label }} {% icon "ArrowUpRight01" %}</a></li>
         {%- endfor %}
       </ul>
     </div>
@@ -65,7 +65,7 @@ motion: [reveal, hover, contact]
           {#- Honeypot: hidden from people, filled in by simple bots #}
           <div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
           <div class="wide ct-submit">
-            <button type="submit" class="btn btn-primary"><span class="ct-spinner" aria-hidden="true"></span><span class="ct-label">Request a Demo</span> <svg aria-hidden="true"><use href="#arrow-ne"/></svg></button>
+            <button type="submit" class="btn btn-primary"><span class="ct-spinner" aria-hidden="true"></span><span class="ct-label">Request a Demo</span> {% icon "ArrowUpRight01" %}</button>
             <p class="ct-privacy">VOW uses these details to arrange your demo, and HubSpot processes them on its behalf. If you accepted cookies, your visits to this site are linked to your request. See the <a href="/privacy-policy/">Privacy Policy</a>.</p>
           </div>
           <p class="wide ct-status" id="formStatus" role="alert"></p>
@@ -73,7 +73,7 @@ motion: [reveal, hover, contact]
         <div class="ct-thanks" id="formThanks" tabindex="-1" hidden>
           <h3>Thank You for Your Interest in VOW.</h3>
           <p>One more step: choose a time for your personalized demo with VOW’s CEO.</p>
-          <a class="btn btn-primary" href="{{ contact.meetingsUrl }}" rel="noopener">Schedule Your Demo <svg aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+          <a class="btn btn-primary" href="{{ contact.meetingsUrl }}" rel="noopener">Schedule Your Demo {% icon "ArrowUpRight01" %}</a>
         </div>
         <noscript><p class="ct-privacy">The form needs JavaScript. You can also email <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>.</p></noscript>
       </div>
@@ -110,7 +110,7 @@ motion: [reveal, hover, contact]
           <div class="field wide"><label for="d-volume">Annual number of events and experiences</label><input id="d-volume" name="deck_annual_events" data-object="0-1" inputmode="numeric" required></div>
           <div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
           <div class="wide ct-submit">
-            <button type="submit" class="btn btn-primary"><span class="ct-spinner" aria-hidden="true"></span><span class="ct-label">Request a Deck</span> <svg aria-hidden="true"><use href="#arrow-ne"/></svg></button>
+            <button type="submit" class="btn btn-primary"><span class="ct-spinner" aria-hidden="true"></span><span class="ct-label">Request a Deck</span> {% icon "ArrowUpRight01" %}</button>
             <p class="ct-privacy">VOW uses these details to verify and answer your request{% if contact.hubspot.deckFormId %}, and HubSpot processes them on its behalf{% endif %}. See the <a href="/privacy-policy/">Privacy Policy</a>.</p>
           </div>
           <p class="wide ct-status" id="deckStatus" role="alert"></p>
@@ -130,7 +130,7 @@ motion: [reveal, hover, contact]
         <p data-reveal>Attending an event?<br><em>Get VOW GO for guests.</em></p>
         <ul data-reveal>
           {%- for a in contact.apps %}
-          <li><a class="btn btn-ghost" href="{{ a.url }}" rel="noopener">{{ a.label }} <svg aria-hidden="true"><use href="#arrow-ne"/></svg></a></li>
+          <li><a class="btn btn-ghost" href="{{ a.url }}" rel="noopener">{{ a.label }} {% icon "ArrowUpRight01" %}</a></li>
           {%- endfor %}
         </ul>
       </div>

@@ -1,0 +1,17 @@
+<section class="section commit" aria-labelledby="commit-title">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <p class="eyebrow">OUR COMMITMENT</p>
+      <h2 class="h2" id="commit-title"><span>Operational excellence.</span> <span>Relationship advantage.</span></h2>
+    </div>
+    <ul class="pillars">
+      {%- for p in commitment %}
+      <li data-reveal>
+        <span class="pillar-icon">{% icon p.icon %}</span>
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.text }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

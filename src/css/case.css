@@ -71,7 +71,6 @@
 .cs-caption{margin-top:18px;color:var(--faint);font-size:14px}
 
 .cs-back{padding:clamp(40px,6vw,88px) 0 clamp(28px,4vw,56px)}
-.cs-back .back{transform:rotate(90deg)}
 
 /* Hidden until GSAP reveals them, so there is no flash (the reveal module does the same for [data-reveal]) */
 @media (prefers-reduced-motion:no-preference){

@@ -23,7 +23,7 @@ motion: [reveal, hover, sector]
       </h1>
       <p class="lede">{{ sector.intro }}</p>
       <div class="ctas">
-        <a href="{{ site.connectUrl }}" class="btn btn-primary">Connect with VOW <svg aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+        <a href="{{ site.connectUrl }}" class="btn btn-primary">Connect with VOW {% icon "ArrowUpRight01" %}</a>
         {%- if galleryBySector[sector.slug] %}
         <a href="/gallery/#{{ sector.slug }}" class="btn btn-ghost">See {{ sector.name }} Photos</a>
         {%- endif %}
@@ -85,8 +85,8 @@ motion: [reveal, hover, sector]
       {%- endfor %}
     </div>
     <div class="sector-links" data-reveal>
-      {%- if sector.related %}
-      <a class="link" href="{{ sector.related.url }}">{{ sector.related.label }} <svg aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+      {%- if sector.related and (proof.caseStudies or sector.related.url != "/#cases") %}
+      <a class="link" href="{{ sector.related.url }}">{{ sector.related.label }} {% icon "ArrowUpRight01" %}</a>
       {%- endif %}
     </div>
   </div>

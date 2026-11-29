@@ -1,0 +1,22 @@
+[
+  {
+    "title": "All Your Data, Live.",
+    "text": "Guests, groups, hosts, inventory and event details. One continuously updated source of truth.",
+    "icon": "Database01"
+  },
+  {
+    "title": "Everyone, on the Same Page.",
+    "text": "Internal teams, external stakeholders and collaborators working together, with the right access and visibility.",
+    "icon": "UserGroup"
+  },
+  {
+    "title": "Every Change, Connected.",
+    "text": "Updates flow across people, data, workflows, experiences and views in real-time. No manual reconciliation.",
+    "icon": "Refresh04"
+  },
+  {
+    "title": "Every Interaction, Personalized.",
+    "text": "Tailored communications, access and experiences for each stakeholder across every journey.",
+    "icon": "Message01"
+  }
+]

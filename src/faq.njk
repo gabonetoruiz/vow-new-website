@@ -21,7 +21,7 @@ motion: [reveal, hover, cta]
         <h2 id="faq-group-{{ loop.index }}" data-reveal>{{ g.group }}</h2>
         {%- for f in g.items %}
         <details class="faq-item" id="{{ f.id }}" data-reveal>
-          <summary>{{ f.q }}<span class="plus" aria-hidden="true"></span></summary>
+          <summary>{{ f.q }}<span class="plus" aria-hidden="true">{% icon "Add01", "i-more" %}{% icon "MinusSign", "i-less" %}</span></summary>
           <div class="faq-answer"><p>{{ f.a }}</p></div>
         </details>
         {%- endfor %}

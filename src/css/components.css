@@ -1,5 +1,12 @@
 /* Shared components: testimonial quote, spotlight cards and the final call to action. Loaded on every page that uses them. */
 
+/* ---------- icons (lib/icon.js) ---------- */
+/* One drawing style for all. Small ones take a heavier line so they read like the large ones. */
+.icon{flex:none;width:24px;height:24px}
+.btn .icon,.link .icon{width:16px;height:16px;stroke-width:2}
+.press-go .icon{width:22px;height:22px;stroke-width:1.75}
+.sub-trigger .icon{width:16px;height:16px;stroke-width:2}
+
 /* ---------- testimonial ---------- */
 .quote{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end}
 .quote blockquote{grid-column:1/9;font-family:var(--font-display);font-weight:400;font-size:clamp(26px,3.2vw,44px);line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
