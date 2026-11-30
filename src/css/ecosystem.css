@@ -51,6 +51,7 @@
 
 /* closing line, then a full-width ruled row matching the home segments */
 .eco-closing{margin-top:clamp(32px,4vw,56px);text-align:center;white-space:nowrap;font-family:var(--font-display);font-weight:400;font-size:clamp(23px,3.2vw,44px);line-height:1.15;letter-spacing:-.035em}
+.eco-cta{margin-top:clamp(32px,4vw,48px);padding:0 var(--gutter);text-align:center}
 .eco-tags{margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .eco-tags ul{list-style:none;display:grid;grid-template-columns:repeat(var(--cols,5),1fr)}
 .eco-tags li{padding:26px 8px;text-align:center;font-size:clamp(15px,1.3vw,18px);color:var(--mist);letter-spacing:.02em}
