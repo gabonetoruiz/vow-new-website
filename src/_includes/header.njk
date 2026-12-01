@@ -3,8 +3,8 @@
   <div class="wrap">
     <a href="/" translate="no" class="logo" aria-label="VOW, home"{% if page.url == "/" %} aria-current="page"{% endif %} data-hero="nav"><svg viewBox="0 0 156 32" aria-hidden="true"><use href="#vow-logo"/></svg></a>
 
-    {#- Small screens only: the demo stays one tap away while the menu is closed #}
-    <a href="{{ site.connectUrl }}#demo" class="btn btn-primary nav-demo" data-hero="nav">Book DEMO</a>
+    {#- Small screens only: contact stays one tap away while the menu is closed #}
+    <a href="{{ site.connectUrl }}" class="btn btn-line nav-demo" data-hero="nav">{{ nav.ctaLabel }}</a>
 
     <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navPanel" aria-label="Open menu" data-hero="nav">
       {% icon "Menu09", "i-open" %}{% icon "Cancel01", "i-close" %}
@@ -26,7 +26,7 @@
         <li class="nav-item" style="--i:{{ loop.index }}" data-hero="nav"><a class="nav-link" href="{{ l.url }}"{% if page.url == l.url %} aria-current="page"{% endif %}>{{ l.label }}</a></li>
         {%- endfor %}
       </ul>
-      <a href="{{ site.connectUrl }}" class="btn btn-primary nav-cta"{% if page.url == site.connectUrl %} aria-current="page"{% endif %} data-hero="nav">{{ nav.ctaLabel }}</a>
+      <a href="{{ site.connectUrl }}" class="btn btn-line nav-cta"{% if page.url == site.connectUrl %} aria-current="page"{% endif %} data-hero="nav">{{ nav.ctaLabel }}</a>
     </nav>
   </div>
 </header>

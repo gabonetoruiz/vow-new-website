@@ -1,0 +1,26 @@
+/* Depth: VOW's brighter brand colours as soft gradients (Jennifer, 30/11), purple for PRO and blue to green for GO.
+   Yellow and red are left out. This file and the ambient loops below can be removed on their own. */
+:root{--violet:#6A38F5;--lavender:#A183F7;--mint:#8FE3C4}
+.products .prod.pro{--accent:#C5B2FF;background:linear-gradient(165deg,rgba(106,56,245,.42),rgba(45,31,140,.5) 55%,var(--surface));border-color:rgba(161,131,247,.45)}
+.products .prod.go{--accent:var(--mint);background:linear-gradient(165deg,rgba(45,76,215,.42),rgba(29,69,110,.5) 55%,rgba(29,69,82,.38));border-color:rgba(143,227,196,.34)}
+.prod.pro .prod-visual::before{background:var(--violet);opacity:.75}
+.prod.go .prod-visual::before{background:#2E9C8A;opacity:.6}
+.prod.pro .prod-visual::after{background:linear-gradient(180deg,rgba(15,10,78,.1) 45%,rgba(53,29,140,.92))}
+.prod.go .prod-visual::after{background:linear-gradient(180deg,rgba(15,10,78,.1) 45%,rgba(24,52,105,.92))}
+.reality,.commit{isolation:isolate}
+.reality::before,.commit::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(42% 55% at 88% 30%,rgba(106,56,245,.2),transparent 70%),radial-gradient(34% 45% at 6% 82%,rgba(45,76,215,.2),transparent 70%)}
+.reality-cards li{background:linear-gradient(160deg,rgba(106,56,245,.18),rgba(21,23,103,.18) 60%)}
+.pillar-icon{background:linear-gradient(145deg,rgba(106,56,245,.45),rgba(45,76,215,.16))}
+.cta-glow.g2{background:radial-gradient(closest-side,rgba(161,131,247,.42),rgba(106,56,245,.18) 60%,transparent 78%)}
+
+/* Loops on the home page; "Pause Motion" (js/ambient.js) and reduced motion stop them */
+@media (prefers-reduced-motion:no-preference){
+  .prod .prod-visual picture img{animation:float 7s ease-in-out infinite alternate}
+  .prod.go .prod-visual picture img{animation-delay:-3.5s}
+  .promises::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%) 150% 0/250% 100% no-repeat;animation:sheen 8s ease-in-out infinite}
+  .motion-paused .prod .prod-visual picture img,.motion-paused .promises::after{animation-play-state:paused}
+}
+@keyframes float{from{translate:0 7px}to{translate:0 -7px}}
+@keyframes sheen{0%,35%{background-position:150% 0}75%,100%{background-position:-60% 0}}

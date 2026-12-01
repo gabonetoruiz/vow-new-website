@@ -1,0 +1,6 @@
+/* Review page /header-options/ only */
+.hdr{padding-top:calc(var(--nav-h) + 32px);padding-bottom:64px;max-width:520px}
+.hdr h1{font-weight:400;margin-bottom:24px}
+.hdr h2{font-size:15px;font-weight:500;color:var(--iris);margin:28px 0 10px}
+.hdr .hdr-bar{position:relative;inset:auto;z-index:1;margin:0 calc(-1 * var(--gutter));border-block:1px solid var(--rule)}
+@media (min-width:961px){ .hdr-bar .nav-demo{display:inline-flex;margin-left:auto} .hdr-bar .nav-toggle{display:grid} .hdr-bar .btn-line{min-height:44px} }

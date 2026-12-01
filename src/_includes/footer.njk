@@ -1,24 +1,47 @@
+{#- Universal footer: tagline, three columns, social links and the legal line. Texts: _data/footer.json #}
 <footer>
   <div class="wrap">
-    <div class="foot-top">
-      <a href="/" class="logo" aria-label="VOW, home"><svg viewBox="0 0 156 32" aria-hidden="true"><use href="#vow-logo"/></svg></a>
-      <nav aria-label="Footer">
-        <ul class="foot-links">
+    <a href="/" class="logo" aria-label="VOW, home"><svg viewBox="0 0 156 32" aria-hidden="true"><use href="#vow-logo"/></svg></a>
+    <p class="foot-tag">Enterprise technology. Committed to your success.</p>
+    <div class="foot-cols">
+      <nav aria-labelledby="foot-serve">
+        <h2 id="foot-serve">Who We Serve</h2>
+        <ul>
+          {%- for s in sectors %}
+          <li><a href="/sectors/{{ s.slug }}/"{% if page.url == "/sectors/" + s.slug + "/" %} aria-current="page"{% endif %}>{{ s.name }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+      <nav aria-labelledby="foot-explore">
+        <h2 id="foot-explore">Explore VOW</h2>
+        <ul>
+          <li><a href="/#platform">Platform</a></li>
           {%- for l in nav.links %}
           <li><a href="{{ l.url }}"{% if page.url == l.url %} aria-current="page"{% endif %}>{{ l.label }}</a></li>
           {%- endfor %}
-          <li><a href="{{ site.connectUrl }}"{% if page.url == site.connectUrl %} aria-current="page"{% endif %}>Contact</a></li>
         </ul>
       </nav>
-      <ul class="foot-sectors" aria-label="Sectors">
-        {%- for s in sectors %}
-        <li><a href="/sectors/{{ s.slug }}/">{{ s.name }}</a></li>
-        {%- endfor %}
-      </ul>
+      <div class="foot-support">
+        <nav aria-labelledby="foot-help">
+          <h2 id="foot-help">Support</h2>
+          <ul>
+            <li><a href="{{ site.connectUrl }}">Contact VOW</a></li>
+            {%- for p in contact.existing %}{% if p.subject %}
+            <li><a href="mailto:{{ contact.email }}?subject={{ p.subject | urlencode }}">{{ p.title }}</a></li>
+            {%- endif %}{% endfor %}
+            <li><a href="{{ site.connectUrl }}#guests">VOW GO Guest App</a></li>
+          </ul>
+        </nav>
+        <ul class="foot-social" aria-label="VOW on social media">
+          {%- for s in contact.social %}
+          <li><a href="{{ s.url }}" rel="noopener" aria-label="VOW on {{ s.label }}">{% icon s.icon %}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
     </div>
     <div class="foot-base">
-      <span class="foot-tag">B2B2VIP</span>
-      <div class="legal"><a href="/privacy-policy/"{% if page.url == "/privacy-policy/" %} aria-current="page"{% endif %}>Privacy Policy</a><a href="/terms-of-service-vow/"{% if page.url == "/terms-of-service-vow/" %} aria-current="page"{% endif %}>Terms of Service</a><button type="button" data-cookie-settings hidden>Cookie Settings</button><button type="button" data-motion-toggle="text" hidden>Pause Motion</button><span>© 2026 VOW</span></div>
+      <p>© 2027 VOW All rights reserved</p>
+      <div class="legal"><a href="/privacy-policy/"{% if page.url == "/privacy-policy/" %} aria-current="page"{% endif %}>Privacy Policy</a><a href="/terms-of-service-vow/"{% if page.url == "/terms-of-service-vow/" %} aria-current="page"{% endif %}>Terms of Service</a><button type="button" data-cookie-settings hidden>Cookie Settings</button><button type="button" data-motion-toggle="text" hidden>Pause Motion</button></div>
     </div>
   </div>
 </footer>

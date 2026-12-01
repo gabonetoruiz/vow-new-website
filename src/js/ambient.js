@@ -13,10 +13,10 @@
   };
 
   const buttons = document.querySelectorAll('[data-motion-toggle]');
-  const hasLoops = document.querySelector('#heroCanvas, .logo-marquee, .cta, .cs-glows, .live-dot, [data-eco], [data-eco-iso]');
+  const hasLoops = document.querySelector('#heroCanvas, .logo-marquee, .cta, .cs-glows, .live-dot, [data-eco], [data-eco-iso], [data-eco-hub]');
   if (!hasLoops || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const sync = () => buttons.forEach((b) => {
+  const sync = () => (document.documentElement.classList.toggle('motion-paused', paused), buttons).forEach((b) => {
     const label = paused ? 'Play Motion' : 'Pause Motion';
     b.classList.toggle('is-paused', paused);
     if (b.dataset.motionToggle === 'icon') b.setAttribute('aria-label', label);

@@ -46,14 +46,14 @@
 
 {% include "sprite.njk" %}
 
-{% include "header.njk" %}
+{% if not bare %}{% include "header.njk" %}{% endif %}
 
 <main id="main">
 <span id="top"></span>
 {{ content | safe }}
 </main>
 
-{% include "footer.njk" %}
+{% if not bare %}{% include "footer.njk" %}{% endif %}
 
 {% include "consent.njk" %}
 

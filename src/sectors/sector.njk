@@ -8,105 +8,84 @@ permalink: "/sectors/{{ sector.slug }}/"
 eleventyComputed:
   title: "{{ sector.name }}"
   description: "{{ sector.intro }}"
-styles: [inner, ecosystem, ecosystem-iso]
-scripts: [cards, ecosystem-iso]
+styles: [inner, sector, ecosystem, ecosystem-hub]
+scripts: [cards, ecosystem-hub]
 motion: [reveal, hover, sector]
 ---
+{#- Copy: VOW_2027_All_Five_Sectors_APPROVED_FINAL.pdf (29/11), in _data/sectors.json. "shot" describes the product image
+    still to come for each card: add "image" to a card to replace its placeholder. #}
 <section class="sector-hero" aria-labelledby="sector-title">
-  <div class="wrap sector-hero-grid">
-    <div class="sector-copy">
-      <p class="eyebrow">{{ sector.kicker }}</p>
-      <h1 class="display" id="sector-title">
-        {%- for line in sector.headline %}
-        <span>{{ line }}</span>
-        {%- endfor %}
-      </h1>
-      <p class="lede">{{ sector.intro }}</p>
-      <div class="ctas">
-        <a href="{{ site.connectUrl }}" class="btn btn-primary">Connect with VOW {% icon "ArrowUpRight01" %}</a>
-        {%- if galleryBySector[sector.slug] %}
-        <a href="/gallery/" class="btn btn-ghost">See the Gallery</a>
-        {%- endif %}
-      </div>
+  <div class="wrap sector-copy">
+    <p class="kicker">{{ sector.name }}</p>
+    <h1 class="display" id="sector-title">
+      {%- for line in sector.headline %}
+      <span>{{ line }}</span>
+      {%- endfor %}
+    </h1>
+    <p class="lede">{{ sector.intro }}</p>
+    <div class="ctas">
+      <a href="{{ site.connectUrl }}" class="btn btn-primary">Contact VOW {% icon "ArrowUpRight01" %}</a>
     </div>
-
-    <div class="sector-visual">
-      <figure class="sector-frame">
-        <img src="{{ sector.image }}" alt="{{ sector.imageAlt }}" width="{{ sector.imageW }}" height="{{ sector.imageH }}" decoding="async" fetchpriority="high">
-      </figure>
-      <aside class="live-card" aria-label="{{ sector.scene.title }}">
-        <p class="live-kicker"><span class="live-dot" aria-hidden="true"></span>{{ sector.scene.label }}</p>
-        <p class="live-title">{{ sector.scene.title }}</p>
-        <ul class="live-rows">
-          {%- for row in sector.scene.rows %}
-          <li>
-            <span class="live-label">{{ row.label }}</span>
-            <span class="live-bar" aria-hidden="true"><i style="--fill:{{ row.fill }}"></i></span>
-            <span class="live-value">{{ row.value }}</span>
-          </li>
-          {%- endfor %}
-        </ul>
-      </aside>
-    </div>
+  </div>
+  <div class="wrap">
+    <figure class="sector-frame">
+      <img src="{{ sector.image }}" alt="{{ sector.imageAlt }}" width="{{ sector.imageW }}" height="{{ sector.imageH }}" decoding="async" fetchpriority="high">
+    </figure>
+    <ul class="audiences" aria-label="Who it is for">
+      {%- for a in sector.audiences %}
+      <li>{{ a }}</li>
+      {%- endfor %}
+    </ul>
   </div>
 </section>
 
-<section class="section sector-statement" aria-labelledby="statement-title">
-  <div class="wrap">
-    <p class="eyebrow" data-reveal>{{ sector.blurb }}</p>
-    <h2 class="h2" id="statement-title" data-reveal>{{ sector.statement }}</h2>
+<section class="section org" aria-labelledby="org-title">
+  <div class="wrap org-grid">
+    <div class="org-head" data-reveal>
+      <p class="kicker">Across your organization</p>
+      <h2 class="h2" id="org-title">{% for line in sector.org.title %}<span>{{ line }}</span> {% endfor %}</h2>
+    </div>
+    <ul class="org-list">
+      {%- for i in sector.org.items %}
+      <li data-reveal>{% icon i.icon %}<h3>{{ i.title }}</h3><p>{{ i.text }}</p></li>
+      {%- endfor %}
+    </ul>
   </div>
 </section>
 
-<section class="sector-figures" aria-label="One {{ sector.name }} event, in the platform">
+<section class="section action" aria-labelledby="action-title">
   <div class="wrap">
-    <ul class="figures">
-      {%- for f in sector.figures %}
-      <li data-reveal>
-        <p class="figure-num" data-count="{{ f.value }}" data-suffix="{{ f.suffix }}">{{ f.value }}{{ f.suffix }}</p>
-        <p>{{ f.label }}</p>
+    <div class="sector-head" data-reveal>
+      <p class="kicker">VOW in action</p>
+      <h2 class="h2" id="action-title">{% for line in sector.action.title %}<span>{{ line }}</span> {% endfor %}</h2>
+    </div>
+    <ul class="shots">
+      {%- for i in sector.action.items %}
+      <li class="shot glow" data-reveal>
+        <div class="shot-media">
+          {%- if i.image %}<img src="{{ i.image }}" alt="{{ i.shot }}" loading="lazy" decoding="async">{% else %}{% icon i.icon %}{% endif -%}
+        </div>
+        <div class="shot-copy"><h3>{{ i.title }}</h3><p>{{ i.text }}</p></div>
       </li>
       {%- endfor %}
     </ul>
   </div>
 </section>
 
-<section class="section sector-help" aria-labelledby="help-title">
+<section class="section value" aria-labelledby="value-title">
   <div class="wrap">
-    <div class="section-head">
-      <h2 class="h2" id="help-title" data-reveal>How VOW Helps in {{ sector.name }}</h2>
+    <div class="sector-head" data-reveal>
+      <p class="kicker">{{ sector.value.eyebrow }}</p>
+      <h2 class="h2" id="value-title">{% for line in sector.value.title %}<span>{{ line }}</span> {% endfor %}</h2>
     </div>
-    <div class="points">
-      {%- for p in sector.points %}
-      <article class="point glow" data-reveal>
-        <h3>{{ p.title }}</h3>
-        <p>{{ p.text }}</p>
-      </article>
+    <ul class="values">
+      {%- for i in sector.value.items %}
+      <li data-reveal>{% icon i.icon %}<h3>{{ i.title }}</h3><p>{{ i.text }}</p></li>
       {%- endfor %}
-    </div>
-    <div class="sector-links" data-reveal>
-      {%- if sector.related and (proof.caseStudies or sector.related.url != "/#cases") %}
-      <a class="link" href="{{ sector.related.url }}">{{ sector.related.label }} {% icon "ArrowUpRight01" %}</a>
-      {%- endif %}
-    </div>
-  </div>
-</section>
-
-<section class="section tight others" aria-labelledby="others-title">
-  <div class="wrap">
-    <h2 id="others-title" data-reveal>Other Sectors</h2>
-    <ul class="chips" data-reveal>
-      {%- for s in sectors %}{% if s.slug != sector.slug %}
-      <li><a class="chip" href="/sectors/{{ s.slug }}/">{{ s.name }}</a></li>
-      {%- endif %}{% endfor %}
     </ul>
   </div>
 </section>
 
-{#- Sectors with an entry in _data/ecosystem.json end on their ecosystem diagram #}
+{#- Each sector ends on its ecosystem diagram, which carries the closing Contact VOW button #}
 {%- set eco = ecosystem[sector.slug] %}
-{%- if eco %}
-{% include "ecosystem-iso.njk" %}
-{%- endif %}
-
-{% include "cta.njk" %}
+{% include "ecosystem-hub.njk" %}

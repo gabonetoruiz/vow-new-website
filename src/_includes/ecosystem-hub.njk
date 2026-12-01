@@ -1,0 +1,60 @@
+{#- Ecosystem: VOW at the centre and six connected pills. Set `eco` (an entry of _data/ecosystem.json) before including;
+    `hubLayout` ("radial" by default, or "flow") is only used by /ecosystem-options/. Sector entries also carry a subtitle
+    per pill, the four words around VOW (ring) and the connected systems (integrations). Styles: ecosystem-hub.css. #}
+{%- set layout = hubLayout or "radial" %}
+<section class="section ecosystem hub-section" aria-labelledby="eco-hub-{{ layout }}">
+  <div class="wrap">
+    <div class="eco-head">
+      <p class="eyebrow" data-reveal>{{ eco.eyebrow }}</p>
+      <h2 class="h2" id="eco-hub-{{ layout }}" data-reveal>{% for line in eco.title %}<span>{{ line }}</span> {% endfor %}</h2>
+      <p class="eco-closing" data-reveal>{{ eco.closing }}</p>
+    </div>
+    <div class="hub hub-{{ layout }}{% if eco.ring %} hub-detail{% endif %}" data-eco-hub>
+      <svg class="hub-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {%- if layout == "radial" %}
+        {%- set ends = ["50 8", "86 27", "86 73", "50 92", "14 73", "14 27"] %}
+        {%- else %}
+        {%- set ends = ["17 10", "50 10", "83 10", "17 90", "50 90", "83 90"] %}
+        {%- endif %}
+        {%- for end in ends %}
+        <path class="hub-line" d="M50 50 L{{ end }}"/><path class="hub-pulse" pathLength="100" style="--i:{{ loop.index0 }}" d="M50 50 L{{ end }}"/>
+        {%- endfor %}
+      </svg>
+      <span class="hub-ring r1" aria-hidden="true"></span><span class="hub-ring r2" aria-hidden="true"></span>
+      <p class="hub-core" translate="no">{{ eco.center }}</p>
+      <ul class="hub-nodes" aria-label="Connected to {{ eco.center }}">
+        {%- for n in eco.nodes %}
+        <li style="--i:{{ loop.index0 }}"><span>{% if n.title %}<b>{{ n.title }}</b><small>{{ n.sub }}</small>{% else %}{{ n }}{% endif %}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- if eco.ring %}
+    <ul class="hub-words" aria-label="At the core of {{ eco.center }}" data-reveal>
+      {%- for r in eco.ring %}
+      <li>{{ r }}</li>
+      {%- endfor %}
+    </ul>
+    <ul class="hub-systems" aria-label="Connected systems" data-reveal>
+      {%- for i in eco.integrations %}
+      <li>{{ i }}</li>
+      {%- endfor %}
+    </ul>
+    {#- Phones: the subtitles do not fit in the pills, so they are listed here #}
+    <dl class="hub-legend">
+      {%- for n in eco.nodes %}
+      <div><dt>{{ n.title }}</dt><dd>{{ n.sub }}</dd></div>
+      {%- endfor %}
+    </dl>
+    {%- endif %}
+  </div>
+  <div class="eco-tags" data-reveal>
+    <div class="wrap">
+      <ul style="--cols:{{ eco.tags.length }}">
+        {%- for t in eco.tags %}
+        <li>{{ t }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+  <p class="eco-cta" data-reveal><a href="{{ site.connectUrl }}" class="btn btn-primary">Contact VOW {% icon "ArrowUpRight01" %}</a></p>
+</section>

@@ -36,7 +36,7 @@ src/
 
 | To change | Edit |
 | --- | --- |
-| Navbar links, Connect button label | `src/_data/nav.json` |
+| Navbar links, Contact VOW button label | `src/_data/nav.json` |
 | A sector's text, image or the Sectors dropdown | `src/_data/sectors.json` (add a sector there and its page, menu entry and footer link appear) |
 | Gallery photos and captions | `src/_data/gallery.json` (images go in `src/assets/img/gallery/`; each entry has `title`, `meta`, `desc`, `alt` and an optional `sector` tag) |
 | FAQs | `src/_data/faqs.json` (the page and its search-engine markup both come from it) |
@@ -49,13 +49,12 @@ src/
 | Colours, fonts, spacing | `src/css/tokens.css` |
 
 ## Contact page
-`src/contact.njk` (styles `contact.css`, scripts `contact.js` and `motion-contact.js`). Addresses, app links, social links and the
-form settings are in `src/_data/contact.json`. The demo form posts to the existing HubSpot form (portal and form ID in that file),
-so its field names and options must stay in step with HubSpot. Every "Connect", "Contact" and demo link points here.
-
-The Custom Sales Deck form on the same page posts to `hubspot.deckFormId` (empty for now: it offers email instead). That HubSpot
-form needs the properties `firstname`, `lastname`, `email`, `company`, `company_domain`, `deck_requesting`, `deck_sector`,
-`deck_primary_use_case` and `deck_annual_events`, with these names.
+`src/contact.njk` (styles `contact.css`, script `contact.js`) is the "Let's connect" experience: logo, Go Back and one view at a
+time (`#demo`, `#press`, `#guests`), without the site header or footer (`bare: true`). Options, addresses, app and social links and
+the form settings are in `src/_data/contact.json`. The demo form posts to the existing HubSpot form (portal and form ID in that
+file), so its field names and options must stay in step with HubSpot. The press form has no HubSpot form yet and hands over to
+email. Options without their own destination (15-minute conversation, partnerships, both supports) open email for now.
+Every "Contact VOW" button points here. The earlier page, with the Custom Sales Deck form, is in `unpublished/`.
 
 ## Motion control
 `src/js/ambient.js` powers "Pause motion" (hero and footer). A new animation that loops on its own should read `window.vowAmbient`.

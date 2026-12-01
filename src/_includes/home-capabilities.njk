@@ -1,7 +1,7 @@
-<section class="section capab" id="capabilities" aria-labelledby="capab-title">
+{#- Two sections (Jennifer, 30/11): the headline with the three promises, then "Capabilities & Features" #}
+<section class="section capab promise-section" id="capabilities" aria-labelledby="capab-title">
   <div class="wrap">
     <div class="head" data-reveal>
-      <p class="eyebrow">PLATFORM CAPABILITIES</p>
       <h2 class="h2" id="capab-title"><span>Everything you need.</span> <span>Working together in real-time.</span></h2>
     </div>
     <ul class="promises">
@@ -9,6 +9,12 @@
       <li class="glow" data-reveal>{% icon p.icon %}<h3>{{ p.title }}</h3><p>{{ p.text }}</p></li>
       {%- endfor %}
     </ul>
+  </div>
+</section>
+
+<section class="section capab feature-section" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <h2 class="eyebrow" id="features-title" data-reveal>CAPABILITIES &amp; FEATURES</h2>
     {#- Descriptions are in the page and open without JavaScript; js/capabilities.js folds them, one open at a time #}
     <div class="cap-cols" data-capabilities>
       {%- for column in capabilities.columns %}
@@ -30,7 +36,7 @@
     <div class="cap-close" data-reveal>
       <h3>Bring your entire ecosystem together.</h3>
       <p>Your people. Your processes. Your platforms.</p>
-      <a href="/contact/#demo" class="btn btn-primary">Meet VOW</a>
+      <a href="{{ site.connectUrl }}" class="btn btn-primary">Contact VOW {% icon "ArrowUpRight01" %}</a>
     </div>
   </div>
 </section>

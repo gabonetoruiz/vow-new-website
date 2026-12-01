@@ -2,385 +2,594 @@
   {
     "slug": "sports",
     "name": "Sports",
-    "kicker": "Suites and matchdays",
-    "headline": [
-      "A New List",
-      "Every Matchday."
-    ],
-    "statement": "The Suite Stays. The Guest List Does Not.",
-    "scene": {
-      "label": "Live floor",
-      "title": "Matchday, gate open",
-      "rows": [
-        {
-          "label": "Suite guests in",
-          "value": "96",
-          "fill": 0.6
-        },
-        {
-          "label": "Sponsors hosted",
-          "value": "14",
-          "fill": 0.7
-        },
-        {
-          "label": "Passes scanned",
-          "value": "210",
-          "fill": 0.8
-        }
-      ]
-    },
-    "figures": [
-      {
-        "value": 320,
-        "suffix": "",
-        "label": "Guests this match"
-      },
-      {
-        "value": 12,
-        "suffix": "",
-        "label": "Suites open"
-      },
-      {
-        "value": 8,
-        "suffix": "",
-        "label": "Sponsor groups"
-      },
-      {
-        "value": 19,
-        "suffix": "",
-        "label": "Season events left"
-      }
-    ],
     "blurb": "Suites, sponsors, matchdays",
-    "short": "Suites, sponsor hospitality and matchdays across a full season.",
-    "intro": "Matchday hospitality repeats every week and changes every week. VOW keeps guest lists, suites and sponsor access organised across a whole season, and gives each guest a clear plan for the day.",
+    "line": "Premium Hospitality. Partner Programs. Season Ticket Memberships. VIP Experiences.",
+    "description": "Connecting premium hospitality, partnerships and season ticket membership programs with the teams, hosts, groups and guests behind them to elevate experiences, strengthen relationships and drive loyalty, retention and revenue.",
     "image": "/assets/img/sector-sports.jpg",
     "imageAlt": "A host serving guests in a stadium hospitality suite at night",
     "imageW": 1920,
     "imageH": 1433,
-    "points": [
-      {
-        "title": "Hospitality That Scales across a Season",
-        "text": "Reuse groups and hosts from event to event while keeping each matchday’s list current."
-      },
-      {
-        "title": "Sponsors and Partners in View",
-        "text": "Manage sponsors, speakers and VIP groups in the same place as your general guest list."
-      },
-      {
-        "title": "Digital Tickets and Access",
-        "text": "Issue and update tickets and access passes in real time, right up to the gate."
-      }
+    "headline": [
+      "Beyond the game.",
+      "Beyond the seat."
     ],
-    "related": {
-      "label": "See the Team USA Concept",
-      "url": "/#cases"
+    "intro": "For premium hospitality, partner programs, membership experiences and the relationships that drive the business of sports.",
+    "audiences": [
+      "Leagues",
+      "Clubs & Teams",
+      "Rights Holders",
+      "Venues",
+      "Agencies",
+      "Hospitality Operators"
+    ],
+    "org": {
+      "title": [
+        "Every department.",
+        "Every experience."
+      ],
+      "items": [
+        {
+          "title": "Partnerships & Premium",
+          "text": "VIP hospitality. Sponsor programs. Suites. Partner trips. Client entertainment.",
+          "icon": "Add01"
+        },
+        {
+          "title": "Membership & Sales",
+          "text": "Season ticket memberships. Exclusive privileges. Prospecting. Loyalty. Renewals.",
+          "icon": "User"
+        },
+        {
+          "title": "Marketing & Fan Engagement",
+          "text": "Fan events. Watch parties. Draft events. Training camp. Rewards.",
+          "icon": "Megaphone01"
+        },
+        {
+          "title": "Community & Special Events",
+          "text": "Foundation events. Community programs. Youth clinics. Player and alumni experiences.",
+          "icon": "Favourite"
+        },
+        {
+          "title": "Executive & Internal Programs",
+          "text": "Ownership hospitality. Executive events. Board and investor experiences. Staff and family programs.",
+          "icon": "Briefcase01"
+        }
+      ]
     },
-    "line": "Premium Hospitality. Partner Programs. Season Ticket Memberships. VIP Experiences.",
-    "description": "Connecting premium hospitality, partnerships and season ticket membership programs with the teams, hosts, groups and guests behind them to elevate experiences, strengthen relationships and drive loyalty, retention and revenue."
+    "action": {
+      "title": [
+        "From game day.",
+        "To every day."
+      ],
+      "items": [
+        {
+          "title": "Premium Hospitality",
+          "text": "Manage premium inventory, allocations, seating, guests, groups and personalized itineraries.",
+          "shot": "Dynamic seating & hospitality command center",
+          "icon": "Chair01"
+        },
+        {
+          "title": "Membership Experiences",
+          "text": "Create personalized microsites for exclusive member privileges, experiences and year-round engagement.",
+          "shot": "Membership entitlement destination",
+          "icon": "Globe02"
+        },
+        {
+          "title": "Partner & Host Management",
+          "text": "Empower partners, sponsors and relationship owners to manage their guests, allocations and entitlements.",
+          "shot": "VOW HOST & partner allocations",
+          "icon": "UserMultiple02"
+        },
+        {
+          "title": "Event Operations",
+          "text": "Orchestrate communications, guest journeys, logistics, arrivals and live changes across every event.",
+          "shot": "Guest journeys & live notifications",
+          "icon": "Notification01"
+        }
+      ]
+    },
+    "value": {
+      "eyebrow": "The business of sports",
+      "title": [
+        "Better experiences.",
+        "Stronger business."
+      ],
+      "items": [
+        {
+          "title": "Grow Revenue",
+          "text": "Drive premium sales, participation, sponsorship value and member engagement.",
+          "icon": "Add01"
+        },
+        {
+          "title": "Protect Revenue",
+          "text": "Strengthen loyalty, retention, renewals and partner satisfaction.",
+          "icon": "User"
+        },
+        {
+          "title": "Improve Efficiency",
+          "text": "Reduce manual work and execute more with the resources you already have.",
+          "icon": "Megaphone01"
+        },
+        {
+          "title": "Unique Data & Insights",
+          "text": "Develop a deeper understanding of guest behavior, engagement and relationship opportunities.",
+          "icon": "Favourite"
+        }
+      ]
+    }
   },
   {
     "slug": "media-entertainment",
     "name": "Media & Entertainment",
-    "kicker": "Premieres, awards, tours",
-    "headline": [
-      "Every Group,",
-      "a Different Night."
-    ],
-    "statement": "One Building. A Different Plan for Every Group Inside It.",
-    "scene": {
-      "label": "Live floor",
-      "title": "Arena, doors at 6",
-      "rows": [
-        {
-          "label": "Artists in house",
-          "value": "24",
-          "fill": 0.4
-        },
-        {
-          "label": "Crew on radios",
-          "value": "140",
-          "fill": 0.78
-        },
-        {
-          "label": "VIP fans seated",
-          "value": "310",
-          "fill": 0.62
-        }
-      ]
-    },
-    "figures": [
-      {
-        "value": 1800,
-        "suffix": "",
-        "label": "Guests across groups"
-      },
-      {
-        "value": 4,
-        "suffix": "",
-        "label": "Schedules running"
-      },
-      {
-        "value": 36,
-        "suffix": "",
-        "label": "Passes updated"
-      },
-      {
-        "value": 9,
-        "suffix": "",
-        "label": "Calls to concierge"
-      }
-    ],
     "blurb": "Premieres, awards and tours",
-    "short": "Award shows, premieres, upfronts and tours, with every list in sync.",
-    "intro": "Premieres, award shows, upfronts and tours bring talent, press, sponsors and VIP guests into the same room, on lists that change by the hour. VOW keeps every group in one live view, each with the right schedule and access.",
+    "line": "Award Shows. Premieres. Upfronts. Opening Nights. Live Productions. Tours.",
+    "description": "Connecting guests, groups, hosts, sponsors and corporate partners with production, talent, publicity, press, handlers and security to orchestrate exceptional guest experiences across high-stakes, ever-changing environments, from red carpet moments to live productions.",
     "image": "/assets/img/sector-entertainment.jpg",
     "imageAlt": "Guests watching an arena concert from a VIP platform",
     "imageW": 1920,
     "imageH": 1433,
-    "points": [
-      {
-        "title": "One List for Talent, Press and Partners",
-        "text": "Manage guests, groups and hosts together, with RSVPs and registrations feeding the same live record."
-      },
-      {
-        "title": "A Personal Schedule for Each Guest",
-        "text": "VOW GO puts each guest’s details, passes and updates in their pocket, on web or mobile."
-      },
-      {
-        "title": "Changes Reach Everyone at Once",
-        "text": "Use the real-time communications hub and alerts to tell the right people the moment a schedule or arrival changes."
-      }
+    "headline": [
+      "Behind the spotlight.",
+      "When the world is watching."
     ],
-    "line": "Award Shows. Premieres. Upfronts. Opening Nights. Live Productions. Tours.",
-    "description": "Connecting guests, groups, hosts, sponsors and corporate partners with production, talent, publicity, press, handlers and security to orchestrate exceptional guest experiences across high-stakes, ever-changing environments, from red carpet moments to live productions."
+    "intro": "For high-stakes red carpet moments, award shows, premieres, upfronts, opening nights, live productions, fashion shows and launches.",
+    "audiences": [
+      "Networks",
+      "Studios",
+      "Production Companies",
+      "Entertainment Brands",
+      "Agencies",
+      "Venues"
+    ],
+    "org": {
+      "title": [
+        "Every stakeholder.",
+        "Every high-touch moment."
+      ],
+      "items": [
+        {
+          "title": "Production & Events",
+          "text": "Award shows. Premieres. Opening nights. Live productions. Festivals.",
+          "icon": "Add01"
+        },
+        {
+          "title": "Talent & Publicity",
+          "text": "Talent relations. Talent handlers. Publicists. VIP arrivals. Green rooms.",
+          "icon": "User"
+        },
+        {
+          "title": "Media & Press",
+          "text": "Upfronts. Screenings. Press invitations. Media credentials. Red carpets.",
+          "icon": "Megaphone01"
+        },
+        {
+          "title": "Partnerships & Sponsorships",
+          "text": "Corporate partners. Sponsor hospitality. Guest allocations. Brand activations.",
+          "icon": "Favourite"
+        },
+        {
+          "title": "Guest Operations & Security",
+          "text": "Guest approvals. Seating. Accreditation. Access control. Arrival coordination.",
+          "icon": "Briefcase01"
+        }
+      ]
+    },
+    "action": {
+      "title": [
+        "From first touch.",
+        "To final curtain."
+      ],
+      "items": [
+        {
+          "title": "Guest, Group & Host Management",
+          "text": "Coordinate VIPs, talent, press, corporate partners and sponsors across continuously changing guest lists.",
+          "shot": "Guest management & notification center",
+          "icon": "Chair01"
+        },
+        {
+          "title": "Dynamic Seating & Allocations",
+          "text": "Manage holds, priority seating, group assignments and last-minute guest substitutions with live visibility.",
+          "shot": "Interactive theater seating & floor plans",
+          "icon": "Globe02"
+        },
+        {
+          "title": "Branded Guest Experiences",
+          "text": "Personalize invitations, confirmations, event information and digital credentials across every guest journey.",
+          "shot": "Branded communications & mobile guest app",
+          "icon": "UserMultiple02"
+        },
+        {
+          "title": "Red Carpet & Live Operations",
+          "text": "Coordinate arrivals, handlers, security and access teams, keeping the right people informed as changes happen.",
+          "shot": "Check-in, access control & arrival alerts",
+          "icon": "Notification01"
+        }
+      ]
+    },
+    "value": {
+      "eyebrow": "The business of entertainment",
+      "title": [
+        "Deliver exceptional experiences.",
+        "Strengthen your reputation."
+      ],
+      "items": [
+        {
+          "title": "Brand & Reputation",
+          "text": "Protect the integrity of high-profile events and the guest experience surrounding them.",
+          "icon": "Add01"
+        },
+        {
+          "title": "Partner & Sponsor Value",
+          "text": "Deliver exceptional hospitality and strengthen the relationships behind each production.",
+          "icon": "User"
+        },
+        {
+          "title": "Operational Precision",
+          "text": "Reduce manual coordination and respond to last-minute changes with confidence.",
+          "icon": "Megaphone01"
+        },
+        {
+          "title": "Stronger Relationships",
+          "text": "Create a more informed, personalized experience for talent, VIPs, sponsors and guests.",
+          "icon": "Favourite"
+        }
+      ]
+    }
   },
   {
     "slug": "philanthropy",
     "name": "Philanthropy & Nonprofits",
-    "kicker": "Galas and donors",
-    "headline": [
-      "Known by Name",
-      "before They Arrive."
-    ],
-    "statement": "From the Car Door to the Last Goodbye, Every Donor Is Expected.",
-    "scene": {
-      "label": "Live floor",
-      "title": "Gala, first seating",
-      "rows": [
-        {
-          "label": "Donors arrived",
-          "value": "164",
-          "fill": 0.66
-        },
-        {
-          "label": "Tables seated",
-          "value": "22",
-          "fill": 0.84
-        },
-        {
-          "label": "Cars on the way",
-          "value": "11",
-          "fill": 0.22
-        }
-      ]
-    },
-    "figures": [
-      {
-        "value": 240,
-        "suffix": "",
-        "label": "Guests expected"
-      },
-      {
-        "value": 22,
-        "suffix": "",
-        "label": "Host tables"
-      },
-      {
-        "value": 48,
-        "suffix": "",
-        "label": "Arrivals this hour"
-      },
-      {
-        "value": 3,
-        "suffix": "",
-        "label": "Departures staged"
-      }
-    ],
     "blurb": "Galas and donor events",
-    "short": "Galas, auctions and donor events where every guest is known by name.",
-    "intro": "A gala works when donors feel recognised. VOW helps your team know every guest, manage hosts and tables, and make arrival, seating and departure feel effortless.",
+    "line": "Galas. Benefits. Giving Programs. Donor Cultivation & Stewardship Events.",
+    "description": "Connecting development and event teams, boards, committees and hosts with donors, sponsors, corporate partners, groups and guests to elevate fundraising experiences, deepen donor relationships and advance stewardship.",
     "image": "/assets/img/sector-philanthropy.jpg",
     "imageAlt": "A guest placing a card into an envelope on a candlelit gala table",
     "imageW": 1920,
     "imageH": 1433,
-    "points": [
-      {
-        "title": "Know Every Guest",
-        "text": "Keep guest, group and host details together, from the first RSVP to the last goodbye."
-      },
-      {
-        "title": "Arrival, Check-In and Departure",
-        "text": "Coordinate cars, doors and departures so every donor’s arrival feels expected."
-      },
-      {
-        "title": "Payments in the Same Experience",
-        "text": "Take payments and handle purchases inside the guest experience, not in a separate system."
-      }
+    "headline": [
+      "Moments that inspire.",
+      "Power the mission."
     ],
-    "line": "Galas. Benefits. Giving Programs. Donor Cultivation & Stewardship Events.",
-    "description": "Connecting development and event teams, boards, committees and hosts with donors, sponsors, corporate partners, groups and guests to elevate fundraising experiences, deepen donor relationships and advance stewardship."
+    "intro": "For the galas, benefits and milestones that inspire giving, deepen donor relationships and sustain giving all year long.",
+    "audiences": [
+      "Foundations",
+      "Nonprofits",
+      "Universities",
+      "Facilities",
+      "Cultural Institutions",
+      "Development Teams"
+    ],
+    "org": {
+      "title": [
+        "Every relationship.",
+        "Every reason to give."
+      ],
+      "items": [
+        {
+          "title": "Development & Fundraising",
+          "text": "Galas. Benefits. Giving programs. Fundraising campaigns. Donor events.",
+          "icon": "Add01"
+        },
+        {
+          "title": "Donor Cultivation & Stewardship",
+          "text": "Major donors. Prospective donors. Recognition events. Exclusive experiences.",
+          "icon": "User"
+        },
+        {
+          "title": "Corporate Partnerships & Sponsorships",
+          "text": "Sponsorship packages. Corporate tables. Partner hospitality. Guest allocations.",
+          "icon": "Megaphone01"
+        },
+        {
+          "title": "Boards & Committees",
+          "text": "Board events. Host committees. Table captains. Leadership gatherings.",
+          "icon": "Favourite"
+        },
+        {
+          "title": "Events & Community Engagement",
+          "text": "Awards. Community programs. Receptions. Institutional celebrations.",
+          "icon": "Briefcase01"
+        }
+      ]
+    },
+    "action": {
+      "title": [
+        "From first touchpoint.",
+        "To lifelong engagement."
+      ],
+      "items": [
+        {
+          "title": "Sponsorships & Transactions",
+          "text": "Create premium branded destinations for sponsorship packages, tables, individual admissions and fundraising event purchases.",
+          "shot": "Sponsorship microsite & checkout",
+          "icon": "Chair01"
+        },
+        {
+          "title": "Groups & Table Hosts",
+          "text": "Empower donors, table hosts and committees to manage their guests and allocations with dedicated access.",
+          "shot": "Host management & table assignments",
+          "icon": "Globe02"
+        },
+        {
+          "title": "Personalized Journeys and Comms",
+          "text": "Deliver highly personalized event communications across donors and all stakeholder segments.",
+          "shot": "Branded communications & automated journeys",
+          "icon": "UserMultiple02"
+        },
+        {
+          "title": "Seating & VIP Arrivals",
+          "text": "Real-time seating changes for event teams, hosts and guests. VIP arrival alerts so teams can focus on what matters most.",
+          "shot": "Dynamic banquet seating & arrival notifications",
+          "icon": "Notification01"
+        }
+      ]
+    },
+    "value": {
+      "eyebrow": "Advancing your mission",
+      "title": [
+        "Deeper connections.",
+        "Greater impact."
+      ],
+      "items": [
+        {
+          "title": "Fundraising Growth",
+          "text": "Create more opportunities for giving, sponsorship and meaningful participation.",
+          "icon": "Add01"
+        },
+        {
+          "title": "Donor Loyalty & Retention",
+          "text": "Deliver thoughtful experiences that support long-term donor relationships.",
+          "icon": "User"
+        },
+        {
+          "title": "Operational Efficiency",
+          "text": "Give development and event teams more time to focus on their mission.",
+          "icon": "Megaphone01"
+        },
+        {
+          "title": "Cultivation & Stewardship",
+          "text": "Better understand donor participation and create opportunities for future engagement.",
+          "icon": "Favourite"
+        }
+      ]
+    }
   },
   {
     "slug": "corporate-finance",
     "name": "Corporate & Finance",
-    "kicker": "Clients, investors, members",
-    "headline": [
-      "Every Relationship,",
-      "in View."
-    ],
-    "statement": "Every Client Arrives to a Team That Already Knows the Plan.",
-    "scene": {
-      "label": "Live floor",
-      "title": "Client evening, 6:30pm",
-      "rows": [
-        {
-          "label": "Clients arrived",
-          "value": "74",
-          "fill": 0.62
-        },
-        {
-          "label": "Relationship owners",
-          "value": "16",
-          "fill": 0.8
-        },
-        {
-          "label": "Business units",
-          "value": "5",
-          "fill": 0.5
-        }
-      ]
-    },
-    "figures": [
-      {
-        "value": 180,
-        "suffix": "",
-        "label": "Guests expected"
-      },
-      {
-        "value": 16,
-        "suffix": "",
-        "label": "Relationship owners"
-      },
-      {
-        "value": 5,
-        "suffix": "",
-        "label": "Business units"
-      },
-      {
-        "value": 9,
-        "suffix": "",
-        "label": "Updates this hour"
-      }
-    ],
-    "line": "Brand Experiences. Executive Hospitality. Investor Events. Private Client & Membership Experiences.",
     "blurb": "Brand and executive hospitality",
-    "short": "Brand experiences and executive hospitality for clients, investors and members.",
-    "intro": "Brand experiences and executive hospitality involve several business units and many relationship owners. VOW keeps clients, investors, members and VIP guests in one live view, so every team knows who is coming and who is looking after them.",
+    "line": "Brand Experiences. Executive Hospitality. Investor Events. Private Client & Membership Experiences.",
+    "description": "Connecting event teams, business units, corporate partners and relationship owners with clients, investors, members and VIP guests across brand experiences and executive hospitality to strengthen business relationships and create opportunities for growth.",
     "image": "/assets/img/gallery/saatva-ribbon-cutting.jpg",
     "imageAlt": "A group gathers outside a storefront with a gold ribbon stretched across the entrance",
     "imageW": 1100,
     "imageH": 1047,
-    "points": [
-      {
-        "title": "One View across Business Units",
-        "text": "Manage guests, groups and hosts from every team in the same place."
-      },
-      {
-        "title": "Hosts Matched to Guests",
-        "text": "Give each relationship owner the schedule and details of the people they are hosting."
-      },
-      {
-        "title": "Work with the Systems You Have",
-        "text": "Connect work across the apps and legacy systems your teams already use."
-      }
+    "headline": [
+      "Exceptional hospitality.",
+      "Stronger relationships."
     ],
-    "description": "Connecting event teams, business units, corporate partners and relationship owners with clients, investors, members and VIP guests across brand experiences and executive hospitality to strengthen business relationships and create opportunities for growth."
+    "intro": "For executive hospitality, brand experiences and once-in-a-lifetime moments that strengthen the relationships driving your business.",
+    "audiences": [
+      "Corporations",
+      "Financial Institutions",
+      "Private Banks",
+      "Investment Firms",
+      "Agencies"
+    ],
+    "org": {
+      "title": [
+        "Across your business.",
+        "Closer to your clients."
+      ],
+      "items": [
+        {
+          "title": "Executive & Corporate Affairs",
+          "text": "Executive hospitality. Leadership summits. Board events. Private dinners.",
+          "icon": "Add01"
+        },
+        {
+          "title": "Client Relations & Business Development",
+          "text": "Client entertainment. Prospect experiences. Private client programs. VIP hospitality.",
+          "icon": "User"
+        },
+        {
+          "title": "Brand & Marketing",
+          "text": "Brand activations. Product launches. Conferences. Exclusive experiences.",
+          "icon": "Megaphone01"
+        },
+        {
+          "title": "Investor & Partner Relations",
+          "text": "Investor meetings. Annual gatherings. Corporate partnerships. Networking.",
+          "icon": "Favourite"
+        },
+        {
+          "title": "Membership & Internal Programs",
+          "text": "Exclusive member privileges. Employee events. Recognition. Incentive experiences.",
+          "icon": "Briefcase01"
+        }
+      ]
+    },
+    "action": {
+      "title": [
+        "From first introduction.",
+        "To lasting engagement."
+      ],
+      "items": [
+        {
+          "title": "Private Client Experiences",
+          "text": "Deliver highly personalized invitations and exclusive experiences for clients, prospects and relationship owners.",
+          "shot": "Private event microsites & personalized invitations",
+          "icon": "Chair01"
+        },
+        {
+          "title": "Executive Hospitality",
+          "text": "Coordinate travel details, accommodations, itineraries, seating and access for important guests.",
+          "shot": "Hospitality command center & mobile itineraries",
+          "icon": "Globe02"
+        },
+        {
+          "title": "Relationship Owner Management",
+          "text": "Give executives, partners and client-facing teams visibility into their own guests and experiences.",
+          "shot": "VOW HOST & configurable permissions",
+          "icon": "UserMultiple02"
+        },
+        {
+          "title": "Branded Events & Communications",
+          "text": "Manage private events, branded communications, guest journeys and live operations in one environment.",
+          "shot": "Communication studio & live event dashboard",
+          "icon": "Notification01"
+        }
+      ]
+    },
+    "value": {
+      "eyebrow": "The value of every relationship",
+      "title": [
+        "Elevated experiences.",
+        "Enduring business value."
+      ],
+      "items": [
+        {
+          "title": "Business Development",
+          "text": "Create opportunities to engage prospects and develop valuable business relationships.",
+          "icon": "Add01"
+        },
+        {
+          "title": "Client Loyalty & Trust",
+          "text": "Deliver consistent, high-touch experiences that support long-term retention.",
+          "icon": "User"
+        },
+        {
+          "title": "Operational Efficiency",
+          "text": "Reduce manual coordination across departments, events and external collaborators.",
+          "icon": "Megaphone01"
+        },
+        {
+          "title": "Relationship Development",
+          "text": "Gain a richer understanding of client participation and engagement across experiences.",
+          "icon": "Favourite"
+        }
+      ]
+    }
   },
   {
     "slug": "olympics",
     "name": "Olympics & Grandscale",
-    "kicker": "Delegations and multi-venue programs",
-    "headline": [
-      "Many Venues.",
-      "One Record."
-    ],
-    "statement": "Weeks of Venues, and One Record That Keeps Up.",
-    "scene": {
-      "label": "Live floor",
-      "title": "Day 4, three venues",
-      "rows": [
-        {
-          "label": "Delegation on site",
-          "value": "58",
-          "fill": 0.58
-        },
-        {
-          "label": "Family guests",
-          "value": "120",
-          "fill": 0.5
-        },
-        {
-          "label": "Credential changes",
-          "value": "17",
-          "fill": 0.34
-        }
-      ]
-    },
-    "figures": [
-      {
-        "value": 640,
-        "suffix": "",
-        "label": "People in program"
-      },
-      {
-        "value": 3,
-        "suffix": "",
-        "label": "Venues today"
-      },
-      {
-        "value": 14,
-        "suffix": "",
-        "label": "Days remaining"
-      },
-      {
-        "value": 27,
-        "suffix": "",
-        "label": "Updates sent"
-      }
-    ],
     "blurb": "Delegations and multi-venue programs",
-    "short": "Delegations, partners and multi-venue programs across weeks.",
-    "intro": "The Olympics and other large-scale programs bring delegations, families, partners and press together for weeks, across many venues. VOW puts the people running them on one real-time platform, keeping every group informed and every credential current.",
+    "line": "Premium Hospitality. Multi-Wave Programs. Multi-Day & Multi-Venue Experiences. Corporate Partner & Delegation Programs.",
+    "description": "Connecting sales, planning and operations teams, stakeholders and collaborators with groups, hosts and guests, alongside key platforms and hospitality partners, to orchestrate inventory, allocations, entitlements and benefits at immense scale.",
     "image": "/assets/img/sector-olympics.jpg",
     "imageAlt": "A ceremonial flame above a packed stadium at night",
     "imageW": 1920,
     "imageH": 1433,
-    "points": [
-      {
-        "title": "Weeks-Long Programs, One Record",
-        "text": "Keep schedules, groups and guests organised across every day of competition."
-      },
-      {
-        "title": "Real-Time Updates across Venues",
-        "text": "Alerts and notifications reach the right people when plans shift, wherever they are."
-      },
-      {
-        "title": "Replace the Spreadsheet Stack",
-        "text": "Streamline complex spreadsheets and connect work across the apps and legacy systems you already use."
-      }
+    "headline": [
+      "Single source of truth.",
+      "Personal at every level."
     ],
-    "line": "Premium Hospitality. Multi-Wave Programs. Multi-Day & Multi-Venue Experiences. Corporate Partner & Delegation Programs.",
-    "description": "Connecting sales, planning and operations teams, stakeholders and collaborators with groups, hosts and guests, alongside key platforms and hospitality partners, to orchestrate inventory, allocations, entitlements and benefits at immense scale."
+    "intro": "For high-stakes hospitality programs across rights holders, agencies, venues, vendors and technology partners, all called upon to deliver at scale while attending to every personal detail.",
+    "audiences": [
+      "Organizing Committees",
+      "Rights Holders",
+      "Agencies",
+      "Corporate Partners",
+      "Hospitality Operators"
+    ],
+    "org": {
+      "title": [
+        "Unified operations.",
+        "Everyone in-sync."
+      ],
+      "items": [
+        {
+          "title": "Planning & Operations",
+          "text": "Multi-wave programs. Multi-day experiences. Multi-venue operations. Live coordination.",
+          "icon": "Add01"
+        },
+        {
+          "title": "Sales & Corporate Hospitality",
+          "text": "Premium packages. Corporate partner programs. Inventory. Allocations. Entitlements.",
+          "icon": "User"
+        },
+        {
+          "title": "Partners & Delegations",
+          "text": "Corporate groups. Sponsors. Delegations. Hosts. VIP guest programs.",
+          "icon": "Megaphone01"
+        },
+        {
+          "title": "Travel & Hospitality",
+          "text": "Accommodations. Air and ground transport. Transfers. Personalized itineraries.",
+          "icon": "Favourite"
+        },
+        {
+          "title": "Venues & Guest Operations",
+          "text": "Accreditation. Access control. Private check-in. Security. Live guest support.",
+          "icon": "Briefcase01"
+        }
+      ]
+    },
+    "action": {
+      "title": [
+        "Thousands of journeys,",
+        "but millions of details."
+      ],
+      "items": [
+        {
+          "title": "Inventory, Allocations & Entitlements",
+          "text": "Coordinate available inventory, assigned benefits and guest entitlements across corporate partners, groups and programs.",
+          "shot": "Inventory & allocation management",
+          "icon": "Chair01"
+        },
+        {
+          "title": "Multi-Wave Guest Management",
+          "text": "Manage guests, hosts and delegations across days, waves, venues, air, hotel, transport and more.",
+          "shot": "Multi-event hospitality command center",
+          "icon": "Globe02"
+        },
+        {
+          "title": "Personalized Guest Itineraries",
+          "text": "Deliver branded individual schedules, access passes, hospitality details and live updates across every official session and private event.",
+          "shot": "Mobile guest app & personal itineraries",
+          "icon": "UserMultiple02"
+        },
+        {
+          "title": "Connected Operations",
+          "text": "Coordinate organizing teams, hospitality providers and collaborators with permissioned access across integrated systems.",
+          "shot": "Roles, permissions & enterprise integrations",
+          "icon": "Notification01"
+        }
+      ]
+    },
+    "value": {
+      "eyebrow": "The value of Grandscale",
+      "title": [
+        "Greater operational control.",
+        "Exceptional individual experiences."
+      ],
+      "items": [
+        {
+          "title": "Commercial Performance",
+          "text": "Support premium hospitality sales and optimize valuable inventory and entitlements.",
+          "icon": "Add01"
+        },
+        {
+          "title": "Revenue & Reputation Protection",
+          "text": "Protect the value of corporate partner commitments and the integrity of their guest experiences.",
+          "icon": "User"
+        },
+        {
+          "title": "Execution at Scale",
+          "text": "Eliminate fragmentation across people, programs, locations and key stakeholders.",
+          "icon": "Megaphone01"
+        },
+        {
+          "title": "Visibility & Intelligence",
+          "text": "Establish the richest view of participation, engagement and relationships across programs.",
+          "icon": "Favourite"
+        },
+        {
+          "title": "Competitive Advantage",
+          "text": "Turn connected operations, richer relationship intelligence and incredible operational efficiency into lasting competitive advantage across future programs.",
+          "icon": "ChartIncrease"
+        }
+      ]
+    }
   }
 ]

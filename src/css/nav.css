@@ -55,10 +55,16 @@
 @media (max-width:960px){
   :root{--nav-h:64px}
   .nav-toggle{display:grid}
-  .nav-demo{display:inline-flex;position:relative;z-index:3;margin-left:auto;min-height:44px;padding:0 18px;font-size:14px}
+  .nav .wrap{gap:10px}
+  /* Contact VOW and the menu button read as one pair: same height, same outline */
+  .nav-demo{display:inline-flex;position:relative;z-index:3;margin-left:auto;min-height:44px;padding:0 18px;font-size:14px;background:rgba(15,10,78,.4)}
+  .nav-toggle{border-color:rgba(149,164,255,.7)}
   .nav-open .nav-demo{display:none}                 /* the open menu has its own button */
   .nav-open .nav-toggle{margin-left:auto}
-  .nav .logo svg{height:16px}
+  .nav .logo svg{height:18px}
+  /* Option B (see /header-options/): no outlines, a soft fill behind Contact VOW and a bare menu icon */
+  .nav-alt .nav-demo{min-height:44px;border-color:transparent;background:rgba(149,164,255,.18)}
+  .nav-alt .nav-toggle{border-color:transparent;background:none;margin-right:-10px}
   html.nav-open{overflow:hidden}
 
   .nav-panel{position:fixed;inset:0;z-index:1;flex-direction:column;align-items:stretch;gap:0;
@@ -91,4 +97,9 @@
   .sub-name{font-size:22px}
 
   .nav-cta{margin-top:auto;min-height:56px;font-size:16px}
+}
+
+@media (max-width:360px){
+  .nav .logo svg{height:16px}
+  .nav-demo{padding:0 14px;font-size:13px}
 }

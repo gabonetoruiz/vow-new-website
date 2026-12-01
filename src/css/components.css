@@ -47,4 +47,4 @@
 .cta::after{content:"";position:absolute;z-index:-1;left:50%;bottom:0;width:min(900px,100vw);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--ice),transparent);opacity:.5}
 .cta h2{max-width:16ch;font-size:clamp(44px,6.4vw,96px)}
 .cta .lede{margin-top:28px}
-.cta .btn{margin-top:44px;min-height:56px;padding:0 34px;font-size:16px}
+.cta .btn{margin-top:44px}

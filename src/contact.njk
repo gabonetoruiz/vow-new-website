@@ -1,48 +1,50 @@
 ---
 layout: layouts/base.njk
-title: Contact
-description: "Book a VOW demo, ask a question or get the VOW GO app for guests."
+title: Contact VOW
+description: "Schedule a VOW demonstration or conversation, reach the partnerships or communications teams, or get guest support."
+bare: true
 styles: [contact]
 scripts: [contact]
-motion: [reveal, hover, contact]
 ---
-<div class="ct">
-  <header class="ct-hero" aria-labelledby="ct-title">
-    <div class="wrap ct-split">
-      <h1 class="ct-title" id="ct-title" data-ct="title">Let’s Talk</h1>
-      <div class="ct-side">
-        <p class="ct-intro" data-ct="intro">Send a line or two. Whether you want to <a href="#demo">book a demo</a>, have a <a href="#options">question</a> about VOW, or you’re attending an event <a href="#guests">as a guest</a>, this is the place to start.</p>
-        <ul class="ct-options" id="options">
-          <li data-ct="option"><span>Book Demo</span><a href="#demo">Share your event details</a></li>
-          <li data-ct="option"><span>Custom Sales Deck</span><a href="#deck">Request a deck</a></li>
-          <li data-ct="option"><span>Questions and support</span><a translate="no" href="mailto:{{ contact.email }}?subject=I%20have%20a%20question">{{ contact.email }}</a></li>
-          <li data-ct="option"><span>Press and media</span><a translate="no" href="mailto:{{ contact.email }}?subject=Press%20inquiry">{{ contact.email }}</a></li>
-          <li data-ct="option"><span>For guests</span><a href="#guests">Get the VOW GO app</a></li>
-        </ul>
-      </div>
+{#- The engagement experience keeps only the VOW logo, Go Back and the action of each view (bare: no header or footer).
+    js/contact.js shows one view at a time (#demo, #press, #guests); without JavaScript they all show, one after another.
+    Destinations that have no page or scheduler yet go to the support address with their own subject (_data/contact.json, paths). #}
+<div class="ct" data-views>
+  <div class="ct-top">
+    <div class="wrap ct-col">
+      <a href="/" translate="no" class="logo" aria-label="VOW, home"><svg viewBox="0 0 156 32" aria-hidden="true"><use href="#vow-logo"/></svg></a>
+      <a href="/" class="ct-back" data-back>{% icon "ArrowLeft01" %} Go Back</a>
     </div>
-    <div class="wrap">
-      <ul class="ct-social" aria-label="VOW on social media" data-ct="social">
-        {%- for s in contact.social %}
-        <li><a href="{{ s.url }}" rel="noopener">{{ s.label }} {% icon "ArrowUpRight01" %}</a></li>
+  </div>
+
+  <section class="ct-view" data-view="" aria-labelledby="ct-title">
+    <div class="wrap ct-col">
+      <h1 class="ct-title" id="ct-title" tabindex="-1">Let’s connect.</h1>
+      <ul class="ct-paths">
+        {%- for p in contact.paths %}
+        <li style="--i:{{ loop.index0 }}"><a href="{% if p.view %}#{{ p.view }}{% elif p.url %}{{ p.url }}{% else %}mailto:{{ contact.email }}?subject={{ p.subject | urlencode }}{% endif %}">
+          <span class="ct-path-title">{{ p.title }}</span>
+          <span class="ct-path-text">{{ p.text }}</span>
+          {% icon "ArrowUpRight01" %}
+        </a></li>
+        {%- endfor %}
+      </ul>
+      <h2 class="ct-sub">Already using VOW?</h2>
+      <ul class="ct-paths ct-existing">
+        {%- for p in contact.existing %}
+        <li style="--i:{{ loop.index0 + 4 }}"><a href="{% if p.view %}#{{ p.view }}{% else %}mailto:{{ contact.email }}?subject={{ p.subject | urlencode }}{% endif %}">
+          <span class="ct-path-title">{{ p.title }}</span>
+          {% icon "ArrowUpRight01" %}
+        </a></li>
         {%- endfor %}
       </ul>
     </div>
-  </header>
+  </section>
 
-  <div class="ct-photo-wrap">
-    <figure class="ct-photo" data-ct="photo">
-      <img src="/assets/img/sector-grandscale.jpg" alt="Aerial night view of an illuminated multi-venue event campus" width="1920" height="1433" decoding="async">
-    </figure>
-  </div>
-
-  <section class="ct-demo" id="demo" aria-labelledby="demo-title">
-    <div class="wrap ct-split">
-      <div class="ct-demo-head">
-        <h2 class="h2" id="demo-title" data-reveal>Book Demo</h2>
-        <p class="lede" data-reveal>Share the event and the guests you’re planning for. Then pick a time to see VOW with its CEO.</p>
-      </div>
-      <div class="ct-side" data-reveal>
+  <section class="ct-view" id="demo" data-view="demo" aria-labelledby="demo-title">
+    <div class="wrap ct-col">
+      <h2 class="ct-title" id="demo-title" tabindex="-1">Experience VOW in action</h2>
+      <p class="ct-lede">Schedule a highly personalized 30-minute demonstration.</p>
         <form class="ct-form" id="demoForm" novalidate data-hs-do-not-collect="true"
               data-portal="{{ contact.hubspot.portalId }}" data-form="{{ contact.hubspot.formId }}">
           <p class="ct-required">All fields are required.</p>
@@ -76,68 +78,42 @@ motion: [reveal, hover, contact]
           <a class="btn btn-primary" href="{{ contact.meetingsUrl }}" rel="noopener">Schedule Your Demo {% icon "ArrowUpRight01" %}</a>
         </div>
         <noscript><p class="ct-privacy">The form needs JavaScript. You can also email <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>.</p></noscript>
-      </div>
     </div>
   </section>
 
-  <section class="ct-demo ct-deck" id="deck" aria-labelledby="deck-title">
-    <div class="wrap ct-split">
-      <div class="ct-demo-head">
-        <h2 class="h2" id="deck-title" data-reveal>Custom Sales Deck</h2>
-        <p class="lede" data-reveal>VOW provides custom Product and Sales Decks to verified potential customers within 3 business days.</p>
-        <p class="lede" data-reveal>To request a Custom VOW Product and Sales Deck, enter information here:</p>
-      </div>
-      <div class="ct-side" data-reveal>
-        {#- deckFormId in _data/contact.json: the HubSpot form for these requests. While it is empty, the form offers email instead. #}
-        <form class="ct-form" id="deckForm" novalidate data-hs-do-not-collect="true"
-              data-portal="{{ contact.hubspot.portalId }}" data-form="{{ contact.hubspot.deckFormId }}" data-email="{{ contact.email }}">
-          <p class="ct-required">All fields are required.</p>
-          <div class="field"><label for="d-first">First name</label><input id="d-first" name="firstname" data-object="0-1" autocomplete="given-name" required></div>
-          <div class="field"><label for="d-last">Last name</label><input id="d-last" name="lastname" data-object="0-1" autocomplete="family-name" required></div>
-          <div class="field"><label for="d-email">Work email</label><input id="d-email" name="email" data-object="0-1" type="email" inputmode="email" spellcheck="false" autocapitalize="off" autocomplete="email" required></div>
-          <div class="field"><label for="d-company">Company name</label><input id="d-company" name="company" data-object="0-1" autocomplete="organization" required></div>
-          <div class="field"><label for="d-domain">Company domain</label><input id="d-domain" name="company_domain" data-object="0-1" inputmode="url" spellcheck="false" autocapitalize="off" placeholder="company.com" required></div>
-          <div class="field"><label for="d-requesting">Requesting</label><input id="d-requesting" name="deck_requesting" data-object="0-1"  required></div>
-          <div class="field"><label for="d-sector">Sector</label>
-            <select id="d-sector" name="deck_sector" data-object="0-1" required>
-              <option value="">Choose a sector</option>
-              {%- for s in sectors %}
-              <option>{{ s.name }}</option>
-              {%- endfor %}
-            </select>
-          </div>
-          <div class="field"><label for="d-usecase">Primary use case</label><input id="d-usecase" name="deck_primary_use_case" data-object="0-1"  required></div>
-          <div class="field wide"><label for="d-volume">Annual number of events and experiences</label><input id="d-volume" name="deck_annual_events" data-object="0-1" inputmode="numeric" required></div>
-          <div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
-          <div class="wide ct-submit">
-            <button type="submit" class="btn btn-primary"><span class="ct-spinner" aria-hidden="true"></span><span class="ct-label">Request a Deck</span> {% icon "ArrowUpRight01" %}</button>
-            <p class="ct-privacy">VOW uses these details to verify and answer your request{% if contact.hubspot.deckFormId %}, and HubSpot processes them on its behalf{% endif %}. See the <a href="/privacy-policy/">Privacy Policy</a>.</p>
-          </div>
-          <p class="wide ct-status" id="deckStatus" role="alert"></p>
-        </form>
-        <div class="ct-thanks" id="deckThanks" tabindex="-1" hidden>
-          <h3>Thank You for Your Request.</h3>
-          <p>VOW provides custom decks to verified potential customers within 3 business days.</p>
+  <section class="ct-view" id="press" data-view="press" aria-labelledby="press-title">
+    <div class="wrap ct-col">
+      <h2 class="ct-title" id="press-title" tabindex="-1">Reach out for press &amp; media inquiries</h2>
+      <p class="ct-lede">Connect with Marketing &amp; Communications.</p>
+      {#- No HubSpot form for these yet: the form hands the details over to email #}
+      <form class="ct-form" id="pressForm" novalidate data-hs-do-not-collect="true"
+            data-portal="{{ contact.hubspot.portalId }}" data-form="" data-email="{{ contact.email }}" data-subject="Press and media inquiry">
+        <p class="ct-required">All fields are required.</p>
+        <div class="field"><label for="p-first">First name</label><input id="p-first" name="firstname" autocomplete="given-name" required></div>
+        <div class="field"><label for="p-last">Last name</label><input id="p-last" name="lastname" autocomplete="family-name" required></div>
+        <div class="field wide"><label for="p-email">Work email</label><input id="p-email" name="email" type="email" inputmode="email" spellcheck="false" autocapitalize="off" autocomplete="email" required></div>
+        <div class="field"><label for="p-org">Organization</label><input id="p-org" name="company" autocomplete="organization" required></div>
+        <div class="field"><label for="p-role">Title</label><input id="p-role" name="jobtitle" autocomplete="organization-title" required></div>
+        <div class="field wide"><label for="p-message">Tell us about your press and/or media request.</label><textarea id="p-message" name="message" rows="4" required></textarea></div>
+        <div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="wide ct-submit">
+          <button type="submit" class="btn btn-primary"><span class="ct-spinner" aria-hidden="true"></span><span class="ct-label">Send Request</span> {% icon "ArrowUpRight01" %}</button>
+          <p class="ct-privacy">VOW uses these details to answer your request. See the <a href="/privacy-policy/">Privacy Policy</a>.</p>
         </div>
-        <noscript><p class="ct-privacy">The form needs JavaScript. You can also email <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>.</p></noscript>
-      </div>
+        <p class="wide ct-status" id="pressStatus" role="alert"></p>
+      </form>
     </div>
   </section>
 
-  <section class="ct-band" id="guests" aria-labelledby="guests-title">
-    <div class="wrap ct-split">
-      <div class="ct-band-copy">
-        <p data-reveal>Attending an event?<br><em>Get VOW GO for guests.</em></p>
-        <ul data-reveal>
-          {%- for a in contact.apps %}
-          <li><a class="btn btn-ghost" href="{{ a.url }}" rel="noopener">{{ a.label }} {% icon "ArrowUpRight01" %}</a></li>
-          {%- endfor %}
-        </ul>
-      </div>
-      <div class="ct-band-title">
-        <i class="ct-line" aria-hidden="true"></i>
-        <h2 id="guests-title" data-ct="big"><span>Your Night,</span> <span>in Your Pocket.</span></h2>
-      </div>
+  <section class="ct-view ct-guests" id="guests" data-view="guests" aria-labelledby="guests-title">
+    <div class="wrap ct-col">
+      <h2 class="ct-title" id="guests-title" tabindex="-1"><span>Your Event,</span> <span>in Your Pocket.</span></h2>
+      <p class="ct-lede">Get the VOW GO guest app</p>
+      <ul class="ct-apps">
+        {%- for a in contact.apps %}
+        <li><a class="btn btn-ghost" href="{{ a.url }}" rel="noopener">{{ a.label }} {% icon "ArrowUpRight01" %}</a></li>
+        {%- endfor %}
+      </ul>
     </div>
   </section>
 </div>

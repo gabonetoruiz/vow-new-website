@@ -1,4 +1,4 @@
-/* Demo and Custom Sales Deck forms: validate, then send to HubSpot (Forms API, no key needed). The demo form posts to the
+/* Demo and press forms: validate, then send to HubSpot (Forms API, no key needed). The demo form posts to the
    same HubSpot form the old contact page used. Field names, their HubSpot object (data-object) and the values must match
    the HubSpot form. A form without a form ID offers to send the details by email instead. */
 (() => {
@@ -9,7 +9,7 @@
   const status = document.getElementById(statusId);
   const button = form.querySelector('[type="submit"]');
   const industries = form.querySelector('#industries');   // demo form only
-  const fields = [...form.querySelectorAll('.field input, .field select')];
+  const fields = [...form.querySelectorAll('.field input, .field select, .field textarea')];
   const boxes = industries ? [...industries.querySelectorAll('input')] : [];
 
   // Demo dates cannot be in the past (today in the visitor's own time zone)
@@ -62,6 +62,7 @@
   };
 
   const showThanks = () => {
+    if (!thanks) { dirty = false; form.reset(); return; }
     dirty = false;
     form.hidden = true;
     thanks.hidden = false;
@@ -75,7 +76,7 @@
     const bad = fields.filter((i) => !check(i));
     const industriesOk = checkIndustries();
     if (bad.length || !industriesOk) {
-      const order = [...form.querySelectorAll('input, select')];
+      const order = [...form.querySelectorAll('input, select, textarea')];
       const first = [...bad, ...(industriesOk ? [] : [boxes[0]])].sort((a, b) => order.indexOf(a) - order.indexOf(b))[0];
       first.focus();
       return;
@@ -93,7 +94,7 @@
     if (!form.dataset.form) {   // not connected to HubSpot yet: nothing is sent, so say so and hand over to email
       const body = fields.map((i) => `${i.labels[0].textContent}: ${i.value.trim()}`).join('\n');
       const link = document.createElement('a');
-      link.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Custom Sales Deck request')}&body=${encodeURIComponent(body)}`;
+      link.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(form.dataset.subject)}&body=${encodeURIComponent(body)}`;
       link.textContent = 'send these details by email';
       status.replaceChildren('Online requests aren’t available yet. Please ', link, '.');
       return;
@@ -127,5 +128,30 @@
   });
   };
   setup('demoForm', 'formThanks', 'formStatus');
-  setup('deckForm', 'deckThanks', 'deckStatus');
+  setup('pressForm', null, 'pressStatus');
+})();
+
+/* Contact views: one at a time, chosen by the address (#demo, #press, #guests; anything else shows the list), so the
+   browser's back button works too. Go Back returns to the list, and from the list to the page the visitor came from. */
+(() => {
+  const box = document.querySelector('[data-views]');
+  if (!box) return;
+  const views = [...box.querySelectorAll('[data-view]')];
+  const back = box.querySelector('[data-back]');
+  const current = () => views.find((v) => v.dataset.view === location.hash.slice(1)) || views[0];
+  const show = (moveFocus) => {
+    const view = current();
+    views.forEach((v) => { v.hidden = v !== view; });
+    box.dataset.current = view.dataset.view;
+    scrollTo({ top: 0, behavior: 'instant' });
+    if (moveFocus) view.querySelector('.ct-title').focus({ preventScroll: true });
+  };
+  back.addEventListener('click', (e) => {
+    if (box.dataset.current) { e.preventDefault(); history.pushState(null, '', location.pathname); show(true); return; }
+    if (document.referrer.startsWith(location.origin) && history.length > 1) { e.preventDefault(); history.back(); }
+  });
+  addEventListener('hashchange', () => show(true));
+  addEventListener('popstate', () => show(false));
+  show(false);
+  addEventListener('load', () => requestAnimationFrame(() => scrollTo({ top: 0, behavior: 'instant' })));
 })();

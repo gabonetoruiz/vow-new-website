@@ -1,0 +1,21 @@
+---
+layout: layouts/base.njk
+title: "Header Options"
+description: "Two phone headers, side by side for review."
+permalink: /header-options/
+styles: [header-options]
+---
+{#- Review page only: delete it before launch. Open it at phone width. #}
+<div class="wrap hdr">
+  <h1>Header options</h1>
+  {%- for option in [{ key: "", name: "A: outlined pair, on the site now" }, { key: " nav-alt", name: "B: soft fill and bare menu icon" }] %}
+  <h2>{{ option.name }}</h2>
+  <div class="nav hdr-bar{{ option.key }}">
+    <div class="wrap">
+      <span class="logo"><svg viewBox="0 0 156 32" aria-hidden="true"><use href="#vow-logo"/></svg></span>
+      <a href="{{ site.connectUrl }}" class="btn btn-line nav-demo">{{ nav.ctaLabel }}</a>
+      <button type="button" class="nav-toggle" aria-label="Open menu">{% icon "Menu09", "i-open" %}</button>
+    </div>
+  </div>
+  {%- endfor %}
+</div>
