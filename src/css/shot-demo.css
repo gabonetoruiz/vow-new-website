@@ -61,3 +61,70 @@
 @keyframes panel-in{0%,18%{transform:translateX(105%)}30%,90%{transform:none}98%,100%{transform:translateX(105%)}}
 @keyframes cam-journey{0%,100%{transform:scale(1.55) translate(-18.5%,-24%)}50%,70%{transform:scale(1.55) translate(-18.5%,-43%)}}
 @keyframes step-lit{0%{opacity:0}4%,18%{opacity:1}30%,100%{opacity:0}}
+
+/* ---------- Media & Entertainment ---------- */
+/* Guest, Group & Host Management: notifications arrive one after another */
+.demo-partners .demo-scene{transform:translate(0,-4%)}
+.note{left:73.6%;width:24.4%;background:#F6F7FD;opacity:0}
+/* Dynamic Seating: the theatre fills block by block */
+.demo-theater .demo-scene{transform:scale(1.3) translate(-11.5%,-12%)}
+.demo-scene .block{opacity:0}
+/* Composed scenes: two screens side by side on a brand background, no camera */
+.demo-invite,.demo-arrival,.demo-gala{background:radial-gradient(70% 90% at 72% 40%,rgba(124,77,219,.55),transparent 75%),linear-gradient(160deg,#251C78,#0F0A4E)}
+.demo-invite .demo-scene,.demo-arrival .demo-scene,.demo-gala .demo-scene{height:100%}
+.demo-scene > .paper,.demo-scene > .phones,.demo-scene > .list,.demo-scene > .alert{position:absolute;width:auto;border-radius:10px;box-shadow:0 22px 40px -16px rgba(5,3,40,.8)}
+/* Branded Guest Experiences: the invitation, then the guest's phones */
+.demo-scene > .paper{left:10%;top:7%;height:100%}
+.demo-scene > .phones{right:9%;top:6%;height:90%;box-shadow:none;filter:drop-shadow(0 22px 26px rgba(5,3,40,.65))}
+/* Red Carpet & Live Operations: the check-in list, then the arrival alert */
+.demo-scene > .list{left:7%;top:7%;height:auto;width:48%}
+.demo-scene > .alert{right:7%;top:9%;height:82%;border-radius:16px}
+
+/* ---------- Philanthropy & Nonprofits ---------- */
+/* Groups & Table Hosts: two tables are seated */
+.demo-tables .demo-scene{transform:scale(1.35) translate(-13%,-6%)}
+.t4{clip-path:circle(6.6% at 44.8% 18.4%)}
+.t3{clip-path:circle(6.8% at 56.2% 45.6%)}
+/* Personalized Journeys: the send form fills in and is scheduled */
+.demo-send .demo-scene{transform:scale(1.45) translate(-31%,-26%)}
+.field-lit{border-radius:6px;border:2px solid #6A38F5;background:rgba(106,56,245,.14);box-shadow:0 0 0 3px rgba(106,56,245,.18),0 0 18px 2px rgba(106,56,245,.45);opacity:0}
+/* Seating & VIP Arrivals: the floor plan with the arrival alert over it */
+.floor{position:absolute;inset:0;overflow:hidden}
+.floor img{position:absolute;left:0;top:0;width:100%;height:auto;transform-origin:0 0;transform:scale(1.6) translate(-24%,-4%)}
+.demo-gala .demo-scene > .alert{right:5%;top:14%;height:74%}
+
+@media (prefers-reduced-motion:no-preference){
+  .demo.is-live .floor img,.demo.is-live .paper,.demo.is-live .phones,.demo.is-live .list,.demo.is-live .alert{animation-duration:var(--t);animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.45,0,.25,1)}
+  .demo-partners.is-live .demo-scene{animation-name:cam-partners}
+  .demo-partners.is-live .note{animation-name:note-in;animation-delay:calc(var(--i) * var(--t) * .09);animation-fill-mode:backwards}
+  .demo-theater.is-live .demo-scene{animation-name:cam-theater}
+  .demo-theater.is-live .block{animation-name:block-fill;animation-delay:calc(var(--i) * var(--t) * .11);animation-fill-mode:backwards}
+  .demo-invite.is-live .paper{animation-name:paper-in}
+  .demo-invite.is-live .phones{animation-name:phones-in}
+  .demo-arrival.is-live .list{animation-name:list-scroll}
+  .demo-arrival.is-live .alert{animation-name:alert-in}
+  .demo-tables.is-live .demo-scene{animation-name:cam-tables}
+  .demo-tables.is-live .t4{animation-name:seat-a}
+  .demo-tables.is-live .t3{animation-name:seat-b}
+  .demo-send.is-live .demo-scene{animation-name:cam-send}
+  .demo-send.is-live .field-lit{animation-name:step-lit;animation-delay:calc(var(--i) * var(--t) * .11);animation-fill-mode:backwards}
+  .demo-gala.is-live .floor img{animation-name:cam-gala}
+  .demo-gala.is-live .alert{animation-name:alert-in}
+}
+@keyframes cam-partners{0%,100%{transform:translate(0,-2%)}18%,40%{transform:scale(1.75) translate(-43%,-22%)}62%,86%{transform:scale(1.75) translate(-43%,-50%)}}
+@keyframes note-in{0%,10%{opacity:1;transform:none}16%{opacity:0;transform:translateX(12%)}88%{opacity:0;transform:translateX(12%)}96%,100%{opacity:1;transform:none}}
+@keyframes cam-theater{0%,100%{transform:scale(1) translate(0,-4%)}24%,78%{transform:scale(1.55) translate(-18%,-15%)}}
+@keyframes block-fill{0%,10%{opacity:1}18%,52%{opacity:0}53%,92%{opacity:0}100%{opacity:1}}
+@keyframes paper-in{0%{opacity:0;transform:translateY(14%)}12%,92%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-4%)}}
+@keyframes phones-in{0%,28%{opacity:0;transform:translateY(24%)}44%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes list-scroll{0%,16%{transform:translateY(0)}60%,86%{transform:translateY(-30%)}100%{transform:translateY(0)}}
+@keyframes alert-in{0%,34%{opacity:0;transform:translateX(18%) scale(.9)}44%{opacity:1;transform:translateX(-2%) scale(1.03)}49%,90%{opacity:1;transform:none}98%,100%{opacity:0;transform:translateX(10%)}}
+@keyframes cam-tables{0%,100%{transform:scale(1) translate(0,-4%)}20%,82%{transform:scale(1.6) translate(-22%,-5%)}}
+@keyframes seat-a{0%,18%{opacity:1;--sweep:0%}46%{opacity:1;--sweep:100%}47%,92%{opacity:0;--sweep:100%}93%{opacity:0;--sweep:0%}100%{opacity:1;--sweep:0%}}
+@keyframes seat-b{0%,46%{opacity:1;--sweep:0%}74%{opacity:1;--sweep:100%}75%,92%{opacity:0;--sweep:100%}93%{opacity:0;--sweep:0%}100%{opacity:1;--sweep:0%}}
+@keyframes cam-send{0%,34%{transform:scale(1.65) translate(-39%,-24%)}46%,76%{transform:scale(1.65) translate(-39%,-39%)}88%,92%{transform:scale(1.2) translate(-2%,-12%)}100%{transform:scale(1.65) translate(-39%,-24%)}}
+@keyframes cam-gala{0%,100%{transform:scale(1.6) translate(-24%,-4%)}45%,60%{transform:scale(1.9) translate(-30%,-12%)}}
+@media (prefers-reduced-motion:no-preference){
+  .demo-tables.is-live .t4{-webkit-mask-image:conic-gradient(from -20deg at 44.8% 18.4%,transparent var(--sweep),#000 0);mask-image:conic-gradient(from -20deg at 44.8% 18.4%,transparent var(--sweep),#000 0)}
+  .demo-tables.is-live .t3{-webkit-mask-image:conic-gradient(from -20deg at 56.2% 45.6%,transparent var(--sweep),#000 0);mask-image:conic-gradient(from -20deg at 56.2% 45.6%,transparent var(--sweep),#000 0)}
+}

@@ -187,25 +187,29 @@
           "title": "Guest, Group & Host Management",
           "text": "Coordinate VIPs, talent, press, corporate partners and sponsors across continuously changing guest lists.",
           "shot": "Guest management & notification center",
-          "icon": "Chair01"
+          "icon": "Chair01",
+          "demo": "partners"
         },
         {
           "title": "Dynamic Seating & Allocations",
           "text": "Manage holds, priority seating, group assignments and last-minute guest substitutions with live visibility.",
           "shot": "Interactive theater seating & floor plans",
-          "icon": "Globe02"
+          "icon": "Globe02",
+          "demo": "theater"
         },
         {
           "title": "Branded Guest Experiences",
           "text": "Personalize invitations, confirmations, event information and digital credentials across every guest journey.",
           "shot": "Branded communications & mobile guest app",
-          "icon": "UserMultiple02"
+          "icon": "UserMultiple02",
+          "demo": "invite"
         },
         {
           "title": "Red Carpet & Live Operations",
           "text": "Coordinate arrivals, handlers, security and access teams, keeping the right people informed as changes happen.",
           "shot": "Check-in, access control & arrival alerts",
-          "icon": "Notification01"
+          "icon": "Notification01",
+          "demo": "arrival"
         }
       ]
     },
@@ -311,19 +315,22 @@
           "title": "Groups & Table Hosts",
           "text": "Empower donors, table hosts and committees to manage their guests and allocations with dedicated access.",
           "shot": "Host management & table assignments",
-          "icon": "Globe02"
+          "icon": "Globe02",
+          "demo": "tables"
         },
         {
           "title": "Personalized Journeys and Comms",
           "text": "Deliver highly personalized event communications across donors and all stakeholder segments.",
           "shot": "Branded communications & automated journeys",
-          "icon": "UserMultiple02"
+          "icon": "UserMultiple02",
+          "demo": "send"
         },
         {
           "title": "Seating & VIP Arrivals",
           "text": "Real-time seating changes for event teams, hosts and guests. VIP arrival alerts so teams can focus on what matters most.",
           "shot": "Dynamic banquet seating & arrival notifications",
-          "icon": "Notification01"
+          "icon": "Notification01",
+          "demo": "gala"
         }
       ]
     },
