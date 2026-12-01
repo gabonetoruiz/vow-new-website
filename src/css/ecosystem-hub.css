@@ -24,29 +24,17 @@
   font:500 clamp(14px,2.3cqw,20px)/1.2 var(--font-display);letter-spacing:-.015em;
   border:1px solid rgba(149,164,255,.75);background:linear-gradient(165deg,#34328C,#1D1A66);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 30px -16px rgba(5,3,40,.9)}
 
-/* A: radial, one pill above and below, two on each side */
-.hub-radial li:nth-child(1){--x:50%;--y:8%}
-.hub-radial li:nth-child(2){--x:86%;--y:27%}
-.hub-radial li:nth-child(3){--x:86%;--y:73%}
-.hub-radial li:nth-child(4){--x:50%;--y:92%}
-.hub-radial li:nth-child(5){--x:14%;--y:73%}
-.hub-radial li:nth-child(6){--x:14%;--y:27%}
-/* B: flow, three above and three below, joined through VOW */
-.hub-flow li:nth-child(1){--x:17%;--y:10%}
-.hub-flow li:nth-child(2){--x:50%;--y:10%}
-.hub-flow li:nth-child(3){--x:83%;--y:10%}
-.hub-flow li:nth-child(4){--x:17%;--y:90%}
-.hub-flow li:nth-child(5){--x:50%;--y:90%}
-.hub-flow li:nth-child(6){--x:83%;--y:90%}
-.hub-flow .hub-ring{display:none}
-.hub-flow span{width:31cqw;max-width:240px}
+/* one pill above and below, two on each side */
+.hub-nodes li:nth-child(1){--x:50%;--y:8%}
+.hub-nodes li:nth-child(2){--x:86%;--y:27%}
+.hub-nodes li:nth-child(3){--x:86%;--y:73%}
+.hub-nodes li:nth-child(4){--x:50%;--y:92%}
+.hub-nodes li:nth-child(5){--x:14%;--y:73%}
+.hub-nodes li:nth-child(6){--x:14%;--y:27%}
 /* On narrow stages the side pills sit against the edges, and every pill stays inside */
 @container (max-width:520px){
-  .hub-radial li:nth-child(2),.hub-radial li:nth-child(3){left:auto;right:0;translate:0 -50%}
-  .hub-radial li:nth-child(5),.hub-radial li:nth-child(6){left:0;translate:0 -50%}
-  .hub-flow li:nth-child(3n+1){left:0;translate:0 -50%}
-  .hub-flow li:nth-child(3n){left:auto;right:0;translate:0 -50%}
-  .hub-flow span{width:31.5cqw;min-height:64px;padding:8px 6px}
+  .hub-nodes li:nth-child(2),.hub-nodes li:nth-child(3){left:auto;right:0;translate:0 -50%}
+  .hub-nodes li:nth-child(5),.hub-nodes li:nth-child(6){left:0;translate:0 -50%}
 }
 @media (prefers-reduced-motion:no-preference){
   .hub.is-live .hub-pulse{animation:hub-pulse 4.8s var(--ease) infinite;animation-delay:calc(var(--i) * .8s)}
@@ -57,10 +45,6 @@
 @keyframes hub-pulse{0%{stroke-dasharray:14 200;stroke-dashoffset:14;opacity:0}4%{opacity:1}26%{stroke-dasharray:14 200;stroke-dashoffset:-100;opacity:1}30%,100%{stroke-dasharray:14 200;stroke-dashoffset:-100;opacity:0}}
 @keyframes hub-lit{0%,16%{border-color:rgba(149,164,255,.75)}26%{border-color:var(--paper);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 4px rgba(149,164,255,.25),0 0 36px 4px rgba(76,102,240,.75)}52%,100%{border-color:rgba(149,164,255,.75)}}
 @keyframes hub-breathe{50%{scale:1.06;opacity:.6}}
-
-/* labels on the review page */
-.option-label{padding:28px 0;background:var(--midnight);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.option-label.option-first{padding-top:calc(var(--nav-h) + 28px)}
 
 /* Phones: the five words read as one line under the drawing, as in Jennifer's reference, not as a three-row table */
 @media (max-width:600px){

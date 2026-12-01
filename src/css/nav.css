@@ -62,9 +62,6 @@
   .nav-open .nav-demo{display:none}                 /* the open menu has its own button */
   .nav-open .nav-toggle{margin-left:auto}
   .nav .logo svg{height:18px}
-  /* Option B (see /header-options/): no outlines, a soft fill behind Contact VOW and a bare menu icon */
-  .nav-alt .nav-demo{min-height:44px;border-color:transparent;background:rgba(149,164,255,.18)}
-  .nav-alt .nav-toggle{border-color:transparent;background:none;margin-right:-10px}
   html.nav-open{overflow:hidden}
 
   .nav-panel{position:fixed;inset:0;z-index:1;flex-direction:column;align-items:stretch;gap:0;

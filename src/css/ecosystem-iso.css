@@ -41,8 +41,3 @@
   .iso-legend dd{color:var(--mist);font-size:15px}
 }
 
-/* labels on the review page (/ecosystem-options/) */
-.option-label{padding:28px 0;background:var(--midnight);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.option-label.option-first{padding-top:calc(var(--nav-h) + 28px)}
-.option-label h1{font-family:var(--font-display);font-weight:500;font-size:28px;letter-spacing:-.02em}
-.option-label p{color:var(--mist);font-size:15px}

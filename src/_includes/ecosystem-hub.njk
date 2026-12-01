@@ -1,21 +1,15 @@
-{#- Ecosystem: VOW at the centre and six connected pills. Set `eco` (an entry of _data/ecosystem.json) before including;
-    `hubLayout` ("radial" by default, or "flow") is only used by /ecosystem-options/. Sector entries also carry a subtitle
+{#- Ecosystem: VOW at the centre and six connected pills. Set `eco` (an entry of _data/ecosystem.json) before including. Sector entries also carry a subtitle
     per pill, the four words around VOW (ring) and the connected systems (integrations). Styles: ecosystem-hub.css. #}
-{%- set layout = hubLayout or "radial" %}
-<section class="section ecosystem hub-section" aria-labelledby="eco-hub-{{ layout }}">
+<section class="section ecosystem hub-section" aria-labelledby="eco-hub-title">
   <div class="wrap">
     <div class="eco-head">
       <p class="eyebrow" data-reveal>{{ eco.eyebrow }}</p>
-      <h2 class="h2" id="eco-hub-{{ layout }}" data-reveal>{% for line in eco.title %}<span>{{ line }}</span> {% endfor %}</h2>
+      <h2 class="h2" id="eco-hub-title" data-reveal>{% for line in eco.title %}<span>{{ line }}</span> {% endfor %}</h2>
       <p class="eco-closing" data-reveal>{{ eco.closing }}</p>
     </div>
-    <div class="hub hub-{{ layout }}{% if eco.ring %} hub-detail{% endif %}" data-eco-hub>
+    <div class="hub{% if eco.ring %} hub-detail{% endif %}" data-eco-hub>
       <svg class="hub-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        {%- if layout == "radial" %}
         {%- set ends = ["50 8", "86 27", "86 73", "50 92", "14 73", "14 27"] %}
-        {%- else %}
-        {%- set ends = ["17 10", "50 10", "83 10", "17 90", "50 90", "83 90"] %}
-        {%- endif %}
         {%- for end in ends %}
         <path class="hub-line" d="M50 50 L{{ end }}"/><path class="hub-pulse" pathLength="100" style="--i:{{ loop.index0 }}" d="M50 50 L{{ end }}"/>
         {%- endfor %}
