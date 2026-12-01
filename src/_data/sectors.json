@@ -429,25 +429,29 @@
           "title": "Private Client Experiences",
           "text": "Deliver highly personalized invitations and exclusive experiences for clients, prospects and relationship owners.",
           "shot": "Private event microsites & personalized invitations",
-          "icon": "Chair01"
+          "icon": "Chair01",
+          "demo": "invitation"
         },
         {
           "title": "Executive Hospitality",
           "text": "Coordinate travel details, accommodations, itineraries, seating and access for important guests.",
           "shot": "Hospitality command center & mobile itineraries",
-          "icon": "Globe02"
+          "icon": "Globe02",
+          "demo": "rooms"
         },
         {
           "title": "Relationship Owner Management",
           "text": "Give executives, partners and client-facing teams visibility into their own guests and experiences.",
           "shot": "VOW HOST & configurable permissions",
-          "icon": "UserMultiple02"
+          "icon": "UserMultiple02",
+          "demo": "owners"
         },
         {
           "title": "Branded Events & Communications",
           "text": "Manage private events, branded communications, guest journeys and live operations in one environment.",
           "shot": "Communication studio & live event dashboard",
-          "icon": "Notification01"
+          "icon": "Notification01",
+          "demo": "builder"
         }
       ]
     },
@@ -546,25 +550,29 @@
           "title": "Inventory, Allocations & Entitlements",
           "text": "Coordinate available inventory, assigned benefits and guest entitlements across corporate partners, groups and programs.",
           "shot": "Inventory & allocation management",
-          "icon": "Chair01"
+          "icon": "Chair01",
+          "demo": "stats"
         },
         {
           "title": "Multi-Wave Guest Management",
           "text": "Manage guests, hosts and delegations across days, waves, venues, air, hotel, transport and more.",
           "shot": "Multi-event hospitality command center",
-          "icon": "Globe02"
+          "icon": "Globe02",
+          "demo": "waves"
         },
         {
           "title": "Personalized Guest Itineraries",
           "text": "Deliver branded individual schedules, access passes, hospitality details and live updates across every official session and private event.",
           "shot": "Mobile guest app & personal itineraries",
-          "icon": "UserMultiple02"
+          "icon": "UserMultiple02",
+          "demo": "phones"
         },
         {
           "title": "Connected Operations",
           "text": "Coordinate organizing teams, hospitality providers and collaborators with permissioned access across integrated systems.",
           "shot": "Roles, permissions & enterprise integrations",
-          "icon": "Notification01"
+          "icon": "Notification01",
+          "demo": "perms"
         }
       ]
     },
