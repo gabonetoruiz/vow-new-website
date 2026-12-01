@@ -9,7 +9,8 @@
 .prod.go .prod-visual::after{background:linear-gradient(180deg,rgba(15,10,78,.1) 45%,rgba(24,52,105,.92))}
 .reality,.commit{isolation:isolate}
 .reality::before,.commit::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(42% 55% at 88% 30%,rgba(106,56,245,.2),transparent 70%),radial-gradient(34% 45% at 6% 82%,rgba(45,76,215,.2),transparent 70%)}
+  /* both glows fade out before the edges of the section, so the background stays continuous */
+  background:radial-gradient(38% 42% at 88% 45%,rgba(106,56,245,.2),transparent 100%),radial-gradient(34% 40% at 6% 52%,rgba(45,76,215,.2),transparent 100%)}
 .reality-cards li{background:linear-gradient(160deg,rgba(106,56,245,.18),rgba(21,23,103,.18) 60%)}
 .pillar-icon{background:linear-gradient(145deg,rgba(106,56,245,.45),rgba(45,76,215,.16))}
 .cta-glow.g2{background:radial-gradient(closest-side,rgba(161,131,247,.42),rgba(106,56,245,.18) 60%,transparent 78%)}
@@ -31,3 +32,11 @@
 .prod.go .prod-visual.has-demo{background:linear-gradient(160deg,#8A8CA4,#6B6D8C)}
 .prod.host .prod-visual.has-demo{flex:0 0 min(46%,520px);aspect-ratio:16/10;margin:0;border-radius:var(--r-tile);border:1px solid var(--rule)}
 @media (max-width:600px){.prod.host .prod-visual.has-demo{flex:none;width:100%;aspect-ratio:16/11}}
+
+/* Built for Your Reality: an animated screen heads each card, in place of its icon */
+.reality-viz{position:relative;aspect-ratio:16/9;margin:-28px -28px 22px;overflow:hidden;border-radius:var(--r-tile) var(--r-tile) 0 0;border-bottom:1px solid var(--rule)}
+@media (max-width:600px){.reality-viz{margin:-24px -24px 20px}}
+
+/* Capabilities (test): one card shows its product scene under the text once opened */
+.cap-viz{position:relative;aspect-ratio:16/9;margin:0 24px var(--cap-pad) 70px;overflow:hidden;border-radius:12px;border:1px solid var(--rule)}
+@media (max-width:600px){.cap-viz{margin:0 14px 16px;border-radius:10px}}

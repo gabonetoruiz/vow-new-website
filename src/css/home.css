@@ -109,8 +109,10 @@
 
 /* platform capabilities */
 .capab .head{margin-bottom:56px}
-.feature-section{border-top:1px solid var(--rule)}
-.feature-section h2.eyebrow{display:block;font-family:var(--font-body);font-weight:500;margin-bottom:28px}
+/* The headline with the three promises and the list share one flow: a gap, no divider, and a subtitle in the style of the closing line */
+.promise-section{padding-bottom:clamp(40px,5vw,72px)}
+.feature-section{padding-top:0}
+.cap-sub{margin-bottom:clamp(28px,3vw,40px);font-weight:400;font-size:clamp(26px,2.8vw,36px);letter-spacing:-.03em;line-height:1.2}
 /* The three promises: one lit panel, large type and no icons in boxes, so they never read as three more capabilities */
 .promises{list-style:none;position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,1fr);
   border-radius:var(--r-panel);border:1px solid rgba(149,164,255,.55);overflow:hidden;

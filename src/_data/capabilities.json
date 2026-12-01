@@ -36,7 +36,8 @@
       {
         "title": "Venue Maps, Floor Plans & Seating",
         "text": "Create interactive venue layouts, assign tables and seats, and collaborate on seating changes in real-time.",
-        "icon": "Chair01"
+        "icon": "Chair01",
+        "demo": "theater"
       },
       {
         "title": "Tickets, Passes & Credentials",

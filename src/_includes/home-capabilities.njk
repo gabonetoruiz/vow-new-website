@@ -14,7 +14,7 @@
 
 <section class="section capab feature-section" id="features" aria-labelledby="features-title">
   <div class="wrap">
-    <h2 class="eyebrow" id="features-title" data-reveal>CAPABILITIES &amp; FEATURES</h2>
+    <h2 class="cap-sub" id="features-title" data-reveal>Capabilities &amp; Features</h2>
     {#- Descriptions are in the page and open without JavaScript; js/capabilities.js folds them, one open at a time #}
     <div class="cap-cols" data-capabilities>
       {%- for column in capabilities.columns %}
@@ -27,7 +27,11 @@
             <span class="cap-name">{{ item.title }}{% if item.soon %}<span class="cap-soon">Coming soon</span>{% endif %}</span>
             {% icon "ArrowDown01", "cap-chevron" %}
           </button></h3>
-          <div class="cap-panel" id="cap-{{ c }}-{{ loop.index }}"><div><p>{{ item.text }}</p></div></div>
+          <div class="cap-panel" id="cap-{{ c }}-{{ loop.index }}"><div><p>{{ item.text }}</p>
+            {%- if item.demo %}
+            {#- Test: one capability with its product scene, shown only once its card is open #}
+            <div class="cap-viz">{% set i = { demo: item.demo, shot: item.title } %}{% include "shot-demo.njk" %}</div>
+            {%- endif %}</div></div>
         </li>
         {%- endfor %}
       </ul>

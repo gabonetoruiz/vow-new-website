@@ -66,7 +66,7 @@
     <img class="alert" src="{{ screens }}arrived.webp" alt="" width="492" height="600" loading="lazy" decoding="async">
   {%- elif lits[i.demo] %}
     {%- set L = lits[i.demo] %}
-    <div class="stage" style="--c0:{{ L.c0 }};--c1:{{ L.c1 }}">
+    <div class="demo-stage" style="--c0:{{ L.c0 }};--c1:{{ L.c1 }}">
       <img src="{{ screens }}{{ L.img }}.webp" alt="" width="{{ L.w }}" height="{{ L.h }}" loading="lazy" decoding="async">
       {%- for n in L.boxes %}
       <span class="lit" style="left:{{ n[0] }}%;top:{{ n[1] }}%;width:{{ n[2] }}%;height:{{ n[3] }}%;--i:{{ loop.index0 }}"></span>
