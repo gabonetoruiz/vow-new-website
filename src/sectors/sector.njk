@@ -8,12 +8,12 @@ permalink: "/sectors/{{ sector.slug }}/"
 eleventyComputed:
   title: "{{ sector.name }}"
   description: "{{ sector.intro }}"
-styles: [inner, sector, ecosystem, ecosystem-hub]
-scripts: [cards, ecosystem-hub]
+styles: [inner, sector, ecosystem, ecosystem-hub, shot-demo]
+scripts: [cards, ecosystem-hub, shot-demo]
 motion: [reveal, hover, sector]
 ---
 {#- Copy: VOW_2027_All_Five_Sectors_APPROVED_FINAL.pdf (29/11), in _data/sectors.json. "shot" describes the product image
-    still to come for each card: add "image" to a card to replace its placeholder. #}
+    of each card: "demo" names its animated scene (_includes/shot-demo.njk); cards without one show a placeholder icon. #}
 <section class="sector-hero" aria-labelledby="sector-title">
   <div class="wrap sector-copy">
     <p class="kicker">{{ sector.name }}</p>
@@ -63,7 +63,7 @@ motion: [reveal, hover, sector]
       {%- for i in sector.action.items %}
       <li class="shot glow" data-reveal>
         <div class="shot-media">
-          {%- if i.image %}<img src="{{ i.image }}" alt="{{ i.shot }}" loading="lazy" decoding="async">{% else %}{% icon i.icon %}{% endif -%}
+          {%- if i.demo %}{% include "shot-demo.njk" %}{% else %}{% icon i.icon %}{% endif -%}
         </div>
         <div class="shot-copy"><h3>{{ i.title }}</h3><p>{{ i.text }}</p></div>
       </li>

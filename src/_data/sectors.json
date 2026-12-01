@@ -65,25 +65,29 @@
           "title": "Premium Hospitality",
           "text": "Manage premium inventory, allocations, seating, guests, groups and personalized itineraries.",
           "shot": "Dynamic seating & hospitality command center",
-          "icon": "Chair01"
+          "icon": "Chair01",
+          "demo": "suite"
         },
         {
           "title": "Membership Experiences",
           "text": "Create personalized microsites for exclusive member privileges, experiences and year-round engagement.",
           "shot": "Membership entitlement destination",
-          "icon": "Globe02"
+          "icon": "Globe02",
+          "demo": "invitation"
         },
         {
           "title": "Partner & Host Management",
           "text": "Empower partners, sponsors and relationship owners to manage their guests, allocations and entitlements.",
           "shot": "VOW HOST & partner allocations",
-          "icon": "UserMultiple02"
+          "icon": "UserMultiple02",
+          "demo": "groups"
         },
         {
           "title": "Event Operations",
           "text": "Orchestrate communications, guest journeys, logistics, arrivals and live changes across every event.",
           "shot": "Guest journeys & live notifications",
-          "icon": "Notification01"
+          "icon": "Notification01",
+          "demo": "journey"
         }
       ]
     },

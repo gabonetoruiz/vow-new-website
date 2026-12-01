@@ -13,7 +13,7 @@
   };
 
   const buttons = document.querySelectorAll('[data-motion-toggle]');
-  const hasLoops = document.querySelector('#heroCanvas, .logo-marquee, .cta, .cs-glows, .live-dot, [data-eco], [data-eco-iso], [data-eco-hub]');
+  const hasLoops = document.querySelector('#heroCanvas, .logo-marquee, .cta, .cs-glows, .live-dot, [data-eco], [data-eco-iso], [data-eco-hub], [data-demo]');
   if (!hasLoops || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const sync = () => (document.documentElement.classList.toggle('motion-paused', paused), buttons).forEach((b) => {

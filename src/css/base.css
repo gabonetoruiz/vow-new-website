@@ -111,9 +111,9 @@ body:has(.consent:not([hidden])){padding-bottom:250px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
-/* Phones: the three legal links share one line */
+/* Phones: the three legal links share one line; "Pause Motion", when shown, may wrap under them */
 @media (min-width:375px) and (max-width:480px){
   .foot-base{font-size:13px}
-  .legal{flex-wrap:nowrap;white-space:nowrap}
+  .legal a,.legal button{white-space:nowrap}
   .legal a,.legal button{padding:0 8px}
 }

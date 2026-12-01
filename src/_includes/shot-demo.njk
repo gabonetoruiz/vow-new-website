@@ -1,0 +1,27 @@
+{#- Animated product screen of a sector card. `i.demo` picks the scene; the screens come from the Figma page
+    "GO / PRO IMAGES" (assets/img/product/screens/). Styles: shot-demo.css, script: shot-demo.js. #}
+{%- set screens = "/assets/img/product/screens/" %}
+<div class="demo demo-{{ i.demo }}" data-demo role="img" aria-label="{{ i.shot }}">
+  <div class="demo-scene">
+  {%- if i.demo == "suite" %}
+    <img src="{{ screens }}suite.jpg" alt="" width="2200" height="1399" loading="lazy" decoding="async">
+    {#- Pale copies cover the assigned seats and lift as each seat is filled #}
+    <span class="veil veil-row"><img src="{{ screens }}suite.jpg" alt="" loading="lazy" decoding="async"></span>
+    <span class="veil veil-table"><img src="{{ screens }}suite.jpg" alt="" loading="lazy" decoding="async"></span>
+  {%- elif i.demo == "invitation" %}
+    <img src="{{ screens }}invitation.jpg" alt="" width="2200" height="1375" loading="lazy" decoding="async">
+    <span class="tint"><img src="{{ screens }}invitation.jpg" alt="" loading="lazy" decoding="async"></span>
+    <span class="pick"></span>
+  {%- elif i.demo == "groups" %}
+    <img src="{{ screens }}groups-table.jpg" alt="" width="2200" height="1151" loading="lazy" decoding="async">
+    <span class="row-pick"></span>
+    <img class="panel" src="{{ screens }}groups-panel.jpg" alt="" width="423" height="900" loading="lazy" decoding="async">
+  {%- elif i.demo == "journey" %}
+    <img src="{{ screens }}journey.jpg" alt="" width="2200" height="1375" loading="lazy" decoding="async">
+    {#- One light per step, placed on the step's box in the 1440 x 900 screen #}
+    {%- for n in [[596.5,270.1,270.3], [597.6,366.9,270.3], [653.5,522.2,154.2], [653.5,620.5,154.2], [595.4,729.5,270.3], [652.3,800.3,154.2]] %}
+    <span class="step" style="--x:{{ n[0] / 14.4 }}%;--y:{{ n[1] / 9 }}%;--w:{{ n[2] / 14.4 }}%;--i:{{ loop.index0 }}"></span>
+    {%- endfor %}
+  {%- endif %}
+  </div>
+</div>
