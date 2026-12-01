@@ -50,7 +50,7 @@ src/
 
 ## Contact page
 `src/contact.njk` (styles `contact.css`, script `contact.js`) is the "Let's connect" experience: logo, Go Back and one view at a
-time (`#demo`, `#press`, `#guests`), without the site header or footer (`bare: true`). Options, addresses, app and social links and
+time (`#demo`, `#press`, `#guests`), without the site header (`bare: true`) and with the usual footer. Options, addresses, app and social links and
 the form settings are in `src/_data/contact.json`. The demo form posts to the existing HubSpot form (portal and form ID in that
 file), so its field names and options must stay in step with HubSpot. The press form has no HubSpot form yet and hands over to
 email. Options without their own destination (15-minute conversation, partnerships, both supports) open email for now.

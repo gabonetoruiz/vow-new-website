@@ -12,7 +12,7 @@
     { "label": "X", "icon": "NewTwitter", "url": "https://twitter.com/vownetwork/" }
   ],
   "paths": [
-    { "title": "Experience VOW in action", "text": "Schedule a highly personalized 30-minute demonstration.", "view": "demo" },
+    { "title": "Experience VOW in action", "text": "Schedule a highly personalized 30-minute demo.", "view": "demo" },
     { "title": "Explore the possibilities", "text": "Schedule a 15-minute introductory conversation.", "subject": "15-minute introductory conversation" },
     { "title": "Discuss business & partnership opportunities", "text": "Connect with our Executive Partnerships team.", "subject": "Business and partnership opportunities" },
     { "title": "Reach out for press & media inquiries", "text": "Connect with Marketing & Communications.", "view": "press" }

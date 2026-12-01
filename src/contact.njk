@@ -1,12 +1,12 @@
 ---
 layout: layouts/base.njk
 title: Contact VOW
-description: "Schedule a VOW demonstration or conversation, reach the partnerships or communications teams, or get guest support."
+description: "Schedule a VOW demo or conversation, reach the partnerships or communications teams, or get guest support."
 bare: true
 styles: [contact]
 scripts: [contact]
 ---
-{#- The engagement experience keeps only the VOW logo, Go Back and the action of each view (bare: no header or footer).
+{#- The engagement experience keeps the VOW logo, Go Back and the action of each view (bare: no site header), above the footer.
     js/contact.js shows one view at a time (#demo, #press, #guests); without JavaScript they all show, one after another.
     Destinations that have no page or scheduler yet go to the support address with their own subject (_data/contact.json, paths). #}
 <div class="ct" data-views>
@@ -44,7 +44,7 @@ scripts: [contact]
   <section class="ct-view" id="demo" data-view="demo" aria-labelledby="demo-title">
     <div class="wrap ct-col">
       <h2 class="ct-title" id="demo-title" tabindex="-1">Experience VOW in action</h2>
-      <p class="ct-lede">Schedule a highly personalized 30-minute demonstration.</p>
+      <p class="ct-lede">Schedule a highly personalized 30-minute demo.</p>
         <form class="ct-form" id="demoForm" novalidate data-hs-do-not-collect="true"
               data-portal="{{ contact.hubspot.portalId }}" data-form="{{ contact.hubspot.formId }}">
           <p class="ct-required">All fields are required.</p>
