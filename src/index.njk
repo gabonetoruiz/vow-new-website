@@ -2,8 +2,8 @@
 layout: layouts/base.njk
 pageTitle: "VOW — Premium event & guest technology"
 description: "B2B2VIP technology connecting the teams behind extraordinary events with the guests at the heart of them."
-styles: [home, ecosystem, ecosystem-hub, depth]
-scripts: [hero-gradient, segments, sectors, cards, reel, capabilities, ecosystem-hub]
+styles: [home, ecosystem, ecosystem-hub, depth, shot-demo]
+scripts: [hero-gradient, segments, sectors, cards, reel, capabilities, ecosystem-hub, shot-demo]
 motion: [hero, reveal, hover, depth, marquee, cta, products]
 ---
 
@@ -127,7 +127,11 @@ motion: [hero, reveal, hover, depth, marquee, cta, products]
     <div class="prod-grid">
       {%- for p in products %}
       <article class="prod {{ p.key }}" aria-labelledby="{{ p.key }}-title">
-        {%- if p.image %}
+        {%- if p.demo %}
+        <div class="prod-visual has-demo">
+          {%- set i = { demo: p.demo, shot: p.alt } %}{% include "shot-demo.njk" %}
+        </div>
+        {%- elif p.image %}
         <div class="prod-visual">
           <img class="bg" src="{{ p.bg }}" alt="" width="1920" height="1280" loading="lazy" decoding="async">
           <picture><source srcset="{{ p.image }}.avif" type="image/avif"><img src="{{ p.image }}.webp" alt="{{ p.alt }}" width="{{ p.imageW }}" height="{{ p.imageH }}" loading="lazy" decoding="async"></picture>

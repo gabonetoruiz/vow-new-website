@@ -14,7 +14,8 @@
     "image": "/assets/img/product/pro-dashboard",
     "imageW": 1400,
     "imageH": 821,
-    "alt": "VOW PRO on a laptop: an event seating map beside a guest list with seat assignments"
+    "alt": "VOW PRO: a theatre seating map filling up beside a guest list with seat assignments",
+    "demo": "theater"
   },
   {
     "key": "go",
@@ -31,7 +32,8 @@
     "image": "/assets/img/product/go-access-pass",
     "imageW": 900,
     "imageH": 1153,
-    "alt": "VOW GO on two phones: a guest’s event home screen and a digital access pass with a QR code"
+    "alt": "VOW GO on three phones: a guest profile, the event help screen and concierge support",
+    "demo": "phones"
   },
   {
     "key": "host",
@@ -43,6 +45,8 @@
       "Guest & group management",
       "Allocations & live visibility"
     ],
-    "icon": "UserGroup"
+    "icon": "UserGroup",
+    "alt": "VOW HOST: a group is selected and its host panel opens with hosts and access settings",
+    "demo": "groups"
   }
 ]
