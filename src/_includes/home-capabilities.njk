@@ -35,10 +35,7 @@
             {% icon "ArrowDown01", "cap-chevron" %}
           </button></h3>
           <div class="cap-panel" id="cap-{{ c }}-{{ loop.index }}"><div><p>{{ item.text }}</p>
-            {%- if item.demo %}
-            {#- Test: one capability with its product scene, shown only once its card is open #}
-            <div class="cap-viz">{% set i = { demo: item.demo, shot: item.title } %}{% include "shot-demo.njk" %}</div>
-            {%- endif %}</div></div>
+</div></div>
         </li>
         {%- endfor %}
       </ul>

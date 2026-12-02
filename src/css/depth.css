@@ -35,6 +35,3 @@
 .reality-viz{position:relative;aspect-ratio:16/9;margin:-28px -28px 22px;overflow:hidden;border-radius:var(--r-tile) var(--r-tile) 0 0;border-bottom:1px solid var(--rule)}
 @media (max-width:600px){.reality-viz{margin:-24px -24px 20px}}
 
-/* Capabilities (test): one card shows its product scene under the text once opened */
-.cap-viz{position:relative;aspect-ratio:16/9;margin:0 24px var(--cap-pad) 70px;overflow:hidden;border-radius:12px;border:1px solid var(--rule)}
-@media (max-width:600px){.cap-viz{margin:0 14px 16px;border-radius:10px}}
