@@ -28,3 +28,22 @@
   });
   box.classList.add('is-ready');
 })();
+
+/* The three promise cards tilt toward the mouse, as the photos of the old gallery did. Not with touch or reduced motion. */
+(() => {
+  const cards = [...document.querySelectorAll('.promise')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!cards.length || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  cards.forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      if (reduce.matches || e.pointerType !== 'mouse') return;
+      const r = card.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+      card.classList.add('is-tilting');
+      card.style.setProperty('--gx', `${(nx + 0.5) * 100}%`);
+      card.style.setProperty('--gy', `${(ny + 0.5) * 100}%`);
+      card.style.transform = `rotateY(${(nx * 14).toFixed(2)}deg) rotateX(${(-ny * 12).toFixed(2)}deg)`;
+    });
+    card.addEventListener('pointerleave', () => { card.classList.remove('is-tilting'); card.style.transform = ''; });
+  });
+})();

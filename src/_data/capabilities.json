@@ -3,17 +3,20 @@
     {
       "title": "Every Feature",
       "text": "No feature gating.",
-      "icon": "Layers01"
+      "icon": "Layers01",
+      "tone": "blue"
     },
     {
       "title": "Every Collaborator",
       "text": "No per-seat licensing.",
-      "icon": "UserMultiple02"
+      "icon": "UserMultiple02",
+      "tone": "violet"
     },
     {
       "title": "Every Step",
       "text": "White-glove service.",
-      "icon": "CustomerService01"
+      "icon": "CustomerService01",
+      "tone": "teal"
     }
   ],
   "columns": [

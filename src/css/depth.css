@@ -19,9 +19,7 @@
 @media (prefers-reduced-motion:no-preference){
   .prod .prod-visual picture img{animation:float 7s ease-in-out infinite alternate}
   .prod.go .prod-visual picture img{animation-delay:-3.5s}
-  .promises::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%) 150% 0/250% 100% no-repeat;animation:sheen 8s ease-in-out infinite}
-  .motion-paused .prod .prod-visual picture img,.motion-paused .promises::after{animation-play-state:paused}
+  .motion-paused .prod .prod-visual picture img{animation-play-state:paused}
 }
 @keyframes float{from{translate:0 7px}to{translate:0 -7px}}
 @keyframes sheen{0%,35%{background-position:150% 0}75%,100%{background-position:-60% 0}}

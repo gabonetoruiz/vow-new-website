@@ -6,7 +6,14 @@
     </div>
     <ul class="promises">
       {%- for p in capabilities.promises %}
-      <li class="glow" data-reveal>{% icon p.icon %}<h3>{{ p.title }}</h3><p>{{ p.text }}</p></li>
+      {#- The li carries the reveal and the perspective; the card inside tilts toward the pointer (js/capabilities.js) #}
+      <li data-reveal>
+        <div class="promise tone-{{ p.tone }}">
+          <span class="promise-chip">{% icon p.icon %}</span>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.text }}</p>
+        </div>
+      </li>
       {%- endfor %}
     </ul>
   </div>
