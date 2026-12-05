@@ -6,14 +6,14 @@ bare: true
 styles: [contact]
 scripts: [contact]
 ---
-{#- The engagement experience keeps the VOW logo, Go Back and the action of each view (bare: no site header), above the footer.
+{#- The engagement experience keeps the VOW logo, Back and the action of each view (bare: no site header), above the footer.
     js/contact.js shows one view at a time (#demo, #press, #guests); without JavaScript they all show, one after another.
     Destinations that have no page or scheduler yet go to the support address with their own subject (_data/contact.json, paths). #}
 <div class="ct" data-views>
   <div class="ct-top">
     <div class="wrap ct-col">
       <a href="/" translate="no" class="logo" aria-label="VOW, home"><svg viewBox="0 0 156 32" aria-hidden="true"><use href="#vow-logo"/></svg></a>
-      <a href="/" class="ct-back" data-back>{% icon "ArrowLeft01" %} Go Back</a>
+      <a href="/" class="ct-back" data-back>{% icon "ArrowLeft01" %} Back</a>
     </div>
   </div>
 

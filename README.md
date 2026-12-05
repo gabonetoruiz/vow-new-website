@@ -49,7 +49,7 @@ src/
 | Colours, fonts, spacing | `src/css/tokens.css` |
 
 ## Contact page
-`src/contact.njk` (styles `contact.css`, script `contact.js`) is the "Let's connect" experience: logo, Go Back and one view at a
+`src/contact.njk` (styles `contact.css`, script `contact.js`) is the "Let's connect" experience: logo, Back and one view at a
 time (`#demo`, `#press`, `#guests`), without the site header (`bare: true`) and with the usual footer. Options, addresses, app and social links and
 the form settings are in `src/_data/contact.json`. The demo form posts to the existing HubSpot form (portal and form ID in that
 file), so its field names and options must stay in step with HubSpot. The press form has no HubSpot form yet and hands over to
@@ -99,6 +99,8 @@ Patterns are defined once and applied everywhere. Check them when adding or chan
 
 - **Page spacing:** the space under the header is `--page-gap` (`css/inner.css`) on sector and inner pages; inner pages repeat it after the title and subtitle, Contact keeps its own header on purpose. Measure to the top of the letters, not to the text box.
 - **Between sections of a sector page:** one larger gap, the same everywhere (`.sector-hero ~ .section` in `css/inner.css`). Other pages are not affected.
+- **Between sections of the home page:** one gap, the same everywhere: a shorter `--section-y` on tablet and desktop (top of `css/home.css`); after the markets row, "Who we serve" takes both halves. The promise cards and "Capabilities & Features" are one block with a smaller gap on purpose.
+- **Above the closing CTA:** 70% of the usual section space on tablet and desktop (`.cta` in `css/components.css`), except on the home page, which keeps its even gaps.
 - **Alignment:** headings are left-aligned; blocks share their left and right edges (see the footer).
 - **Cards:** one style, that of the Clients page (hairline border, `--r-tile` corners, faint gradient).
 - **Spacing inside cards:** the gap between title and text equals the bottom padding.

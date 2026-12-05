@@ -6,8 +6,9 @@
     </div>
     <ul class="promises">
       {%- for p in capabilities.promises %}
-      {#- The li carries the reveal and the perspective; the card inside tilts toward the pointer (js/capabilities.js) #}
-      <li data-reveal>
+      {#- The li carries the perspective and the entrance (js/motion-promises.js: claim, then answer, card by card);
+          the card inside tilts toward the pointer (js/capabilities.js) #}
+      <li>
         <div class="promise tone-{{ p.tone }}">
           <span class="promise-chip">{% icon p.icon %}</span>
           <h3>{{ p.title }}</h3>

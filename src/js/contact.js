@@ -132,7 +132,7 @@
 })();
 
 /* Contact views: one at a time, chosen by the address (#demo, #press, #guests; anything else shows the list), so the
-   browser's back button works too. Go Back returns to the list, and from the list to the page the visitor came from. */
+   browser's back button works too. Back returns to the list, and from the list to the page the visitor came from. */
 (() => {
   const box = document.querySelector('[data-views]');
   if (!box) return;

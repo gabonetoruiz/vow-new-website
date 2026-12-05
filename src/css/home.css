@@ -1,6 +1,15 @@
 /* Home page: hero, segments, sectors, built for your reality, products, capabilities, commitment and final CTA
    (plus the stored services, testimonial and case studies blocks). */
 
+/* Home only, tablet and desktop: one shorter space between all sections (Jennifer: the gaps were too wide).
+   Phones keep the site-wide value from tokens.css. */
+@media (min-width:601px){
+  :root{--section-y:clamp(64px,7vw,100px)}
+  .cta{padding-top:var(--section-y)} /* Home keeps the full space above the CTA: every gap stays the same (components.css trims it elsewhere) */
+}
+/* All sizes: the markets row has no padding of its own, so "Who we serve" takes both halves of the gap */
+.segments + .sectors{padding-top:calc(var(--section-y) * 2)}
+
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
 /* Living gradient (Velaris shader, WebGL). The CSS gradient is the no-WebGL fallback in the same palette. */
@@ -57,14 +66,22 @@
 }
 
 /* built for your reality */
-.reality .grid{align-items:center}
-.reality .intro{grid-column:1/7}
+/* Text on top, then the four cards in a 2 x 2 grid across the full width, so their animations read large (Jennifer).
+   Phones keep one column (see the responsive rules below). */
+.reality .intro{grid-column:1/-1}
 .reality .eyebrow::before{content:none}
 .reality .eyebrow{margin-bottom:22px}
 .reality h2{font-size:clamp(30px,3.2vw,44px)}
 .reality h2 span{display:block}
 .reality .lede{margin-top:28px;max-width:46ch}
-.reality-cards{grid-column:7/13;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.reality-cards{grid-column:1/-1;margin-top:64px;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+/* Desktop: headline on the left, paragraph on the right, bottoms aligned (same split as the services head) */
+@media (min-width:961px){
+  .reality .intro{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end}
+  .reality .eyebrow{grid-column:1/-1}
+  .reality h2{grid-column:1/8}
+  .reality .lede{grid-column:8/13;margin-top:0}
+}
 .reality-cards li{position:relative;isolation:isolate;padding:28px;border:1px solid var(--rule);border-radius:var(--r-tile);background:linear-gradient(180deg,rgba(21,23,103,.35),rgba(21,23,103,.12))}
 .reality-cards svg{width:34px;height:34px;fill:none;stroke:var(--iris);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:24px}
 .reality-cards h3{font-weight:500;font-size:20px;line-height:1.25;letter-spacing:-.02em;margin-bottom:10px}
@@ -130,7 +147,15 @@
 .promise-chip::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid rgba(255,255,255,.55);opacity:0;pointer-events:none}
 .promise-chip .icon{width:24px;height:24px;color:var(--paper)}
 .promise h3{font-weight:400;font-size:clamp(26px,2.5vw,34px);line-height:1.1;letter-spacing:-.035em}
-.promise p{margin-top:8px;color:rgba(245,245,248,.88);font-size:clamp(16px,1.3vw,18px)}
+/* the answer: a step bolder than body copy, white at 75% so it reads apart from the title */
+.promise p{margin-top:8px;color:rgba(245,245,248,.75);font-weight:500;font-size:clamp(16px,1.3vw,18px)}
+/* Entrance (js/motion-promises.js): each word rises inside a mask; the padding keeps descenders (g, p) inside it.
+   A band of light crosses the card once as its answer lands. Layers are promoted only while it plays. */
+.pw-mask{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.pw{display:inline-block}
+.promise-flash{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%)}
+.promises.is-playing > li,.promises.is-playing .pw,.promises.is-playing .promise-flash{will-change:transform,opacity}
 /* the glare follows the pointer; the tilt itself is set by js/capabilities.js */
 .promise::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;
   background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.28),transparent 55%)}
@@ -290,8 +315,7 @@
   .sector:hover::before{opacity:1}
 }
 @media (max-width:960px){
-  .reality .intro,.reality-cards,.sectors .intro,.sector-list,.services .head h2,.services .head p{grid-column:1/-1}
-  .reality-cards{margin-top:40px}
+  .sectors .intro,.sector-list,.services .head h2,.services .head p{grid-column:1/-1}
   .services .head p{margin-top:20px}
   .sectors .intro{position:static;margin-bottom:40px}
   .prod-grid{grid-template-columns:1fr}
@@ -335,11 +359,18 @@
   .cap-chevron{grid-area:1/2;width:16px;height:16px;align-self:center}
   .cap-name{grid-area:2/1/3/-1;font-size:15px;overflow-wrap:break-word;hyphens:auto}
   .cap-panel p{padding:0 14px var(--cap-pad);font-size:14px;line-height:1.55}
-  .reality-cards{grid-template-columns:1fr;gap:14px}
+  .reality-cards{grid-template-columns:1fr;gap:14px;margin-top:40px}
   .reality-cards li{padding:24px}
   .tiles{grid-template-columns:1fr}
-  .logo-marquee{--k:.74;--gap:44px}
+  .logo-marquee{--k:.74;--gap:44px;margin:28px 0 20px}
   .logos{row-gap:28px}
+  /* First screen = hero + markets row: the hero takes the viewport minus the row, so the row sits on the bottom edge.
+     Content starts closer to the nav; the space left is shared above the eyebrow and between the CTA and the logos. */
+  :root{--seg-h:72px}
+  .hero{min-height:calc(100svh - var(--seg-h))}
+  .hero-body{padding-top:calc(var(--nav-h) + 20px);padding-bottom:0}
+  .hero .ctas{margin-top:32px}
+  .segments li{padding:0 8px;line-height:calc(var(--seg-h) - 2px)}
 }
 /* Short phones: pull the hero up so the demo button clears the cookie notice on a first visit */
 @media (max-width:600px) and (max-height:700px){
@@ -347,4 +378,11 @@
   .eyebrow{margin-bottom:16px}
   .hero .lede{margin-top:18px;font-size:15px;line-height:1.55}
   .hero .ctas{margin-top:22px}
+}
+/* Phones up to ~760px tall: tighter logo row and scroll cue so the markets row still fits on the bottom edge */
+@media (max-width:600px) and (max-height:760px){
+  .logo-marquee{margin:20px 0 12px}
+  .hero-foot{padding-bottom:16px}
+  .cue b{height:28px}
+  .motion-toggle{bottom:12px}
 }

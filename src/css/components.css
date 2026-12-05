@@ -39,6 +39,8 @@
 
 /* final CTA */
 .cta{overflow:hidden;isolation:isolate}
+/* Tablet and desktop: less room above the closing CTA (Jennifer), 70% of the usual section space */
+@media (min-width:601px){ .cta{padding-top:calc(var(--section-y) * .7)} }
 .cta-glow{position:absolute;z-index:-1;left:0;right:0;margin-inline:auto;border-radius:50%;pointer-events:none;will-change:transform,opacity}
 .cta-glow.g1{bottom:-55%;width:min(1400px,160vw);aspect-ratio:2/1;
      background:radial-gradient(closest-side,rgba(45,76,215,.55),rgba(149,164,255,.18) 55%,transparent 75%)}

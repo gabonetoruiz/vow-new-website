@@ -24,9 +24,14 @@
     isMobile: `(max-width: 767px) and ${MOTION}`
   }, (ctx) => {
     const { isDesktop } = ctx.conditions;
-    const items = gsap.utils.toArray(REVEAL);
+    const all = gsap.utils.toArray(REVEAL);
     // Opacity only, never visibility: hidden elements cannot receive focus, so Tab would skip everything not yet revealed
-    gsap.set(items, { opacity: 0, y: isDesktop ? 40 : 20 });
+    gsap.set(all, { opacity: 0, y: isDesktop ? 40 : 20 });
+    // Phones: the markets row sits on the bottom edge of the first screen, below the 88% line, so it enters
+    // with the hero (same timing as the logo row) instead of waiting for a scroll
+    const segs = isDesktop ? [] : all.filter((el) => el.matches('.segments li'));
+    if (segs.length) gsap.to(segs, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.05, delay: 1.3 });
+    const items = all.filter((el) => !segs.includes(el));
 
     // Keyboard focus can land on a block before the scroll has revealed it: reveal it right then
     const revealFocused = (e) => {
