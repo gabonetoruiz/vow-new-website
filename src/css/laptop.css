@@ -1,0 +1,28 @@
+/* Laptop around a product screen. The numbers come from the Blender camera that rendered the three images (frame
+   2200 x 1801), so the CSS perspective matches the render and the lid hinges exactly on the base. */
+.mac{position:relative;width:100%;aspect-ratio:2200/1801;container-type:inline-size}
+.mac-base{position:absolute;inset:0;display:block;width:100%;height:100%}
+/* On a child, not on .mac: cqw only resolves against a container above the element that uses it */
+.mac-view{position:absolute;inset:0;perspective:366.88cqw;perspective-origin:50% -60.43%}
+.mac-lid{position:absolute;left:8.393%;top:1.45%;width:83.215%;height:70.9%;transform-origin:50% 98.69%;transform-style:preserve-3d}
+.mac-front,.mac-back{position:absolute;inset:0;width:100%;height:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.mac-front > img{display:block;width:100%;height:100%}
+.mac-back{transform:rotateY(180deg)}
+.mac-screen{position:absolute;left:1.11%;right:1.11%;top:3.83%;bottom:8.69%;overflow:hidden;border-radius:3px;background:#000}
+
+/* The opening movement is in js/motion-laptops.js. Without it the laptop is simply open. */
+.mac-base{filter:drop-shadow(0 16px 20px rgba(22,20,52,.38))}
+
+/* The stage each laptop stands on, replacing the flat screenshot */
+.reality-viz,.prod-visual.has-demo.has-mac{display:grid;place-items:center}
+.reality-viz{aspect-ratio:5/4;background:var(--platinum)}
+.reality-viz .mac{width:92%}
+.products .prod-visual.has-demo.has-mac{background:var(--platinum)}
+.prod-visual.has-mac .mac{width:88%}
+.products .prod.host .prod-visual.has-mac{aspect-ratio:5/4}
+/* The one card without a laptop (invitation and phones) keeps its composition in the middle of the taller stage */
+.reality-viz .demo-invite{background:none}
+.reality-viz .demo-invite .demo-scene{top:15%;height:70%}
+@media (max-width:600px){
+  .reality-viz .mac,.prod-visual.has-mac .mac{width:95%}
+}

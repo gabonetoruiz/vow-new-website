@@ -1,0 +1,15 @@
+{#- An animated product screen (`i`, see shot-demo.njk) on a laptop that opens when it comes into view.
+    The three images are Blender renders from one camera; css/laptop.css holds the matching geometry. #}
+{%- set mac = "/assets/img/product/laptop-" %}
+<div class="mac" data-mac>
+  <img class="mac-base" src="{{ mac }}base.webp" alt="" width="1400" height="1146" loading="lazy" decoding="async">
+  <div class="mac-view">
+    <div class="mac-lid">
+      <div class="mac-front">
+        <img src="{{ mac }}lid.webp" alt="" width="1165" height="813" loading="lazy" decoding="async">
+        <div class="mac-screen">{% include "shot-demo.njk" %}</div>
+      </div>
+      <img class="mac-back" src="{{ mac }}lid-back.webp" alt="" width="1165" height="813" loading="lazy" decoding="async">
+    </div>
+  </div>
+</div>

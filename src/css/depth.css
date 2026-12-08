@@ -27,7 +27,7 @@
 /* Product cards with an animated screen (js/shot-demo.js): no tint or fade over the screen */
 .prod-visual.has-demo::before,.prod-visual.has-demo::after{content:none}
 .prod-visual.has-demo{background:#F6F7FD}
-.prod.go .prod-visual.has-demo{background:linear-gradient(160deg,#8A8CA4,#6B6D8C)}
+.prod.go .prod-visual.has-demo{background:var(--platinum)}
 .prod.host .prod-visual.has-demo{flex:0 0 min(46%,520px);aspect-ratio:16/10;margin:0;border-radius:var(--r-tile);border:1px solid var(--rule)}
 @media (max-width:600px){.prod.host .prod-visual.has-demo{flex:none;width:100%;aspect-ratio:16/11}}
 

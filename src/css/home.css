@@ -161,7 +161,7 @@
 @keyframes promise-sweep{0%,55%{opacity:0;background-position:130% 0}58%{opacity:1}78%{opacity:1;background-position:-30% 0}80%,100%{opacity:0;background-position:-30% 0}}
 @keyframes promise-ring{0%{opacity:.7;transform:scale(1)}60%,100%{opacity:0;transform:scale(1.7)}}
 /* each capability is a card, drawn like those of the Clients page */
-.cap{position:relative;isolation:isolate;border:1px solid var(--rule);border-radius:var(--r-tile);background:linear-gradient(180deg,rgba(21,23,103,.35),rgba(21,23,103,.12))}
+.cap{position:relative;isolation:isolate;border:1px solid rgba(207,224,255,.24);border-radius:var(--r-tile);background:rgba(207,224,255,.07)}
 .cap-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
 .cap-cols ul{list-style:none;display:grid;gap:20px;min-width:0}
 .cap{--cap-pad:26px;transition:border-color .25s}

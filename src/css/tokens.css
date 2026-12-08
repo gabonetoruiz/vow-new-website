@@ -9,6 +9,7 @@
   --ice:#CFE0FF;
   --champagne:#E9CFA8;
   --paper:#F5F5F8;
+  --platinum:#8D8FA3;                  /* VOW platinum grey: stage behind devices */
   --mist:rgba(245,245,248,.7);
   --faint:rgba(245,245,248,.58);   /* ≥ 4.5:1 on --ink */
   --rule:rgba(207,224,255,.12);
