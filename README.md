@@ -104,8 +104,13 @@ Patterns are defined once and applied everywhere. Check them when adding or chan
 - **Alignment:** headings are left-aligned; blocks share their left and right edges (see the footer).
 - **Cards:** one style, that of the Clients page (hairline border, `--r-tile` corners, faint gradient).
 - **Spacing inside cards:** the gap between title and text equals the bottom padding.
-- **Home section headings:** eyebrow without dot, then a two-line `h2`.
+- **Section headings:** eyebrow without dot, a two-sentence `h2` (first white, second lilac), then a subtitle. Add `sec-head` to the wrapper (`css/components.css`). The closing CTA keeps its own style.
+- **Titles:** sentence case on every page, including card titles, sector names and diagram labels. Capitals stay on proper names (VOW, VOW GO, VIP, RSVP, SMS, Olympics). Press headlines and event names stay as published.
 - **Icons:** see below.
+
+## Home hero versions
+
+`/` shows hero A (gradient). `/hero-b/` shows hero B (framed full-screen video, same page colour and header) for review; the rest of the page is the same. Set the video files in `src/_data/heroVideo.json`; until `mp4` is filled in, the poster image stands in with a slow zoom. Once a version is chosen, remove the other one and the `pagination` block in `src/index.njk`.
 
 ## Icons
 All icons come from HugeIcons (free Stroke Rounded set, MIT; notice in `THIRD_PARTY_NOTICES.md`). Do not draw or paste SVG icons by hand: use `{% icon "Name" %}` in templates, or put the name in the data file (`"icon": "Calendar03"`). Names are listed on hugeicons.com, without the `Icon` suffix; an unknown name stops the build. Weight and size live in `css/components.css`. The one exception is the arrow of select fields, inlined in `css/contact.css`. The VOW logo, client logos and the ecosystem figures are artwork, not icons.

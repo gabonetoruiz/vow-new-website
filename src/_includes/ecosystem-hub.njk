@@ -2,10 +2,10 @@
     per pill, the four words around VOW (ring) and the connected systems (integrations). Styles: ecosystem-hub.css. #}
 <section class="section ecosystem hub-section" aria-labelledby="eco-hub-title">
   <div class="wrap">
-    <div class="eco-head">
+    <div class="eco-head sec-head">
       <p class="eyebrow" data-reveal>{{ eco.eyebrow }}</p>
       <h2 class="h2" id="eco-hub-title" data-reveal>{% for line in eco.title %}<span>{{ line }}</span> {% endfor %}</h2>
-      <p class="eco-closing" data-reveal>{{ eco.closing }}</p>
+      <p class="lede" data-reveal>{{ eco.closing }}</p>
     </div>
     <div class="hub{% if eco.ring %} hub-detail{% endif %}" data-eco-hub>
       <svg class="hub-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -50,5 +50,5 @@
       </ul>
     </div>
   </div>
-  <p class="eco-cta" data-reveal><a href="{{ site.connectUrl }}" class="btn btn-primary">Contact VOW {% icon "ArrowUpRight01" %}</a></p>
+  <div class="eco-cta" data-reveal>{% include "glass-cta.njk" %}</div>
 </section>

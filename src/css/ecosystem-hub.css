@@ -1,8 +1,6 @@
 /* Ecosystem with VOW at the centre and six pills (_includes/ecosystem-hub.njk). Positions are percentages of the stage,
    matched by the line ends in the SVG, so the drawing is the same at every width and needs no measuring.
    A light leaves VOW along each link and the pill it reaches brightens: a change in one place, everywhere. */
-.hub-section .eco-closing{margin-top:20px;white-space:normal;font-family:var(--font-body);font-size:clamp(17px,1.5vw,20px);letter-spacing:0;color:var(--mist)}
-.hub-section .eco-head{text-align:center}
 .hub{position:relative;isolation:isolate;max-width:920px;height:clamp(400px,52vw,580px);margin:0 auto;container-type:inline-size}
 .hub::before{content:"";position:absolute;z-index:-2;inset:0;pointer-events:none;
   background:radial-gradient(42% 46% at 50% 50%,rgba(76,102,240,.5),rgba(124,77,219,.2) 55%,transparent 100%)}

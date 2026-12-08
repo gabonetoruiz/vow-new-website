@@ -16,7 +16,11 @@ VOW Logo.svg
 # Unused assets (kept on disk, not published)
 src/assets/img/*.webp
 src/assets/img/hero-keyframe.jpg
-src/assets/video/
+src/assets/video/*
+# Home hero B (/hero-b/) is published
+!src/assets/video/hero-loop.mp4
+!src/assets/video/hero-loop-mobile.mp4
+!src/assets/video/hero-poster.jpg
 
 # Dependencies and build output
 node_modules/

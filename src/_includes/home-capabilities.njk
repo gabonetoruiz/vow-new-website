@@ -1,8 +1,10 @@
-{#- Two sections (Jennifer, 30/11): the headline with the three promises, then "Capabilities & Features" #}
+{#- Two sections (Jennifer, 30/11): the headline with the three promises, then "Capabilities & features" #}
 <section class="section capab promise-section" id="capabilities" aria-labelledby="capab-title">
   <div class="wrap">
-    <div class="head" data-reveal>
+    <div class="head sec-head" data-reveal>
+      <p class="eyebrow">PLATFORM CAPABILITIES</p>
       <h2 class="h2" id="capab-title"><span>Everything you need.</span> <span>Working together in real-time.</span></h2>
+      <p class="lede">Your tools, your collaborators and every detail of the event, connected in one platform.</p>
     </div>
     <ul class="promises">
       {%- for p in capabilities.promises %}
@@ -22,7 +24,7 @@
 
 <section class="section capab feature-section" id="features" aria-labelledby="features-title">
   <div class="wrap">
-    <h2 class="cap-sub" id="features-title" data-reveal>Capabilities &amp; Features</h2>
+    <h2 class="cap-sub" id="features-title" data-reveal>Capabilities &amp; features</h2>
     {#- Descriptions are in the page and open without JavaScript; js/capabilities.js folds them, one open at a time #}
     <div class="cap-cols" data-capabilities>
       {%- for column in capabilities.columns %}

@@ -1,0 +1,73 @@
+/* Glass button, ported from the reference React component (glass-button.tsx) to plain CSS.
+   The reference's --foreground / --background are --gb-fg / --gb-bg, set from the VOW dark palette.
+   Its relative oklch() colours are written as color-mix(), which more browsers support. */
+@property --angle-1{syntax:"<angle>";inherits:false;initial-value:-75deg}
+@property --angle-2{syntax:"<angle>";inherits:false;initial-value:-45deg}
+
+.glass-button-wrap{--gb-fg:var(--paper);--gb-bg:var(--ink);
+  --anim-time:.4s;--anim-ease:cubic-bezier(.25,1,.5,1);--border-width:clamp(1px,.0625em,4px);
+  display:inline-block;position:relative;z-index:2;border-radius:999px;font-size:16px;transform-style:preserve-3d;
+  transition:transform var(--anim-time) var(--anim-ease)}
+.glass-button-wrap:has(.glass-button:active){transform:rotateX(25deg)}
+
+.glass-button{position:relative;isolation:isolate;z-index:1;display:block;border-radius:999px;cursor:pointer;font:500 1em/1.5 var(--font-body);
+  -webkit-tap-highlight-color:transparent;
+  -webkit-backdrop-filter:blur(clamp(1px,.125em,4px));backdrop-filter:blur(clamp(1px,.125em,4px));
+  transition:all var(--anim-time) var(--anim-ease);
+  background:linear-gradient(-75deg,color-mix(in srgb,var(--gb-bg) 5%,transparent),color-mix(in srgb,var(--gb-bg) 20%,transparent),color-mix(in srgb,var(--gb-bg) 5%,transparent));
+  box-shadow:inset 0 .125em .125em color-mix(in srgb,var(--gb-fg) 5%,transparent),inset 0 -.125em .125em color-mix(in srgb,var(--gb-bg) 50%,transparent),
+    0 .25em .125em -.125em color-mix(in srgb,var(--gb-fg) 20%,transparent),inset 0 0 .1em .25em color-mix(in srgb,var(--gb-bg) 20%,transparent),0 0 var(--gb-bg)}
+.glass-button:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
+
+.glass-button-text{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;
+  letter-spacing:-.02em;white-space:nowrap;user-select:none;color:var(--gb-fg);
+  text-shadow:0 .1em .25em color-mix(in srgb,#000 25%,transparent);transition:all var(--anim-time) var(--anim-ease)}
+.glass-button-text .icon{width:16px;height:16px;stroke-width:2}
+.glass-button-text::after{content:"";position:absolute;display:block;z-index:3;pointer-events:none;box-sizing:border-box;border-radius:999px;overflow:clip;
+  width:calc(100% - var(--border-width));height:calc(100% - var(--border-width));top:calc(var(--border-width) / 2);left:calc(var(--border-width) / 2);
+  background:linear-gradient(var(--angle-2),transparent 0%,color-mix(in srgb,var(--gb-bg) 50%,transparent) 40% 50%,transparent 55%);
+  background-position:0%;background-size:200% 200%;mix-blend-mode:screen;
+  transition:background-position calc(var(--anim-time) * 1.25) var(--anim-ease),--angle-2 calc(var(--anim-time) * 1.25) var(--anim-ease)}
+
+/* the rim: two highlights travelling round a hairline border */
+.glass-button::after{content:"";position:absolute;z-index:1;pointer-events:none;box-sizing:border-box;border-radius:999px;
+  width:calc(100% + var(--border-width));height:calc(100% + var(--border-width));top:calc(var(--border-width) / -2);left:calc(var(--border-width) / -2);
+  padding:var(--border-width);
+  background:conic-gradient(from var(--angle-1) at 50% 50%,color-mix(in srgb,var(--gb-fg) 50%,transparent) 0%,transparent 5% 40%,
+      color-mix(in srgb,var(--gb-fg) 50%,transparent) 50%,transparent 60% 95%,color-mix(in srgb,var(--gb-fg) 50%,transparent) 100%),
+    linear-gradient(180deg,color-mix(in srgb,var(--gb-bg) 50%,transparent),color-mix(in srgb,var(--gb-bg) 50%,transparent));
+  box-shadow:inset 0 0 0 calc(var(--border-width) / 2) color-mix(in srgb,var(--gb-bg) 50%,transparent);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  transition:all var(--anim-time) var(--anim-ease),--angle-1 .5s ease}
+
+.glass-button-shadow{--shadow-cutoff-fix:2em;position:absolute;pointer-events:none;border-radius:999px;
+  width:calc(100% + var(--shadow-cutoff-fix));height:calc(100% + var(--shadow-cutoff-fix));
+  top:calc(var(--shadow-cutoff-fix) / -2);left:calc(var(--shadow-cutoff-fix) / -2);
+  filter:blur(clamp(2px,.125em,12px));transition:filter var(--anim-time) var(--anim-ease)}
+.glass-button-shadow::after{content:"";position:absolute;box-sizing:border-box;border-radius:999px;padding:.125em;
+  width:calc(100% - var(--shadow-cutoff-fix) - .25em);height:calc(100% - var(--shadow-cutoff-fix) - .25em);
+  top:calc(var(--shadow-cutoff-fix) - .5em);left:calc(var(--shadow-cutoff-fix) - .875em);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--gb-fg) 20%,transparent),color-mix(in srgb,var(--gb-fg) 10%,transparent));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  transition:all var(--anim-time) var(--anim-ease)}
+
+@media (hover:hover){
+  .glass-button:hover{-webkit-backdrop-filter:blur(.01em);backdrop-filter:blur(.01em);transform:scale(.975);
+    box-shadow:inset 0 .125em .125em color-mix(in srgb,var(--gb-fg) 5%,transparent),inset 0 -.125em .125em color-mix(in srgb,var(--gb-bg) 50%,transparent),
+      0 .15em .05em -.1em color-mix(in srgb,var(--gb-fg) 25%,transparent),inset 0 0 .05em .1em color-mix(in srgb,var(--gb-bg) 50%,transparent),0 0 var(--gb-bg)}
+  .glass-button:hover::after{--angle-1:-125deg}
+  .glass-button:hover .glass-button-text{text-shadow:.025em .025em .025em color-mix(in srgb,#000 22%,transparent)}
+  .glass-button:hover .glass-button-text::after{background-position:25%}
+  .glass-button-wrap:has(.glass-button:hover) .glass-button-shadow{filter:blur(clamp(2px,.0625em,6px))}
+  .glass-button-wrap:has(.glass-button:hover) .glass-button-shadow::after{top:calc(var(--shadow-cutoff-fix) - .875em)}
+}
+.glass-button-wrap:has(.glass-button:active) .glass-button{
+  box-shadow:inset 0 .125em .125em color-mix(in srgb,var(--gb-fg) 5%,transparent),inset 0 -.125em .125em color-mix(in srgb,var(--gb-bg) 50%,transparent),
+    0 .125em .125em -.125em color-mix(in srgb,var(--gb-fg) 20%,transparent),inset 0 0 .1em .25em color-mix(in srgb,var(--gb-bg) 20%,transparent),
+    0 .225em .05em color-mix(in srgb,var(--gb-fg) 5%,transparent),0 .25em color-mix(in srgb,var(--gb-bg) 75%,transparent),inset 0 .25em .05em color-mix(in srgb,var(--gb-fg) 15%,transparent)}
+.glass-button-wrap:has(.glass-button:active) .glass-button-shadow{filter:blur(clamp(2px,.125em,12px))}
+.glass-button-wrap:has(.glass-button:active) .glass-button-shadow::after{top:calc(var(--shadow-cutoff-fix) - .5em);opacity:.75}
+.glass-button-wrap:has(.glass-button:active) .glass-button-text{text-shadow:0 .15em .25em color-mix(in srgb,#000 25%,transparent)}
+@media (hover:hover){.glass-button:active::after{--angle-1:-75deg}.glass-button:active .glass-button-text::after{--angle-2:-15deg;background-position:50% 15%}}

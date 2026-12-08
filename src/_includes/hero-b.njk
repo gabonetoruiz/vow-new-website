@@ -1,0 +1,33 @@
+{#- Home hero, version B: framed full-viewport video, centred headline. Styles: css/hero-b.css, script: js/hero-b.js.
+    Video files go in _data/heroVideo.json; while "mp4" is empty the poster stands in, with a slow zoom. #}
+<section class="hero-b" aria-labelledby="hero-title">
+  <div class="hb-frame">
+    <div class="hero-media hb-media" aria-hidden="true">
+      {%- if heroVideo.mp4 %}
+      <video muted loop playsinline preload="metadata" poster="{{ heroVideo.poster }}">
+        {%- if heroVideo.mobileMp4 %}
+        <source src="{{ heroVideo.mobileMp4 }}" type="video/mp4" media="(max-width:600px)">
+        {%- endif %}
+        {%- if heroVideo.webm %}
+        <source src="{{ heroVideo.webm }}" type="video/webm">
+        {%- endif %}
+        <source src="{{ heroVideo.mp4 }}" type="video/mp4">
+      </video>
+      {%- else %}
+      <img class="hb-still" src="{{ heroVideo.poster }}" alt="" width="1100" height="733" fetchpriority="high">
+      {%- endif %}
+    </div>
+    <h1 class="hb-title" id="hero-title">
+      <span data-hero="line">The operating system for</span>
+      <span data-hero="line">premium live experiences.</span>
+    </h1>
+    <button type="button" class="motion-toggle" data-motion-toggle="icon" aria-label="Pause Motion" hidden>
+      {% icon "Pause", "i-pause" %}
+      {% icon "Play", "i-play" %}
+    </button>
+    <a href="#clients-row" class="hb-cue" data-hero="foot"><span>Scroll to explore</span><i>{% icon "ArrowDown01" %}</i></a>
+  </div>
+</section>
+<div class="hb-clients" id="clients-row">
+  {% include "logo-marquee.njk" %}
+</div>

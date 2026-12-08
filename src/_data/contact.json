@@ -19,8 +19,8 @@
     { "title": "Reach out for press & media inquiries", "text": "Connect with Marketing & Communications.", "view": "press" }
   ],
   "existing": [
-    { "title": "Professional Support", "subject": "Professional Support" },
-    { "title": "Guest Support", "subject": "Guest Support" },
+    { "title": "Professional support", "subject": "Professional Support" },
+    { "title": "Guest support", "subject": "Guest Support" },
     { "title": "Get the VOW GO guest app", "view": "guests" }
   ]
 }

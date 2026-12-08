@@ -11,7 +11,7 @@ motion: [reveal, hover, cta]
 {#- Newest first, whatever the order in the data file #}
 {%- set articles = press.items | rejectattr("sample") | sort(true, false, "date") %}
 {%- set heroKicker = "Press" %}
-{%- set heroTitle = "Latest News & Insights from VOW" if articles.length else "Press" %}
+{%- set heroTitle = "Latest news & insights from VOW" if articles.length else "Press" %}
 {%- set heroLede = "Stay updated on industry trends, product updates, success stories, and expert guides that power the future of event and guest experience technology." if articles.length else "How to reach the VOW team for media inquiries." %}
 {% include "page-hero.njk" %}
 
@@ -39,7 +39,7 @@ motion: [reveal, hover, cta]
 <section class="section tight{% if not articles.length %} flush-top{% endif %}" aria-labelledby="inquiries-title">
   <div class="wrap press-contact">
     <div class="copy">
-      <h2 class="h2" id="inquiries-title" data-reveal>Media Inquiries</h2>
+      <h2 class="h2" id="inquiries-title" data-reveal>Media inquiries</h2>
       <p class="lede" data-reveal>For interviews, images or information about VOW, get in touch with the VOW team.</p>
     </div>
     <div class="act" data-reveal><a class="btn btn-primary" href="{{ site.connectUrl }}">Contact VOW {% icon "ArrowUpRight01" %}</a></div>

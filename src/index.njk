@@ -1,13 +1,22 @@
 ---
 layout: layouts/base.njk
+# Two builds of the home page that differ only in the hero: A at "/" and B (framed video) at "/hero-b/"
+pagination:
+  data: heroVariants
+  size: 1
+  alias: variant
+permalink: "{% if variant == 'b' %}/hero-b/{% else %}/{% endif %}"
 pageTitle: "VOW — Premium event & guest technology"
 description: "B2B2VIP technology connecting the teams behind extraordinary events with the guests at the heart of them."
-styles: [home, ecosystem, ecosystem-hub, depth, shot-demo]
-scripts: [hero-gradient, segments, sectors, cards, reel, capabilities, ecosystem-hub, shot-demo]
+styles: [home, hero-b, glass-button, ecosystem, ecosystem-hub, depth, shot-demo]
+scripts: [hero-gradient, hero-b, segments, sectors, cards, reel, capabilities, ecosystem-hub, shot-demo]
 motion: [hero, reveal, hover, depth, marquee, cta, products, promises]
 ---
 
 <!-- Hero -->
+{% if variant == "b" %}
+{% include "hero-b.njk" %}
+{% else %}
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-media" aria-hidden="true">
     <canvas id="heroCanvas"></canvas>
@@ -16,29 +25,17 @@ motion: [hero, reveal, hover, depth, marquee, cta, products, promises]
     <div class="stage">
       <p class="eyebrow" data-hero="eyebrow">B2B2VIP</p>
       <h1 class="display" id="hero-title">
-        <span data-hero="line">The Operating System for</span>
-        <span data-hero="line">Premium Live Experiences.</span>
+        <span data-hero="line">The operating system for</span>
+        <span data-hero="line">premium live experiences.</span>
       </h1>
     </div>
     <p class="lede" data-hero="sub">One connected platform to orchestrate high-stakes events, personalize every journey and strengthen every relationship.</p>
-    <div class="ctas">
-      <a href="{{ site.connectUrl }}" class="btn btn-primary" data-hero="cta">Contact VOW {% icon "ArrowUpRight01" %}</a>
+    {#- The entrance moves the row, not the button: its own CSS transitions would fight the tween #}
+    <div class="ctas" data-hero="cta">
+      {% include "glass-cta.njk" %}
     </div>
   </div>
-  <!-- Client logos: transparent strip so the hero gradient shows through -->
-  <div class="logo-marquee" id="logoMarquee">
-    <ul class="logos" aria-label="Clients">
-      <li style="--h:54"><img src="/assets/clients_logos/1199%20logo.png" alt="1199SEIU Funds" width="400" height="308" decoding="async"></li>
-      <li style="--h:26"><img src="/assets/clients_logos/Alvin%20Ailey%20logo.png" alt="Alvin Ailey" width="400" height="88" decoding="async"></li>
-      <li style="--h:38"><img src="/assets/clients_logos/Assembly%20logo.png" alt="Assembly" width="400" height="184" decoding="async"></li>
-      <li style="--h:46"><img src="/assets/clients_logos/IGlaad%20Media%20logo.png" alt="GLAAD" width="400" height="224" decoding="async"></li>
-      <li style="--h:37"><img src="/assets/clients_logos/Kind%20logo.png" alt="KIND, Kids in Need of Defense" width="400" height="168" decoding="async"></li>
-      <li style="--h:56"><img src="/assets/clients_logos/NBC%20logo.png" alt="NBC" width="320" height="320" decoding="async"></li>
-      <li style="--h:34"><img src="/assets/clients_logos/NYU%20logo.png" alt="NYU" width="400" height="148" decoding="async"></li>
-      <li style="--h:34"><img src="/assets/clients_logos/PFL%20logo.png" alt="PFL" width="400" height="152" decoding="async"></li>
-      <li style="--h:32"><img src="/assets/clients_logos/Tony%20logo.png" alt="Tony Awards" width="400" height="132" decoding="async"></li>
-    </ul>
-  </div>
+  {% include "logo-marquee.njk" %}
   <button type="button" class="motion-toggle" data-motion-toggle="icon" aria-label="Pause Motion" hidden>
     {% icon "Pause", "i-pause" %}
     {% icon "Play", "i-play" %}
@@ -47,6 +44,8 @@ motion: [hero, reveal, hover, depth, marquee, cta, products, promises]
     <a href="#sectors" class="cue" aria-label="Scroll down"><b aria-hidden="true"></b></a>
   </div>
 </section>
+
+{% endif %}
 
 <!-- Market segments: a rotating row; the second list only closes the loop -->
 {%- set markets = ["Media", "Entertainment", "Philanthropy", "Corporate", "Sports", "Olympics", "Grandscale"] %}
@@ -68,9 +67,9 @@ motion: [hero, reveal, hover, depth, marquee, cta, products, promises]
 <!-- Sectors -->
 <section class="section sectors" id="sectors" aria-labelledby="sectors-title">
   <div class="wrap grid">
-    <div class="intro">
+    <div class="intro sec-head">
       <p class="eyebrow">WHO WE SERVE</p>
-      <h2 class="h2" id="sectors-title"><span>Five worlds, one standard.</span> <span class="accent">A unified solution.</span></h2>
+      <h2 class="h2" id="sectors-title"><span>Five worlds, one standard.</span> <span>A unified solution.</span></h2>
       <p class="lede">Explore each ecosystem using the eye icon.</p>
       <figure class="sector-frame" id="sectorFrame" aria-hidden="true">
         {%- for s in sectors %}
@@ -100,7 +99,7 @@ motion: [hero, reveal, hover, depth, marquee, cta, products, promises]
 <!-- Built for your reality -->
 <section class="section reality" id="reality" aria-labelledby="reality-title">
   <div class="wrap grid">
-    <div class="intro">
+    <div class="intro sec-head">
       <p class="eyebrow">BUILT FOR YOUR REALITY</p>
       <h2 class="h2" id="reality-title"><span>Endless moving parts.</span> <span>One seamless experience.</span></h2>
       <p class="lede">Your people, relationships, data, inventory, communications and workflows are all interconnected and real-time. Why should the technology managing them be any different?</p>
@@ -122,9 +121,10 @@ motion: [hero, reveal, hover, depth, marquee, cta, products, promises]
 <!-- Meet VOW -->
 <section class="section products" id="platform" aria-labelledby="platform-title">
   <div class="wrap">
-    <div class="head">
+    <div class="head sec-head">
       <p class="eyebrow">MEET VOW</p>
       <h2 class="h2" id="platform-title"><span>Three perspectives.</span> <span>Always in sync.</span></h2>
+      <p class="lede">One connected platform, with a view made for your team, your guests and your hosts.</p>
     </div>
     <div class="prod-grid">
       {%- for p in products %}
@@ -154,7 +154,7 @@ motion: [hero, reveal, hover, depth, marquee, cta, products, promises]
       </article>
       {%- endfor %}
     </div>
-    <p class="section-cta" data-reveal><a href="{{ site.connectUrl }}" class="btn btn-primary">Contact VOW {% icon "ArrowUpRight01" %}</a></p>
+    <div class="section-cta" data-reveal>{% include "glass-cta.njk" %}</div>
   </div>
 </section>
 

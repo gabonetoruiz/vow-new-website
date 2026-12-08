@@ -1,19 +1,19 @@
 {
   "promises": [
     {
-      "title": "Every Feature",
+      "title": "Every feature",
       "text": "No feature gating.",
       "icon": "Layers01",
       "tone": "blue"
     },
     {
-      "title": "Every Collaborator",
+      "title": "Every collaborator",
       "text": "No per-seat licensing.",
       "icon": "UserMultiple02",
       "tone": "violet"
     },
     {
-      "title": "Every Step",
+      "title": "Every step",
       "text": "White-glove service.",
       "icon": "CustomerService01",
       "tone": "teal"
@@ -22,94 +22,94 @@
   "columns": [
     [
       {
-        "title": "Guests, Groups & Hosts",
+        "title": "Guests, groups & hosts",
         "text": "Manage guest lists, profiles, plus-ones, groups, hosts, preferences and relationships across your experiences.",
         "icon": "UserGroup"
       },
       {
-        "title": "Invitations, RSVP & Registration",
+        "title": "Invitations, RSVP & registration",
         "text": "Create personalized invitations, custom registration forms, approvals, waitlists and confirmations.",
         "icon": "Mail01"
       },
       {
-        "title": "Email, SMS & Communications",
+        "title": "Email, SMS & communications",
         "text": "Design branded communications, segment audiences and deliver personalized messages to the right people at the right moment.",
         "icon": "Message01"
       },
       {
-        "title": "Venue Maps, Floor Plans & Seating",
+        "title": "Venue maps, floor plans & seating",
         "text": "Create interactive venue layouts, assign tables and seats, and collaborate on seating changes in real-time.",
         "icon": "Chair01"
       },
       {
-        "title": "Tickets, Passes & Credentials",
+        "title": "Tickets, passes & credentials",
         "text": "Create, assign and distribute personalized digital tickets, access passes and custom credentials.",
         "icon": "Ticket01"
       },
       {
-        "title": "Web & Mobile Guest App",
+        "title": "Web & mobile guest app",
         "text": "Give every guest a personalized destination for event details, schedules, tickets, passes, updates and support.",
         "icon": "SmartPhone01"
       },
       {
-        "title": "Travel, Hospitality & Itineraries",
+        "title": "Travel, hospitality & itineraries",
         "text": "Connect accommodation, transportation, travel details and personalized itineraries across multi-day guest experiences.",
         "icon": "Airplane01"
       },
       {
-        "title": "Arrival, Check-In & Access Control",
+        "title": "Arrival, check-in & access control",
         "text": "Manage individual and group arrivals, scan credentials and coordinate access across your experiences.",
         "icon": "Scan"
       },
       {
-        "title": "Live Alerts & Notifications",
+        "title": "Live alerts & notifications",
         "text": "Keep teams, hosts and relationship owners informed of VIP arrivals, guest updates and important changes as they happen.",
         "icon": "Notification01"
       }
     ],
     [
       {
-        "title": "Events & Programs",
+        "title": "Events & programs",
         "text": "Manage individual events, recurring experiences, multi-day programs and multi-venue hospitality in one connected environment.",
         "icon": "Calendar03"
       },
       {
-        "title": "Microsites & Landing Pages",
+        "title": "Microsites & landing pages",
         "text": "Build branded event websites, private registration pages, membership destinations and personalized digital experiences.",
         "icon": "Globe02"
       },
       {
-        "title": "Journeys & Automation",
+        "title": "Journeys & automation",
         "text": "Automate invitations, reminders, confirmations, Know Before You Go messages and post-event communications.",
         "icon": "Workflow"
       },
       {
-        "title": "Inventory & Allocations",
+        "title": "Inventory & allocations",
         "text": "Manage inventory, benefits and entitlements. Allocate tickets, tables, suites, passes and experiences to groups, hosts and guests.",
         "icon": "Package"
       },
       {
-        "title": "Transactions & Payments",
+        "title": "Transactions & payments",
         "text": "Sell tickets, tables, sponsorship packages and premium experiences through connected checkout and payment workflows.",
         "icon": "CreditCard"
       },
       {
-        "title": "Collaboration, Roles & Permissions",
+        "title": "Collaboration, roles & permissions",
         "text": "Bring internal teams, external collaborators and hosts together with configurable access, responsibilities and permissions.",
         "icon": "SecurityCheck"
       },
       {
-        "title": "Integrations & Connected Systems",
+        "title": "Integrations & connected systems",
         "text": "Connect your existing CRM, ticketing, hospitality, payment and other systems to your event and guest workflows.",
         "icon": "Connect"
       },
       {
-        "title": "Reporting & Analytics",
+        "title": "Reporting & analytics",
         "text": "Understand participation, attendance, communication performance and engagement across your experiences.",
         "icon": "Analytics01"
       },
       {
-        "title": "Relationship Intelligence",
+        "title": "Relationship intelligence",
         "text": "Connect guest activity, preferences, interactions and engagement history to better understand and develop valuable relationships.",
         "icon": "Sparkles",
         "soon": true

@@ -7,7 +7,7 @@
     ],
     "center": "VOW",
     "nodes": [
-      "Your Event Team",
+      "Your event team",
       "Collaborators",
       "Groups",
       "Guests",
@@ -38,28 +38,28 @@
     ],
     "nodes": [
       {
-        "title": "Planning & Operations",
-        "sub": "Internal & External Event Teams"
+        "title": "Planning & operations",
+        "sub": "Internal & external event teams"
       },
       {
         "title": "Collaborators",
-        "sub": "Venues, Vendors & Service Providers"
+        "sub": "Venues, vendors & service providers"
       },
       {
         "title": "Groups",
-        "sub": "Partners, Sponsors & Delegations"
+        "sub": "Partners, sponsors & delegations"
       },
       {
         "title": "Guests",
-        "sub": "Primaries & Plus-Ones"
+        "sub": "Primaries & plus-ones"
       },
       {
         "title": "Hosts",
-        "sub": "Relationship Owners & Managers"
+        "sub": "Relationship owners & managers"
       },
       {
         "title": "Stakeholders",
-        "sub": "Departments, Leadership & Rights Holders"
+        "sub": "Departments, leadership & rights holders"
       }
     ],
     "integrations": [
@@ -95,28 +95,28 @@
     ],
     "nodes": [
       {
-        "title": "Hospitality Teams",
-        "sub": "Premium & Ticketing Teams"
+        "title": "Hospitality teams",
+        "sub": "Premium & ticketing teams"
       },
       {
         "title": "Collaborators",
-        "sub": "Venues, Vendors & Service Providers"
+        "sub": "Venues, vendors & service providers"
       },
       {
         "title": "Groups",
-        "sub": "Partners, Sponsors & Suite Holders"
+        "sub": "Partners, sponsors & suite holders"
       },
       {
         "title": "Guests",
-        "sub": "VIPs & Plus-Ones"
+        "sub": "VIPs & plus-ones"
       },
       {
         "title": "Hosts",
-        "sub": "Relationship Owners & Managers"
+        "sub": "Relationship owners & managers"
       },
       {
         "title": "Stakeholders",
-        "sub": "Leadership & Rights Holders"
+        "sub": "Leadership & rights holders"
       }
     ],
     "integrations": [
@@ -152,28 +152,28 @@
     ],
     "nodes": [
       {
-        "title": "Production Teams",
-        "sub": "Internal & External Event Teams"
+        "title": "Production teams",
+        "sub": "Internal & external event teams"
       },
       {
-        "title": "Talent & Press",
-        "sub": "Publicists, Press & Handlers"
+        "title": "Talent & press",
+        "sub": "Publicists, press & handlers"
       },
       {
         "title": "Groups",
-        "sub": "Sponsors & Corporate Partners"
+        "sub": "Sponsors & corporate partners"
       },
       {
         "title": "Guests",
-        "sub": "VIPs & Plus-Ones"
+        "sub": "VIPs & plus-ones"
       },
       {
         "title": "Hosts",
-        "sub": "Relationship Owners & Managers"
+        "sub": "Relationship owners & managers"
       },
       {
         "title": "Collaborators",
-        "sub": "Venues, Security & Vendors"
+        "sub": "Venues, security & vendors"
       }
     ],
     "integrations": [
@@ -209,28 +209,28 @@
     ],
     "nodes": [
       {
-        "title": "Development & Events",
-        "sub": "Internal & External Event Teams"
+        "title": "Development & events",
+        "sub": "Internal & external event teams"
       },
       {
-        "title": "Boards & Committees",
-        "sub": "Trustees & Chairs"
+        "title": "Boards & committees",
+        "sub": "Trustees & chairs"
       },
       {
         "title": "Groups",
-        "sub": "Sponsors & Corporate Partners"
+        "sub": "Sponsors & corporate partners"
       },
       {
         "title": "Guests",
-        "sub": "Donors & Plus-Ones"
+        "sub": "Donors & plus-ones"
       },
       {
         "title": "Hosts",
-        "sub": "Table Hosts & Relationship Owners"
+        "sub": "Table hosts & relationship owners"
       },
       {
         "title": "Collaborators",
-        "sub": "Venues, Vendors & Service Providers"
+        "sub": "Venues, vendors & service providers"
       }
     ],
     "integrations": [
@@ -266,28 +266,28 @@
     ],
     "nodes": [
       {
-        "title": "Event Teams",
-        "sub": "Internal & External Event Teams"
+        "title": "Event teams",
+        "sub": "Internal & external event teams"
       },
       {
-        "title": "Business Units",
-        "sub": "Departments & Corporate Partners"
+        "title": "Business units",
+        "sub": "Departments & corporate partners"
       },
       {
         "title": "Groups",
-        "sub": "Clients, Investors & Members"
+        "sub": "Clients, investors & members"
       },
       {
         "title": "Guests",
-        "sub": "VIP Guests & Plus-Ones"
+        "sub": "VIP guests & plus-ones"
       },
       {
         "title": "Hosts",
-        "sub": "Relationship Owners & Executives"
+        "sub": "Relationship owners & executives"
       },
       {
         "title": "Collaborators",
-        "sub": "Venues, Vendors & Service Providers"
+        "sub": "Venues, vendors & service providers"
       }
     ],
     "integrations": [

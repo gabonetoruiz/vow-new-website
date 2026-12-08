@@ -50,3 +50,12 @@
 .cta h2{max-width:16ch;font-size:clamp(44px,6.4vw,96px)}
 .cta .lede{margin-top:28px}
 .cta .btn{margin-top:44px}
+
+/* ---------- section heading: eyebrow, two-sentence title (white, then lilac), subtitle ----------
+   One style for every section (Jennifer, 07/12). "Who we serve" is the reference. The closing CTA keeps its own. */
+.sec-head .eyebrow{margin-bottom:22px;font-size:15px;color:var(--ice)}
+.sec-head .eyebrow::before{content:none}
+.sec-head .h2{font-size:clamp(30px,3.1vw,42px);text-align:left}
+.sec-head .h2 span{display:block}
+.sec-head .h2 span + span{color:var(--iris)}
+.sec-head .lede{margin-top:28px}
