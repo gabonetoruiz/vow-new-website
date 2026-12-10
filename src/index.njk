@@ -8,8 +8,8 @@ pagination:
 permalink: "{% if variant == 'b' %}/hero-b/{% else %}/{% endif %}"
 pageTitle: "VOW — Premium event & guest technology"
 description: "B2B2VIP technology connecting the teams behind extraordinary events with the guests at the heart of them."
-styles: [home, hero-b, glass-button, ecosystem, ecosystem-hub, depth, shot-demo, laptop]
-scripts: [hero-gradient, hero-b, segments, sectors, cards, reel, capabilities, ecosystem-hub, shot-demo]
+styles: [home, hero-b, glass-button, ecosystem, ecosystem-hub, depth, shot-demo, laptop, module-anim]
+scripts: [hero-gradient, hero-b, segments, sectors, cards, reel, capabilities, ecosystem-hub, shot-demo, module-anim]
 motion: [hero, reveal, hover, depth, marquee, cta, products, promises, laptops]
 ---
 
@@ -96,6 +96,9 @@ motion: [hero, reveal, hover, depth, marquee, cta, products, promises, laptops]
   </div>
 </section>
 
+{#- Cards that show an animated module instead of a screenshot on a laptop #}
+{%- set anims = { stats: "lens", owners: "team", partners: "propagate", theater: "assign", groups: "host" } %}
+
 <!-- Built for your reality -->
 <section class="section reality" id="reality" aria-labelledby="reality-title">
   <div class="wrap grid">
@@ -108,7 +111,7 @@ motion: [hero, reveal, hover, depth, marquee, cta, products, promises, laptops]
       {%- for card in reality %}
       <li class="glow">
         {%- if card.demo %}
-        <div class="reality-viz">{% set i = { demo: card.demo, shot: card.title } %}{% if card.demo == "invite" %}{% include "shot-demo.njk" %}{% else %}{% include "laptop.njk" %}{% endif %}</div>
+        <div class="reality-viz">{% set i = { demo: card.demo, shot: card.title } %}{% if anims[card.demo] %}{% set anim = anims[card.demo] %}{% set animLabel = card.title %}{% include "module-anim.njk" %}{% elif card.demo == "invite" %}{% include "shot-demo.njk" %}{% else %}{% include "laptop.njk" %}{% endif %}</div>
         {%- else %}{% icon card.icon %}{% endif %}
         <h3>{{ card.title }}</h3>
         <p>{{ card.text }}</p>
@@ -131,7 +134,7 @@ motion: [hero, reveal, hover, depth, marquee, cta, products, promises, laptops]
       <article class="prod {{ p.key }}" aria-labelledby="{{ p.key }}-title">
         {%- if p.demo %}
         <div class="prod-visual has-demo{% if p.demo != "phones" %} has-mac{% endif %}">
-          {%- set i = { demo: p.demo, shot: p.alt } %}{% if p.demo == "phones" %}{% include "shot-demo.njk" %}{% else %}{% include "laptop.njk" %}{% endif %}
+          {%- set i = { demo: p.demo, shot: p.alt } %}{% if anims[p.demo] %}{% set anim = anims[p.demo] %}{% set animLabel = p.alt %}{% include "module-anim.njk" %}{% elif p.demo == "phones" %}{% include "shot-demo.njk" %}{% else %}{% include "laptop.njk" %}{% endif %}
         </div>
         {%- elif p.image %}
         <div class="prod-visual">
