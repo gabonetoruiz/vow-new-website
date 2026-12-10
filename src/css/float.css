@@ -45,10 +45,10 @@
 }
 
 /* VOW GO: the same phones on a transparent background, shown whole instead of cropped by the old stage */
-.products .prod-grid .prod.go .prod-visual .demo-phones{background:none}
+.products .prod-grid .prod.go .prod-visual .demo-phones{background:none;overflow:visible}
 .products .prod-grid .prod.go .demo-phones .demo-scene,
 .products .prod-grid .prod.go .demo-phones .demo-stage{position:absolute;inset:0;width:100%;height:100%;transform:none;animation:none}
-.products .prod-grid .prod.go .demo-phones img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.products .prod-grid .prod.go .demo-phones img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(5,3,40,.6))}
 
 @media (prefers-reduced-motion:no-preference){
   .va-stage{animation:va-float 7s ease-in-out infinite alternate}

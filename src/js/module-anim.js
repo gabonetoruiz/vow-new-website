@@ -54,8 +54,8 @@
           opacity: local > .6 && local < 1.85 ? 1 : 0, transform: `scale(${1 + .18 * Math.sin(Math.PI * p)})`,
         });
         const count = [0, 1, 2].filter(done).length;
-        $(stage, '[data-count]').textContent = `${2 + count}/${o.total}`;
-        $(stage, '.va-ring').style.setProperty('--deg', `${((2 + count) / o.total) * 360}deg`);
+        $(stage, '[data-count]').textContent = `${count}/${o.total}`;
+        $(stage, '.va-ring').style.setProperty('--deg', `${(count / o.total) * 360}deg`);
       },
     };
   };
