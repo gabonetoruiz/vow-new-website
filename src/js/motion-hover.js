@@ -33,7 +33,9 @@
     });
 
     // Cards: lift, with a slow push-in on their image
-    gsap.utils.toArray('.prod, .tile, .case, .glow').forEach((card) => {
+    gsap.utils.toArray('.prod, .tile, .case, .glow')
+      .filter((card) => !card.matches('.prod-grid .prod, .reality-copy')) // floating layout: these stay in line
+      .forEach((card) => {
       const img = card.querySelector('.field img, :scope > img');
       on(card, 'mouseenter', () => {
         gsap.to(card, { y: -6, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });

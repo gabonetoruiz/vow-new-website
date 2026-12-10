@@ -221,7 +221,7 @@
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-va]').forEach((el) => {
     const scene = scenes[el.dataset.va](el.firstElementChild);
-    new ResizeObserver(() => el.style.setProperty('--k', Math.min(el.clientWidth * .94 / 480, el.clientHeight * .94 / 384))).observe(el);
+    new ResizeObserver(() => el.style.setProperty('--k', Math.min(el.clientWidth / 480, el.clientHeight / 384))).observe(el);
     if (still) { scene.draw(scene.still); return; }
     let visible = false, frame = 0, time = 0, last = 0;
     const tick = (now) => {

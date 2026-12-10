@@ -1,0 +1,57 @@
+/* Proposal: the visuals float on the page background, and only the description keeps a box, bordered on all four sides.
+   Remove "float" from the styles in index.njk to go back. */
+
+/* The outer card stops being a box */
+.reality .reality-cards li,.products .prod-grid article.prod{background:none;border:0;border-radius:0;padding:0;overflow:visible;box-shadow:none;animation:none;display:flex;flex-direction:column}
+.reality .reality-cards li::before,.reality .reality-cards li::after,
+.products .prod-grid article.prod::before,.products .prod-grid article.prod::after{content:none}
+
+/* The visuals have no stage behind them */
+.reality .reality-cards .reality-viz,
+.products .prod-grid .prod .prod-visual.has-demo{background:none;border:0;border-radius:0;margin:0 0 12px;overflow:visible}
+.products .prod-grid .prod .prod-visual::before,.products .prod-grid .prod .prod-visual::after{content:none}
+.va{overflow:visible}
+.va-stage{box-shadow:0 34px 60px -22px rgba(3,2,30,.75),0 0 70px -10px rgba(122,106,245,.28)}
+
+/* The description box */
+.reality-copy{position:relative;isolation:isolate;flex:1;padding:28px;border:1px solid var(--rule);border-radius:var(--r-tile);background:linear-gradient(160deg,rgba(106,56,245,.18),rgba(21,23,103,.18) 60%)}
+.products .prod-grid .prod .prod-copy{padding:var(--pad);border:1px solid var(--rule);border-radius:var(--r-panel);background:var(--surface)}
+.products .prod-grid .prod.pro .prod-copy{border-color:rgba(161,131,247,.45);background:linear-gradient(165deg,rgba(106,56,245,.42),rgba(45,31,140,.5) 55%,var(--surface))}
+.products .prod-grid .prod.go .prod-copy{border-color:rgba(143,227,196,.34);background:linear-gradient(165deg,rgba(45,76,215,.42),rgba(29,69,110,.5) 55%,rgba(29,69,82,.38))}
+
+/* Every visual is exactly as wide as the box under it (5:4 is the shape of the animated modules) */
+.reality .reality-cards .reality-viz,
+.products .prod-grid .prod .prod-visual.has-demo.has-demo{width:100%;aspect-ratio:5/4;flex:none;margin:0 0 20px}
+
+/* VOW HOST uses the same two columns as PRO and GO above it */
+.products .prod-grid article.prod.host{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;align-items:stretch}
+.products .prod-grid article.prod.host .prod-visual.has-demo{margin:0;align-self:center}
+.products .prod-grid article.prod.host .prod-copy{justify-content:center;padding-block:32px}
+@media (max-width:900px){
+  .products .prod-grid article.prod.host{grid-template-columns:1fr;row-gap:20px}
+}
+
+/* The invitation and phone reach the same edges as the modules */
+.reality .reality-viz .demo-invite .demo-scene{top:0;height:100%}
+.reality .reality-viz .demo-invite .demo-scene > .paper{left:0;top:0;height:100%}
+.reality .reality-viz .demo-invite .demo-scene > .phones{right:0;top:auto;bottom:0;height:76%}
+
+/* Perspective that follows the mouse (js/tilt.js) */
+.tilt{transform:perspective(900px) translateZ(var(--z,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out}
+@media (max-width:600px){
+  .reality-copy{padding:24px}
+  .reality .reality-cards{gap:36px}
+  .products .prod-grid{gap:36px}
+}
+
+/* VOW GO: the same phones on a transparent background, shown whole instead of cropped by the old stage */
+.products .prod-grid .prod.go .prod-visual .demo-phones{background:none}
+.products .prod-grid .prod.go .demo-phones .demo-scene,
+.products .prod-grid .prod.go .demo-phones .demo-stage{position:absolute;inset:0;width:100%;height:100%;transform:none;animation:none}
+.products .prod-grid .prod.go .demo-phones img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;content:url("/assets/img/product/screens/go-phones-3d-cut.webp")}
+
+@media (prefers-reduced-motion:no-preference){
+  .va-stage{animation:va-float 7s ease-in-out infinite alternate}
+  .motion-paused .va-stage{animation-play-state:paused}
+}
+@keyframes va-float{from{translate:0 -4px}to{translate:0 5px}}
