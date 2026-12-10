@@ -137,7 +137,7 @@ motion: [hero, reveal, hover, depth, marquee, cta, products, promises, laptops]
       <article class="prod {{ p.key }}" aria-labelledby="{{ p.key }}-title">
         {%- if p.demo %}
         <div class="prod-visual has-demo{% if p.demo != "phones" %} has-mac{% endif %}">
-          {%- set i = { demo: p.demo, shot: p.alt } %}{% if anims[p.demo] %}{% set anim = anims[p.demo] %}{% set animLabel = p.alt %}{% include "module-anim.njk" %}{% elif p.demo == "phones" %}{% include "shot-demo.njk" %}{% else %}{% include "laptop.njk" %}{% endif %}
+          {%- set i = { demo: p.demo, shot: p.alt, cutout: p.demo == "phones" } %}{% if anims[p.demo] %}{% set anim = anims[p.demo] %}{% set animLabel = p.alt %}{% include "module-anim.njk" %}{% elif p.demo == "phones" %}{% include "shot-demo.njk" %}{% else %}{% include "laptop.njk" %}{% endif %}
         </div>
         {%- elif p.image %}
         <div class="prod-visual">

@@ -67,7 +67,7 @@
   {%- elif lits[i.demo] %}
     {%- set L = lits[i.demo] %}
     <div class="demo-stage" style="--c0:{{ L.c0 }};--c1:{{ L.c1 }}">
-      <img src="{{ screens }}{{ L.img }}.webp" alt="" width="{{ L.w }}" height="{{ L.h }}" loading="lazy" decoding="async">
+      <img src="{{ screens }}{{ L.img }}{% if i.cutout %}-cut{% endif %}.webp" alt="" width="{{ L.w }}" height="{{ L.h }}" loading="lazy" decoding="async">
       {%- for n in L.boxes %}
       <span class="lit" style="left:{{ n[0] }}%;top:{{ n[1] }}%;width:{{ n[2] }}%;height:{{ n[3] }}%;--i:{{ loop.index0 }}"></span>
       {%- endfor %}
