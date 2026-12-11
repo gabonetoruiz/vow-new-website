@@ -16,6 +16,9 @@ concurrency:
 
 jobs:
   build:
+    # Only the review copy uses GitHub Pages. In VOW's repo the site is hosted on Cloudflare, so this is skipped
+    # there (and "deploy" with it, because it needs this job).
+    if: github.repository == 'gabonetoruiz/vow-new-website'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
