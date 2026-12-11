@@ -1,0 +1,27 @@
+# Old vow.app addresses -> new pages. Read by Cloudflare Pages (GitHub Pages ignores this file).
+# Format: from  to  status
+
+# Events pages are now the sector pages
+/events/sports                 /sectors/sports/                 301
+/events/media-entertainment    /sectors/media-entertainment/    301
+/events/corporate              /sectors/corporate-finance/      301
+/events/philanthropy           /sectors/philanthropy/           301
+/events                        /                                301
+
+# Guest app download
+/download-vow                  /contact/#guests                 301
+
+# Old press releases. Listed one by one: "/press/*" would also catch /press/ itself and loop.
+/press/press-release-2023-01   /press/   301
+/press/press-release-2023-02   /press/   301
+/press/press-release-2023-03   /press/   301
+/press/press-release-2023-04   /press/   301
+/press/ryder-cup-logistics-were-already-human-tetris-now-add-a-trump-visit   /press/   301
+
+# Blog posts: the new site has no blog. Temporary (302) until it is decided whether they move over.
+/post/*                        /press/                          302
+
+# Short sector addresses used while the site was in review
+/sectors/media/*               /sectors/media-entertainment/    301
+/sectors/entertainment/*       /sectors/media-entertainment/    301
+/sectors/grandscale/*          /sectors/olympics/               301

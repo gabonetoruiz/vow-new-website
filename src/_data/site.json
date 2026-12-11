@@ -2,5 +2,6 @@
   "name": "VOW",
   "tagline": "Premium event & guest technology",
   "connectUrl": "/contact/",
-  "url": "https://gabonetoruiz.github.io/vow-new-website"
+  "url": "https://gabonetoruiz.github.io/vow-new-website",
+  "productionUrl": "https://www.vow.app"
 }

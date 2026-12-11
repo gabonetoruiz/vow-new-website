@@ -1,6 +1,7 @@
 ---
 layout: layouts/base.njk
-# Two builds of the home page that differ only in the hero: A at "/" and B (framed video) at "/hero-b/"
+# Hero A (gradient) is the home page. Hero B (framed video) is saved for V2: add "b" to _data/heroVariants.json
+# and it is built again at "/hero-b/"
 pagination:
   data: heroVariants
   size: 1
@@ -8,8 +9,8 @@ pagination:
 permalink: "{% if variant == 'b' %}/hero-b/{% else %}/{% endif %}"
 pageTitle: "VOW — Premium event & guest technology"
 description: "B2B2VIP technology connecting the teams behind extraordinary events with the guests at the heart of them."
-styles: [home, hero-b, glass-button, ecosystem, ecosystem-hub, depth, shot-demo, laptop, module-anim, float]
-scripts: [hero-gradient, hero-b, segments, sectors, cards, reel, capabilities, ecosystem-hub, shot-demo, module-anim, tilt]
+styles: [home, glass-button, ecosystem, ecosystem-hub, depth, shot-demo, laptop, module-anim, float]
+scripts: [hero-gradient, segments, sectors, cards, reel, capabilities, ecosystem-hub, shot-demo, module-anim, tilt]
 motion: [hero, reveal, hover, depth, marquee, cta, products, promises, laptops]
 ---
 

@@ -110,7 +110,9 @@ Patterns are defined once and applied everywhere. Check them when adding or chan
 
 ## Home hero versions
 
-`/` shows hero A (gradient). `/hero-b/` shows hero B (framed full-screen video, same page colour and header) for review; the rest of the page is the same. Set the video files in `src/_data/heroVideo.json`; until `mp4` is filled in, the poster image stands in with a slow zoom. Once a version is chosen, remove the other one and the `pagination` block in `src/index.njk`.
+The home page uses hero A (gradient). Hero B (framed full-screen video) is saved for V2 and is **not published**:
+`_includes/hero-b.njk`, `css/hero-b.css`, `js/hero-b.js`, `_data/heroVideo.json` and `assets/video/`. To bring it back
+for review, set `src/_data/heroVariants.json` to `["a", "b"]`; it is built again at `/hero-b/`.
 
 ## Icons
 All icons come from HugeIcons (free Stroke Rounded set, MIT; notice in `THIRD_PARTY_NOTICES.md`). Do not draw or paste SVG icons by hand: use `{% icon "Name" %}` in templates, or put the name in the data file (`"icon": "Calendar03"`). Names are listed on hugeicons.com, without the `Icon` suffix; an unknown name stops the build. Weight and size live in `css/components.css`. The one exception is the arrow of select fields, inlined in `css/contact.css`. The VOW logo, client logos and the ecosystem figures are artwork, not icons.

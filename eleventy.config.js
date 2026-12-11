@@ -1,4 +1,6 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
+import fs from "node:fs";
+import path from "node:path";
 import icon from "./lib/icon.js";
 
 export default function (eleventyConfig) {
@@ -10,12 +12,24 @@ export default function (eleventyConfig) {
   // {% icon "Calendar03", "extra-class" %}: every icon on the site, from HugeIcons (see lib/icon.js)
   eleventyConfig.addShortcode("icon", icon);
 
+  // Hero B (video) is saved for V2. While it is switched off in _data/heroVariants.json, its files stay in the
+  // project but are left out of the published site.
+  const heroB = JSON.parse(fs.readFileSync("src/_data/heroVariants.json", "utf8")).includes("b");
+  if (!heroB) {
+    eleventyConfig.on("eleventy.after", ({ dir }) => {
+      for (const file of ["css/hero-b.css", "js/hero-b.js", "assets/video"]) {
+        fs.rmSync(path.join(dir.output, file), { recursive: true, force: true });
+      }
+    });
+  }
+
   // Files copied as-is into the built site
   eleventyConfig.addPassthroughCopy({
     "src/assets": "assets",
     "src/css": "css",
     "src/js": "js",
     "src/robots.txt": "robots.txt",
+    "src/_redirects": "_redirects",
   });
   eleventyConfig.addWatchTarget("src/css/");
   eleventyConfig.addWatchTarget("src/js/");
