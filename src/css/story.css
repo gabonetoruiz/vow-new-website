@@ -1,7 +1,7 @@
 /* Sector "VOW in action" as a scroll story (Yuliia, 21 Dec): the four steps scroll by on the left while one
    animation stays in place on the right and changes with the step. Markup in sectors/sector.njk, logic in js/story.js.
    The animations are Yuliia's own files (assets/anim/<sector>/*.html), shown in iframes with their own backgrounds. */
-.story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(32px,5vw,72px);align-items:start}
+.story{display:grid;grid-template-columns:minmax(0,4.3fr) minmax(0,7.7fr);column-gap:clamp(32px,5vw,72px);align-items:start}
 .story-steps{grid-column:1;grid-row:1;list-style:none}
 .story-step{display:flex;flex-direction:column;justify-content:center;min-height:min(62vh,520px);opacity:.3}
 .story-step.is-active{opacity:1}
