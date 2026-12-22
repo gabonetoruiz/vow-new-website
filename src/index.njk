@@ -111,11 +111,11 @@ motion: [hero, reveal, hover, depth, marquee, cta, products, promises, laptops]
     <ul class="reality-cards">
       {%- for card in reality %}
       <li>
-        {%- if card.demo %}
+        {%- if card.demo and platformVisuals %}
         <div class="reality-viz">{% set i = { demo: card.demo, shot: card.title } %}{% if anims[card.demo] %}{% set anim = anims[card.demo] %}{% set animLabel = card.title %}{% include "module-anim.njk" %}{% elif card.demo == "invite" %}{% include "shot-demo.njk" %}{% else %}{% include "laptop.njk" %}{% endif %}</div>
         {%- endif %}
         <div class="reality-copy glow">
-          {%- if not card.demo %}{% icon card.icon %}{% endif %}
+          {%- if not (card.demo and platformVisuals) %}{% icon card.icon %}{% endif %}
           <h3>{{ card.title }}</h3>
           <p>{{ card.text }}</p>
         </div>
@@ -133,22 +133,21 @@ motion: [hero, reveal, hover, depth, marquee, cta, products, promises, laptops]
       <h2 class="h2" id="platform-title"><span>Three perspectives.</span> <span>Always in sync.</span></h2>
       <p class="lede">One connected platform, with a view made for your team, your guests and your hosts.</p>
     </div>
-    <div class="prod-grid">
+    <div class="prod-grid{% if not platformVisuals %} is-plain{% endif %}">
       {%- for p in products %}
       <article class="prod {{ p.key }}" aria-labelledby="{{ p.key }}-title">
-        {%- if p.demo %}
+        {%- if p.demo and platformVisuals %}
         <div class="prod-visual has-demo{% if p.demo != "phones" %} has-mac{% endif %}">
           {%- set i = { demo: p.demo, shot: p.alt, cutout: p.demo == "phones" } %}{% if anims[p.demo] %}{% set anim = anims[p.demo] %}{% set animLabel = p.alt %}{% include "module-anim.njk" %}{% elif p.demo == "phones" %}{% include "shot-demo.njk" %}{% else %}{% include "laptop.njk" %}{% endif %}
         </div>
-        {%- elif p.image %}
+        {%- elif p.image and platformVisuals %}
         <div class="prod-visual">
           <img class="bg" src="{{ p.bg }}" alt="" width="1920" height="1280" loading="lazy" decoding="async">
           <picture><source srcset="{{ p.image }}.avif" type="image/avif"><img src="{{ p.image }}.webp" alt="{{ p.alt }}" width="{{ p.imageW }}" height="{{ p.imageH }}" loading="lazy" decoding="async"></picture>
         </div>
-        {%- else %}
-        {% icon p.icon, "prod-icon" %}
         {%- endif %}
         <div class="prod-copy">
+          {%- if not ((p.demo or p.image) and platformVisuals) and p.icon %}{% icon p.icon, "prod-icon" %}{% endif %}
           <p class="for">{{ p.for }}</p>
           <h3 id="{{ p.key }}-title" translate="no"><b>VOW</b> {{ p.name }}</h3>
           <p>{{ p.text }}</p>

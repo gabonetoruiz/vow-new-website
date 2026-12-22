@@ -135,10 +135,10 @@ A sector can show its four "VOW in action" items as a scroll story: the steps sc
 
 The animations are Yuliia's standalone files, unchanged, in `assets/anim/<sector>/*.html`, shown in iframes (so they keep their own background). Each one only plays while it is on stage and on screen. "Pause motion" loads them frozen on a still frame (`?t=` seconds, set per item as `still`); reduced motion is handled inside each file.
 
-### Version without photos (launch fallback)
+### Version B: no platform visuals (launch fallback)
 
-Two story animations (`microsite`, `comms`) embed photos. The `STORY_PHOTOS` environment variable switches them (`src/_data/storyPhotos.js`):
-unset/`true` (default, version A) uses the originals; `STORY_PHOTOS=false` (version B) uses the `*.nophotos.html` copies (photos replaced by brand gradients).
-After Yuliia sends updated animations, run `node scripts/make-nophotos-anims.mjs` to regenerate the copies and list the new file as `anim.srcNoPhotos` in `sectors.json`. The originals are never edited.
-
-The GitHub Pages review copy publishes both: A at the root and B at `/b/` (see `.github/workflows/pages.yml`). Locally: `STORY_PHOTOS=false npm start`.
+`PLATFORM_VISUALS=false` (see `src/_data/platformVisuals.js`) builds the whole site without any picture of the platform:
+the home "Built for your reality" and "Meet VOW" visuals, every sector's "VOW in action" cards and scroll story, and the
+Team USA case study's laptop screenshot. Each block falls back to its icon and text. Unset (default) is version A, with everything.
+The GitHub Pages review copy publishes both: A at the root and B at `/b/` (see `.github/workflows/pages.yml`).
+Locally: `PLATFORM_VISUALS=false npm start`. New platform visuals must be wrapped in `{% if platformVisuals %}`.

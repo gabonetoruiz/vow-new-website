@@ -96,7 +96,7 @@
 .prod-visual::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(15,10,78,.15) 40%,rgba(18,13,92,.98) 100%);pointer-events:none}
 .prod-visual picture img{position:absolute;z-index:2;inset:0;margin:auto;display:block;width:auto;height:auto;max-width:86%;max-height:86%;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(5,3,40,.6))}
 .prod.go .prod-visual picture img{max-height:90%;max-width:70%}
-.prod-icon{flex:none;width:56px;height:56px;fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.prod-icon{flex:none;width:56px;height:56px;margin-bottom:20px;fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .prod-copy{display:flex;flex-direction:column;flex:1;min-width:0}
 .prod .for{font-size:15px;color:var(--accent)}
 .prod h3{font-weight:400;font-size:clamp(44px,5vw,72px);letter-spacing:-.045em;line-height:1;margin:16px 0 22px}

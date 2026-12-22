@@ -55,3 +55,6 @@
   .motion-paused .va-stage{animation-play-state:paused}
 }
 @keyframes va-float{from{translate:0 -4px}to{translate:0 5px}}
+
+/* Version B (no platform visuals): HOST has no visual beside it, so its text takes the full width */
+.products .prod-grid.is-plain article.prod.host{grid-template-columns:1fr}

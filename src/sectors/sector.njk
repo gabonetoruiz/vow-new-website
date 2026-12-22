@@ -60,7 +60,7 @@ motion: [reveal, hover, sector]
       <p class="kicker">VOW in action</p>
       <h2 class="h2" id="action-title">{% for line in sector.action.title %}<span>{{ line }}</span> {% endfor %}</h2>
     </div>
-    {%- if sector.action.mode == "story" %}
+    {%- if sector.action.mode == "story" and platformVisuals %}
     {#- Scroll story: steps on the left, one animation on stage that follows them (css/story.css, js/story.js) #}
     <div class="story" data-story>
       <ol class="story-steps">
@@ -71,7 +71,7 @@ motion: [reveal, hover, sector]
       <div class="story-stage">
         <div class="story-box"><div class="story-frame">
           {%- for i in sector.action.items %}
-          <iframe class="story-scene" title="{{ i.anim.label }}" data-src="{{ (i.anim.srcNoPhotos if (storyPhotos == false and i.anim.srcNoPhotos) else i.anim.src) | url }}" data-still="{{ i.anim.still }}" tabindex="-1" hidden></iframe>
+          <iframe class="story-scene" title="{{ i.anim.label }}" data-src="{{ i.anim.src | url }}" data-still="{{ i.anim.still }}" tabindex="-1" hidden></iframe>
           {%- endfor %}
         </div></div>
         <div class="story-meter" aria-hidden="true">
@@ -91,7 +91,7 @@ motion: [reveal, hover, sector]
       {%- for i in sector.action.items %}
       <li class="shot glow" data-reveal>
         <div class="shot-media">
-          {%- if i.demo %}{% include "shot-demo.njk" %}{% else %}{% icon i.icon %}{% endif -%}
+          {%- if i.demo and platformVisuals %}{% include "shot-demo.njk" %}{% else %}{% icon i.icon %}{% endif -%}
         </div>
         <div class="shot-copy"><h3>{{ i.title }}</h3><p>{{ i.text }}</p></div>
       </li>

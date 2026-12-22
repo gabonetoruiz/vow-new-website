@@ -15,7 +15,8 @@
     "imageW": 1400,
     "imageH": 821,
     "alt": "VOW PRO: a theatre seating map filling up beside a guest list with seat assignments",
-    "demo": "theater"
+    "demo": "theater",
+    "icon": "DashboardSquare01"
   },
   {
     "key": "go",
@@ -33,7 +34,8 @@
     "imageW": 900,
     "imageH": 1153,
     "alt": "VOW GO on three phones: an event access pass, the guest help screen and hotel accommodations",
-    "demo": "phones"
+    "demo": "phones",
+    "icon": "SmartPhone01"
   },
   {
     "key": "host",
