@@ -128,3 +128,9 @@ The photos zoom and travel with the scroll, so their edges are cropped; set `"fo
 ## Laptop screens
 
 On the home page the desktop product screens (Built for your reality, VOW PRO, VOW HOST) sit on a laptop that opens when it comes into view: `_includes/laptop.njk`, `css/laptop.css`, `js/motion-laptops.js` (GSAP). The three images in `assets/img/product/laptop-*.webp` are Blender renders from a single camera (licensed 3D model, logo removed); the geometry in `laptop.css` matches that camera, so re-rendering means updating those numbers too.
+
+## Scroll story (sector "VOW in action")
+
+A sector can show its four "VOW in action" items as a scroll story: the steps scroll on the left while one animation stays pinned on the right and follows them (Yuliia's idea, 21 Dec). It is on for **Sports** only. To switch another sector on, set `"mode": "story"` in its `action` in `_data/sectors.json`, give each item an `anim` (`src`, `still`, `label`) and add an optional `action.cta`. Markup: `sectors/sector.njk`; styles: `css/story.css`; logic: `js/story.js`.
+
+The animations are Yuliia's standalone files, unchanged, in `assets/anim/<sector>/*.html`, shown in iframes (so they keep their own background). Each one only plays while it is on stage and on screen. "Pause motion" loads them frozen on a still frame (`?t=` seconds, set per item as `still`); reduced motion is handled inside each file.

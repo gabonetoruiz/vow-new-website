@@ -66,30 +66,51 @@
           "text": "Manage premium inventory, allocations, seating, guests, groups and personalized itineraries.",
           "shot": "Dynamic seating & hospitality command center",
           "icon": "Chair01",
-          "demo": "suite"
+          "anim": {
+            "src": "/assets/anim/sports/seating.html",
+            "still": 14.5,
+            "label": "VOW stadium seating: an organizer assigns a block of seats to a supporters group, shares it with the group host, then highlights another group's seats"
+          }
         },
         {
           "title": "Membership experiences",
           "text": "Create personalized microsites for exclusive member privileges, experiences and year-round engagement.",
           "shot": "Membership entitlement destination",
           "icon": "Globe02",
-          "demo": "invitation"
+          "anim": {
+            "src": "/assets/anim/sports/microsite.html",
+            "still": 14.2,
+            "label": "VOW membership microsite: a member browses exclusive experiences, RSVPs for three guests and adds the tickets to their wallet"
+          }
         },
         {
           "title": "Partner & host management",
           "text": "Empower partners, sponsors and relationship owners to manage their guests, allocations and entitlements.",
           "shot": "VOW HOST & partner allocations",
           "icon": "UserMultiple02",
-          "demo": "groups"
+          "anim": {
+            "src": "/assets/anim/sports/host.html",
+            "still": 5.6,
+            "label": "VOW stadium host: a group host drags a guest party onto open seats in their block, then sends their tickets in one click"
+          }
         },
         {
           "title": "Event operations",
           "text": "Orchestrate communications, guest journeys, logistics, arrivals and live changes across every event.",
           "shot": "Guest journeys & live notifications",
           "icon": "Notification01",
-          "demo": "journey"
+          "anim": {
+            "src": "/assets/anim/sports/comms.html",
+            "still": 10,
+            "label": "VOW event operations: on game day an organizer picks an SMS template, filters to the affected sections and sends a last-minute gate change"
+          }
         }
-      ]
+      ],
+      "mode": "story",
+      "cta": {
+        "title": "See it with your own events.",
+        "text": "Talk to the VOW team about your venue, partners and members."
+      }
     },
     "value": {
       "eyebrow": "The business of sports",

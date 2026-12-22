@@ -9,8 +9,8 @@ permalink: "/sectors/{{ sector.slug }}/"
 eleventyComputed:
   title: "{{ sector.name }}"
   description: "{{ sector.intro }}"
-styles: [inner, sector, glass-button, ecosystem, ecosystem-hub, shot-demo]
-scripts: [cards, ecosystem-hub, shot-demo]
+styles: [inner, sector, glass-button, ecosystem, ecosystem-hub, shot-demo, story]
+scripts: [cards, ecosystem-hub, shot-demo, story]
 motion: [reveal, hover, sector]
 ---
 {#- Copy: VOW_2027_All_Five_Sectors_APPROVED_FINAL.pdf (29/11), in _data/sectors.json. "shot" describes the product image
@@ -60,6 +60,33 @@ motion: [reveal, hover, sector]
       <p class="kicker">VOW in action</p>
       <h2 class="h2" id="action-title">{% for line in sector.action.title %}<span>{{ line }}</span> {% endfor %}</h2>
     </div>
+    {%- if sector.action.mode == "story" %}
+    {#- Scroll story: steps on the left, one animation on stage that follows them (css/story.css, js/story.js) #}
+    <div class="story" data-story>
+      <ol class="story-steps">
+        {%- for i in sector.action.items %}
+        <li class="story-step"><span class="story-num">0{{ loop.index }}</span><h3>{{ i.title }}</h3><p>{{ i.text }}</p></li>
+        {%- endfor %}
+      </ol>
+      <div class="story-stage">
+        <div class="story-box"><div class="story-frame">
+          {%- for i in sector.action.items %}
+          <iframe class="story-scene" title="{{ i.anim.label }}" data-src="{{ i.anim.src | url }}" data-still="{{ i.anim.still }}" tabindex="-1" hidden></iframe>
+          {%- endfor %}
+        </div></div>
+        <div class="story-meter" aria-hidden="true">
+          <div class="story-bars">{% for i in sector.action.items %}<i></i>{% endfor %}</div>
+          <span class="story-count">01 / 0{{ sector.action.items | length }}</span>
+        </div>
+      </div>
+    </div>
+    {%- if sector.action.cta %}
+    <div class="story-cta" data-reveal>
+      <div><h3>{{ sector.action.cta.title }}</h3><p>{{ sector.action.cta.text }}</p></div>
+      <a href="{{ site.connectUrl }}" class="btn btn-primary">Contact VOW {% icon "ArrowUpRight01" %}</a>
+    </div>
+    {%- endif %}
+    {%- else %}
     <ul class="shots">
       {%- for i in sector.action.items %}
       <li class="shot glow" data-reveal>
@@ -70,6 +97,7 @@ motion: [reveal, hover, sector]
       </li>
       {%- endfor %}
     </ul>
+    {%- endif %}
   </div>
 </section>
 
