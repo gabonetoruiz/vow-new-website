@@ -71,7 +71,7 @@ motion: [reveal, hover, sector]
       <div class="story-stage">
         <div class="story-box"><div class="story-frame">
           {%- for i in sector.action.items %}
-          <iframe class="story-scene" title="{{ i.anim.label }}" data-src="{{ i.anim.src | url }}" data-still="{{ i.anim.still }}" tabindex="-1" hidden></iframe>
+          <iframe class="story-scene" title="{{ i.anim.label }}" data-src="{{ (i.anim.srcNoPhotos if (storyPhotos == false and i.anim.srcNoPhotos) else i.anim.src) | url }}" data-still="{{ i.anim.still }}" tabindex="-1" hidden></iframe>
           {%- endfor %}
         </div></div>
         <div class="story-meter" aria-hidden="true">

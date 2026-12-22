@@ -134,3 +134,11 @@ On the home page the desktop product screens (Built for your reality, VOW PRO, V
 A sector can show its four "VOW in action" items as a scroll story: the steps scroll on the left while one animation stays pinned on the right and follows them (Yuliia's idea, 21 Dec). It is on for **Sports** only. To switch another sector on, set `"mode": "story"` in its `action` in `_data/sectors.json`, give each item an `anim` (`src`, `still`, `label`) and add an optional `action.cta`. Markup: `sectors/sector.njk`; styles: `css/story.css`; logic: `js/story.js`.
 
 The animations are Yuliia's standalone files, unchanged, in `assets/anim/<sector>/*.html`, shown in iframes (so they keep their own background). Each one only plays while it is on stage and on screen. "Pause motion" loads them frozen on a still frame (`?t=` seconds, set per item as `still`); reduced motion is handled inside each file.
+
+### Version without photos (launch fallback)
+
+Two story animations (`microsite`, `comms`) embed photos. The `STORY_PHOTOS` environment variable switches them (`src/_data/storyPhotos.js`):
+unset/`true` (default, version A) uses the originals; `STORY_PHOTOS=false` (version B) uses the `*.nophotos.html` copies (photos replaced by brand gradients).
+After Yuliia sends updated animations, run `node scripts/make-nophotos-anims.mjs` to regenerate the copies and list the new file as `anim.srcNoPhotos` in `sectors.json`. The originals are never edited.
+
+The GitHub Pages review copy publishes both: A at the root and B at `/b/` (see `.github/workflows/pages.yml`). Locally: `STORY_PHOTOS=false npm start`.

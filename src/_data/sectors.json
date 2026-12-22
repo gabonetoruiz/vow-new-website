@@ -79,6 +79,7 @@
           "icon": "Globe02",
           "anim": {
             "src": "/assets/anim/sports/microsite.html",
+            "srcNoPhotos": "/assets/anim/sports/microsite.nophotos.html",
             "still": 14.2,
             "label": "VOW membership microsite: a member browses exclusive experiences, RSVPs for three guests and adds the tickets to their wallet"
           }
@@ -101,6 +102,7 @@
           "icon": "Notification01",
           "anim": {
             "src": "/assets/anim/sports/comms.html",
+            "srcNoPhotos": "/assets/anim/sports/comms.nophotos.html",
             "still": 10,
             "label": "VOW event operations: on game day an organizer picks an SMS template, filters to the affected sections and sends a last-minute gate change"
           }

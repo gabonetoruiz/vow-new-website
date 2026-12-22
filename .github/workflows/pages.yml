@@ -36,10 +36,20 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
 
-      - name: Build site (Eleventy)
+      - name: Build version A (with photos)
         run: npx eleventy
         env:
           PATH_PREFIX: ${{ steps.pages.outputs.base_path }}/
+
+      # Version B (story animations without photos), published next to version A at <site>/b/ to compare them.
+      # Same source; only STORY_PHOTOS differs. Built to its own folder first because Eleventy empties its output.
+      - name: Build version B (no photos) into /b/
+        run: |
+          npx eleventy --output=_site_b
+          mv _site_b _site/b
+        env:
+          PATH_PREFIX: ${{ steps.pages.outputs.base_path }}/b/
+          STORY_PHOTOS: "false"
 
       - uses: actions/upload-pages-artifact@v3
         with:
