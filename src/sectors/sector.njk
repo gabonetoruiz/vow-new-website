@@ -10,7 +10,7 @@ eleventyComputed:
   title: "{{ sector.name }}"
   description: "{{ sector.intro }}"
 styles: [inner, sector, glass-button, ecosystem, ecosystem-hub, shot-demo, story]
-scripts: [cards, ecosystem-hub, shot-demo, story]
+scripts: [cards, ecosystem-hub, shot-demo, story, anim-cards]
 motion: [reveal, hover, sector]
 ---
 {#- Copy: VOW_2027_All_Five_Sectors_APPROVED_FINAL.pdf (29/11), in _data/sectors.json. "shot" describes the product image
@@ -54,6 +54,7 @@ motion: [reveal, hover, sector]
   </div>
 </section>
 
+{%- if not sector.action.hidden %}
 <section class="section action" aria-labelledby="action-title">
   <div class="wrap">
     <div class="sector-head" data-reveal>
@@ -90,8 +91,9 @@ motion: [reveal, hover, sector]
     <ul class="shots">
       {%- for i in sector.action.items %}
       <li class="shot glow" data-reveal>
-        <div class="shot-media">
-          {%- if i.demo and platformVisuals %}{% include "shot-demo.njk" %}{% else %}{% icon i.icon %}{% endif -%}
+        <div class="shot-media{% if i.anim and platformVisuals %} has-anim{% endif %}">
+          {%- if i.anim and platformVisuals %}<iframe class="shot-anim" title="{{ i.anim.label }}" data-src="{{ i.anim.src | url }}" data-still="{{ i.anim.still }}" tabindex="-1"></iframe>
+          {%- elif i.demo and platformVisuals %}{% include "shot-demo.njk" %}{% else %}{% icon i.icon %}{% endif -%}
         </div>
         <div class="shot-copy"><h3>{{ i.title }}</h3><p>{{ i.text }}</p></div>
       </li>
@@ -100,6 +102,7 @@ motion: [reveal, hover, sector]
     {%- endif %}
   </div>
 </section>
+{%- endif %}
 
 <section class="section value" aria-labelledby="value-title">
   <div class="wrap">

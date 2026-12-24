@@ -31,6 +31,9 @@
 .shot-media{position:relative;display:grid;place-items:center;aspect-ratio:16/8.5;
   background:radial-gradient(70% 90% at 50% 30%,rgba(76,102,240,.42),transparent 75%),linear-gradient(160deg,#251C78,#14105A)}
 .shot:nth-child(2n) .shot-media{background:radial-gradient(70% 90% at 50% 30%,rgba(124,77,219,.46),transparent 75%),linear-gradient(160deg,#2C1A74,#14105A)}
+/* Yuliia's animations (3:2, own light background) fill the card media; the card grows a little to fit them */
+.shot-media.has-anim{aspect-ratio:3/2}
+.shot-anim{position:absolute;inset:0;width:100%;height:100%;border:0;color-scheme:light;background:transparent}
 .shot-media img{width:100%;height:100%;object-fit:cover}
 .shot-media .icon{width:64px;height:64px;color:var(--ice);stroke-width:1;opacity:.85}
 .shot-copy{padding:24px 26px 28px}

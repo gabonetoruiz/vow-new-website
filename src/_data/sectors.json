@@ -106,7 +106,7 @@
           }
         }
       ],
-      "mode": "story",
+      "mode": "cards",
       "cta": {
         "title": "See it with your own events.",
         "text": "Talk to the VOW team about your venue, partners and members."
@@ -199,6 +199,7 @@
       ]
     },
     "action": {
+      "hidden": true,
       "title": [
         "From first touch.",
         "To final curtain."
@@ -321,6 +322,7 @@
       ]
     },
     "action": {
+      "hidden": true,
       "title": [
         "From first touchpoint.",
         "To lifelong engagement."
@@ -441,6 +443,7 @@
       ]
     },
     "action": {
+      "hidden": true,
       "title": [
         "From first introduction.",
         "To lasting engagement."
@@ -562,6 +565,7 @@
       ]
     },
     "action": {
+      "hidden": true,
       "title": [
         "Thousands of journeys,",
         "but millions of details."

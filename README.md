@@ -131,9 +131,11 @@ On the home page the desktop product screens (Built for your reality, VOW PRO, V
 
 ## Scroll story (sector "VOW in action")
 
-A sector can show its four "VOW in action" items as a scroll story: the steps scroll on the left while one animation stays pinned on the right and follows them (Yuliia's idea, 21 Dec). It is on for **Sports** only. To switch another sector on, set `"mode": "story"` in its `action` in `_data/sectors.json`, give each item an `anim` (`src`, `still`, `label`) and add an optional `action.cta`. Markup: `sectors/sector.njk`; styles: `css/story.css`; logic: `js/story.js`.
+A sector can show its four "VOW in action" items as a scroll story: the steps scroll on the left while one animation stays pinned on the right and follows them (Yuliia's idea, 21 Dec). It is **off for now** (23 Dec, Yuliia and Jen went back to the four cards): Sports uses `"mode": "cards"`, where each card plays its animation (`.shot-anim`, `js/anim-cards.js`). The code stays for a later switch. To switch another sector on, set `"mode": "story"` in its `action` in `_data/sectors.json`, give each item an `anim` (`src`, `still`, `label`) and add an optional `action.cta`. Markup: `sectors/sector.njk`; styles: `css/story.css`; logic: `js/story.js`.
 
 The animations are Yuliia's standalone files, unchanged, in `assets/anim/<sector>/*.html`, shown in iframes (so they keep their own background). Each one only plays while it is on stage and on screen. "Pause motion" loads them frozen on a still frame (`?t=` seconds, set per item as `still`); reduced motion is handled inside each file.
+
+Sectors whose animations are not ready have `"hidden": true` in their `action` (`_data/sectors.json`): the whole "VOW in action" section is left out. Remove that line to show it again.
 
 ### Version B: no platform visuals (launch fallback)
 
