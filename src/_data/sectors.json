@@ -199,7 +199,7 @@
       ]
     },
     "action": {
-      "hidden": true,
+      "placeholder": true,
       "title": [
         "From first touch.",
         "To final curtain."
@@ -322,7 +322,7 @@
       ]
     },
     "action": {
-      "hidden": true,
+      "placeholder": true,
       "title": [
         "From first touchpoint.",
         "To lifelong engagement."
@@ -443,7 +443,7 @@
       ]
     },
     "action": {
-      "hidden": true,
+      "placeholder": true,
       "title": [
         "From first introduction.",
         "To lasting engagement."
@@ -565,7 +565,7 @@
       ]
     },
     "action": {
-      "hidden": true,
+      "placeholder": true,
       "title": [
         "Thousands of journeys,",
         "but millions of details."

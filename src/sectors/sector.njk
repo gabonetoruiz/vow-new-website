@@ -91,9 +91,9 @@ motion: [reveal, hover, sector]
     <ul class="shots">
       {%- for i in sector.action.items %}
       <li class="shot glow" data-reveal>
-        <div class="shot-media{% if i.anim and platformVisuals %} has-anim{% endif %}">
+        <div class="shot-media{% if (i.anim and platformVisuals) or sector.action.placeholder %} has-anim{% endif %}">
           {%- if i.anim and platformVisuals %}<iframe class="shot-anim" title="{{ i.anim.label }}" data-src="{{ i.anim.src | url }}" data-still="{{ i.anim.still }}" tabindex="-1"></iframe>
-          {%- elif i.demo and platformVisuals %}{% include "shot-demo.njk" %}{% else %}{% icon i.icon %}{% endif -%}
+          {%- elif i.demo and platformVisuals and not sector.action.placeholder %}{% include "shot-demo.njk" %}{% else %}{% icon i.icon %}{% endif -%}
         </div>
         <div class="shot-copy"><h3>{{ i.title }}</h3><p>{{ i.text }}</p></div>
       </li>

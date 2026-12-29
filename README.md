@@ -135,7 +135,7 @@ A sector can show its four "VOW in action" items as a scroll story: the steps sc
 
 The animations are Yuliia's standalone files, unchanged, in `assets/anim/<sector>/*.html`, shown in iframes (so they keep their own background). Each one only plays while it is on stage and on screen. "Pause motion" loads them frozen on a still frame (`?t=` seconds, set per item as `still`); reduced motion is handled inside each file.
 
-Sectors whose animations are not ready have `"hidden": true` in their `action` (`_data/sectors.json`): the whole "VOW in action" section is left out. Remove that line to show it again.
+Sectors whose animations are not ready have `"placeholder": true` in their `action` (`_data/sectors.json`): the four cards show a clean 3:2 frame with an icon where the animation will go. When an item gets its `anim`, it plays there; when all four have one, remove `placeholder`. (`"hidden": true` leaves the whole section out.)
 
 ### Version B: no platform visuals (launch fallback)
 
