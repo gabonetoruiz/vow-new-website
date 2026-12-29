@@ -44,7 +44,8 @@
       {
         "title": "Digital tickets",
         "text": "Create, assign and distribute personalized digital tickets.",
-        "icon": "Ticket01"
+        "icon": "Ticket01",
+        "badge": "apple-wallet"
       },
       {
         "title": "Access passes & credentials",

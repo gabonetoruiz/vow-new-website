@@ -175,6 +175,8 @@
 .cap-panel{display:grid;grid-template-rows:1fr}
 .cap-panel>div{overflow:hidden;min-height:0}
 .cap-panel p{padding:0 24px var(--cap-pad) 70px;color:var(--mist);font-size:16px;max-width:62ch}
+.cap-panel p:has(+ .cap-badge){padding-bottom:16px}
+.cap-badge{display:block;height:40px;width:auto;margin:0 24px var(--cap-pad) 70px}
 .cap-cols.is-ready .cap-panel{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s var(--ease),visibility .35s}
 .cap-cols.is-ready .is-open .cap-panel{grid-template-rows:1fr;visibility:visible}
 .is-open .cap-chevron{transform:rotate(180deg)}

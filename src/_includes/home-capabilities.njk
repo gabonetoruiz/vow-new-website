@@ -38,6 +38,10 @@
             {% icon "ArrowDown01", "cap-chevron" %}
           </button></h3>
           <div class="cap-panel" id="cap-{{ c }}-{{ loop.index }}"><div><p>{{ item.text }}</p>
+{%- if item.badge == "apple-wallet" %}
+          {#- Apple's own badge, unmodified (assets/img/add-to-apple-wallet.svg). Only on Digital tickets, never next to Access passes. #}
+          <img class="cap-badge" src="/assets/img/add-to-apple-wallet.svg" alt="Add to Apple Wallet" width="127" height="40" loading="lazy" decoding="async">
+{%- endif %}
 </div></div>
         </li>
         {%- endfor %}
