@@ -81,12 +81,6 @@ motion: [reveal, hover, sector]
         </div>
       </div>
     </div>
-    {%- if sector.action.cta %}
-    <div class="story-cta" data-reveal>
-      <div><h3>{{ sector.action.cta.title }}</h3><p>{{ sector.action.cta.text }}</p></div>
-      <a href="{{ site.connectUrl }}" class="btn btn-primary">Contact VOW {% icon "ArrowUpRight01" %}</a>
-    </div>
-    {%- endif %}
     {%- else %}
     <ul class="shots">
       {%- for i in sector.action.items %}
@@ -100,6 +94,11 @@ motion: [reveal, hover, sector]
       {%- endfor %}
     </ul>
     {%- endif %}
+    {#- Right after the animations, while interest is at its peak (Yuliia, 15 and 21 Dec). Copy per sector: action.cta, else the default. #}
+    <div class="action-cta" data-reveal>
+      <h3>{{ sector.action.cta.title or "See it with your own events." }}</h3>
+      <a href="{{ site.connectUrl }}" class="btn btn-primary">Get in touch {% icon "ArrowUpRight01" %}</a>
+    </div>
   </div>
 </section>
 {%- endif %}
