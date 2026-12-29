@@ -42,9 +42,14 @@
         "icon": "Chair01"
       },
       {
-        "title": "Tickets, passes & credentials",
-        "text": "Create, assign and distribute personalized digital tickets, access passes and custom credentials.",
+        "title": "Digital tickets",
+        "text": "Create, assign and distribute personalized digital tickets.",
         "icon": "Ticket01"
+      },
+      {
+        "title": "Access passes & credentials",
+        "text": "Create, assign and distribute personalized access passes and custom credentials.",
+        "icon": "IdentityCard"
       },
       {
         "title": "Web & mobile guest app",
