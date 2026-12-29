@@ -30,7 +30,12 @@ motion: [reveal, hover, sector]
   </div>
   <div class="wrap">
     <figure class="sector-frame">
-      <img src="{{ sector.image }}" alt="{{ sector.imageAlt }}" width="{{ sector.imageW }}" height="{{ sector.imageH }}" decoding="async" fetchpriority="high">
+      {#- New wide hero (Yuliia, 29 Dec): 800/1440/2200 px, AVIF + WebP. "focus" is the part kept in view on phones, where the frame is narrower. #}
+      <picture>
+        <source type="image/avif" srcset="{{ (sector.hero.src ~ '-800.avif') | url }} 800w, {{ (sector.hero.src ~ '-1440.avif') | url }} 1440w, {{ (sector.hero.src ~ '-2200.avif') | url }} 2200w" sizes="(max-width:700px) 175vw, min(1112px,100vw)">
+        <source type="image/webp" srcset="{{ (sector.hero.src ~ '-800.webp') | url }} 800w, {{ (sector.hero.src ~ '-1440.webp') | url }} 1440w, {{ (sector.hero.src ~ '-2200.webp') | url }} 2200w" sizes="(max-width:700px) 175vw, min(1112px,100vw)">
+        <img src="{{ (sector.hero.src ~ '-1440.webp') | url }}" alt="{{ sector.hero.alt }}" width="{{ sector.hero.w }}" height="{{ sector.hero.h }}" style="--fx:{{ sector.hero.focus }}" decoding="async" fetchpriority="high">
+      </picture>
     </figure>
     <ul class="audiences" aria-label="Who it is for">
       {%- for a in sector.audiences %}

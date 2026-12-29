@@ -1,6 +1,7 @@
 [
   {
     "slug": "sports",
+    "hero": { "src": "/assets/img/hero/sports", "w": 2200, "h": 943, "alt": "A hospitality lounge with a glass of champagne overlooking a packed arena and a tennis match", "focus": "78%" },
     "name": "Sports",
     "blurb": "Suites, sponsors, matchdays",
     "line": "Premium hospitality. Partner programs. Season ticket memberships. VIP experiences.",
@@ -144,6 +145,7 @@
   },
   {
     "slug": "media-entertainment",
+    "hero": { "src": "/assets/img/hero/media-entertainment", "w": 2200, "h": 943, "alt": "Two guests walking the red carpet toward a lit theater entrance at dusk", "focus": "54%" },
     "name": "Media & entertainment",
     "blurb": "Premieres, awards and tours",
     "line": "Award shows. Premieres. Upfronts. Opening nights. Live productions. Tours.",
@@ -267,6 +269,7 @@
   },
   {
     "slug": "philanthropy",
+    "hero": { "src": "/assets/img/hero/philanthropy", "w": 2200, "h": 948, "alt": "A candlelit gala table with flowers in a grand hall, guests seated before a stage", "focus": "58%" },
     "name": "Philanthropy & nonprofits",
     "blurb": "Galas and donor events",
     "line": "Galas. Benefits. Giving programs. Donor cultivation & stewardship events.",
@@ -389,6 +392,7 @@
   },
   {
     "slug": "corporate-finance",
+    "hero": { "src": "/assets/img/hero/corporate-finance", "w": 2200, "h": 948, "alt": "A packed conference hall facing a stage where speakers sit in front of a large blue screen", "focus": "46%" },
     "name": "Corporate & finance",
     "blurb": "Brand and executive hospitality",
     "line": "Brand experiences. Executive hospitality. Investor events. Private client & membership experiences.",
@@ -511,6 +515,7 @@
   },
   {
     "slug": "olympics",
+    "hero": { "src": "/assets/img/hero/olympics", "w": 2200, "h": 941, "alt": "A packed stadium at night during an opening ceremony, performers filling the field", "focus": "50%" },
     "name": "Olympics & grandscale",
     "blurb": "Delegations and multi-venue programs",
     "line": "Premium hospitality. Multi-wave programs. Multi-day & multi-venue experiences. Corporate partner & delegation programs.",
