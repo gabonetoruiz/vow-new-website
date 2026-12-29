@@ -14,6 +14,9 @@
 .page-hero .lede{margin-top:28px;max-width:56ch}
 .page-title:first-child{margin-top:calc(3px - .09em)}   /* tall letters: their tops land where the small line of other pages does */
 .crumb{margin-bottom:18px;color:var(--iris);font-size:15px}
+/* Less space between blocks on inner pages (Yuliia, 15 Dec): the shared token, about 22% smaller (96/13vw/180 -> 75/10.1vw/140; 56 -> 44 on phones). The home page keeps its own value. */
+:root{--section-y:clamp(75px,10.1vw,140px)}
+@media (max-width:600px){ :root{--section-y:44px} }
 .section.tight{padding:clamp(44px,6vw,88px) 0}
 .section.flush-top{padding-top:0}
 
