@@ -88,7 +88,7 @@ motion: [reveal, hover, sector]
     </div>
     {%- else %}
     <ul class="shots">
-      {%- for i in sector.action.items %}
+      {%- for i in sector.action.items %}{% if not i.hidden %}
       <li class="shot glow" data-reveal>
         <div class="shot-media{% if (i.anim and platformVisuals) or sector.action.placeholder %} has-anim{% endif %}">
           {%- if i.anim and platformVisuals %}<iframe class="shot-anim" title="{{ i.anim.label }}" data-src="{{ i.anim.src | url }}" data-still="{{ i.anim.still }}" tabindex="-1"></iframe>
@@ -96,7 +96,7 @@ motion: [reveal, hover, sector]
         </div>
         <div class="shot-copy"><h3>{{ i.title }}</h3><p>{{ i.text }}</p></div>
       </li>
-      {%- endfor %}
+      {%- endif %}{% endfor %}
     </ul>
     {%- endif %}
     {#- Right after the animations, while interest is at its peak (Yuliia, 15 and 21 Dec). Copy per sector: action.cta, else the default. #}

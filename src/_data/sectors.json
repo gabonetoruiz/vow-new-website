@@ -1,7 +1,13 @@
 [
   {
     "slug": "sports",
-    "hero": { "src": "/assets/img/hero/sports", "w": 2200, "h": 943, "alt": "A hospitality lounge with a glass of champagne overlooking a packed arena and a tennis match", "focus": "78%" },
+    "hero": {
+      "src": "/assets/img/hero/sports",
+      "w": 2200,
+      "h": 943,
+      "alt": "A hospitality lounge with a glass of champagne overlooking a packed arena and a tennis match",
+      "focus": "78%"
+    },
     "name": "Sports",
     "blurb": "Suites, sponsors, matchdays",
     "line": "Premium hospitality. Partner programs. Season ticket memberships. VIP experiences.",
@@ -145,7 +151,13 @@
   },
   {
     "slug": "media-entertainment",
-    "hero": { "src": "/assets/img/hero/media-entertainment", "w": 2200, "h": 943, "alt": "Two guests walking the red carpet toward a lit theater entrance at dusk", "focus": "54%" },
+    "hero": {
+      "src": "/assets/img/hero/media-entertainment",
+      "w": 2200,
+      "h": 943,
+      "alt": "Two guests walking the red carpet toward a lit theater entrance at dusk",
+      "focus": "54%"
+    },
     "name": "Media & entertainment",
     "blurb": "Premieres, awards and tours",
     "line": "Award shows. Premieres. Upfronts. Opening nights. Live productions. Tours.",
@@ -201,7 +213,6 @@
       ]
     },
     "action": {
-      "placeholder": true,
       "title": [
         "From first touch.",
         "To final curtain."
@@ -212,28 +223,44 @@
           "text": "Coordinate VIPs, talent, press, corporate partners and sponsors across continuously changing guest lists.",
           "shot": "Guest management & notification center",
           "icon": "Chair01",
-          "demo": "partners"
+          "anim": {
+            "src": "/assets/anim/media/host.html",
+            "still": 5.6,
+            "label": "VOW animation: Guest, group & host management"
+          }
         },
         {
           "title": "Dynamic seating & allocations",
           "text": "Manage holds, priority seating, group assignments and last-minute guest substitutions with live visibility.",
           "shot": "Interactive theater seating & floor plans",
           "icon": "Globe02",
-          "demo": "theater"
+          "anim": {
+            "src": "/assets/anim/media/seating.html",
+            "still": 9.5,
+            "label": "VOW animation: Dynamic seating & allocations"
+          }
         },
         {
           "title": "Branded guest experiences",
           "text": "Personalize invitations, confirmations, event information and digital credentials across every guest journey.",
           "shot": "Branded communications & mobile guest app",
           "icon": "UserMultiple02",
-          "demo": "invite"
+          "anim": {
+            "src": "/assets/anim/media/journey.html",
+            "still": 18.2,
+            "label": "VOW animation: Branded guest experiences"
+          }
         },
         {
           "title": "Red carpet & live operations",
           "text": "Coordinate arrivals, handlers, security and access teams, keeping the right people informed as changes happen.",
           "shot": "Check-in, access control & arrival alerts",
           "icon": "Notification01",
-          "demo": "arrival"
+          "anim": {
+            "src": "/assets/anim/media/checkin.html",
+            "still": 12.5,
+            "label": "VOW animation: Red carpet & live operations"
+          }
         }
       ]
     },
@@ -269,7 +296,13 @@
   },
   {
     "slug": "philanthropy",
-    "hero": { "src": "/assets/img/hero/philanthropy", "w": 2200, "h": 948, "alt": "A candlelit gala table with flowers in a grand hall, guests seated before a stage", "focus": "58%" },
+    "hero": {
+      "src": "/assets/img/hero/philanthropy",
+      "w": 2200,
+      "h": 948,
+      "alt": "A candlelit gala table with flowers in a grand hall, guests seated before a stage",
+      "focus": "58%"
+    },
     "name": "Philanthropy & nonprofits",
     "blurb": "Galas and donor events",
     "line": "Galas. Benefits. Giving programs. Donor cultivation & stewardship events.",
@@ -325,7 +358,6 @@
       ]
     },
     "action": {
-      "placeholder": true,
       "title": [
         "From first touchpoint.",
         "To lifelong engagement."
@@ -335,28 +367,45 @@
           "title": "Sponsorships & transactions",
           "text": "Create premium branded destinations for sponsorship packages, tables, individual admissions and fundraising event purchases.",
           "shot": "Sponsorship microsite & checkout",
-          "icon": "Chair01"
+          "icon": "Chair01",
+          "anim": {
+            "src": "/assets/anim/philanthropy/sponsorships.html",
+            "still": 5,
+            "label": "VOW animation: Sponsorships & transactions"
+          }
         },
         {
           "title": "Groups & table hosts",
           "text": "Empower donors, table hosts and committees to manage their guests and allocations with dedicated access.",
           "shot": "Host management & table assignments",
           "icon": "Globe02",
-          "demo": "tables"
+          "anim": {
+            "src": "/assets/anim/philanthropy/reception.html",
+            "still": 5.6,
+            "label": "VOW animation: Groups & table hosts"
+          }
         },
         {
           "title": "Personalized journeys and comms",
           "text": "Deliver highly personalized event communications across donors and all stakeholder segments.",
           "shot": "Branded communications & automated journeys",
           "icon": "UserMultiple02",
-          "demo": "send"
+          "anim": {
+            "src": "/assets/anim/philanthropy/journey.html",
+            "still": 18.2,
+            "label": "VOW animation: Personalized journeys and comms"
+          }
         },
         {
           "title": "Seating & VIP arrivals",
           "text": "Real-time seating changes for event teams, hosts and guests. VIP arrival alerts so teams can focus on what matters most.",
           "shot": "Dynamic banquet seating & arrival notifications",
           "icon": "Notification01",
-          "demo": "gala"
+          "anim": {
+            "src": "/assets/anim/philanthropy/checkin.html",
+            "still": 12.5,
+            "label": "VOW animation: Seating & VIP arrivals"
+          }
         }
       ]
     },
@@ -392,7 +441,13 @@
   },
   {
     "slug": "corporate-finance",
-    "hero": { "src": "/assets/img/hero/corporate-finance", "w": 2200, "h": 948, "alt": "A packed conference hall facing a stage where speakers sit in front of a large blue screen", "focus": "46%" },
+    "hero": {
+      "src": "/assets/img/hero/corporate-finance",
+      "w": 2200,
+      "h": 948,
+      "alt": "A packed conference hall facing a stage where speakers sit in front of a large blue screen",
+      "focus": "46%"
+    },
     "name": "Corporate & finance",
     "blurb": "Brand and executive hospitality",
     "line": "Brand experiences. Executive hospitality. Investor events. Private client & membership experiences.",
@@ -447,7 +502,6 @@
       ]
     },
     "action": {
-      "placeholder": true,
       "title": [
         "From first introduction.",
         "To lasting engagement."
@@ -458,28 +512,38 @@
           "text": "Deliver highly personalized invitations and exclusive experiences for clients, prospects and relationship owners.",
           "shot": "Private event microsites & personalized invitations",
           "icon": "Chair01",
-          "demo": "invitation"
+          "anim": {
+            "src": "/assets/anim/corporate/experiences.html",
+            "still": 9.5,
+            "label": "VOW animation: Private client experiences"
+          }
         },
         {
           "title": "Executive hospitality",
           "text": "Coordinate travel details, accommodations, itineraries, seating and access for important guests.",
           "shot": "Hospitality command center & mobile itineraries",
           "icon": "Globe02",
-          "demo": "rooms"
+          "demo": "rooms",
+          "hidden": true
         },
         {
           "title": "Relationship owner management",
           "text": "Give executives, partners and client-facing teams visibility into their own guests and experiences.",
           "shot": "VOW HOST & configurable permissions",
           "icon": "UserMultiple02",
-          "demo": "owners"
+          "demo": "owners",
+          "hidden": true
         },
         {
           "title": "Branded events & communications",
           "text": "Manage private events, branded communications, guest journeys and live operations in one environment.",
           "shot": "Communication studio & live event dashboard",
           "icon": "Notification01",
-          "demo": "builder"
+          "anim": {
+            "src": "/assets/anim/corporate/journey.html",
+            "still": 18.2,
+            "label": "VOW animation: Branded events & communications"
+          }
         }
       ]
     },
@@ -515,7 +579,13 @@
   },
   {
     "slug": "olympics",
-    "hero": { "src": "/assets/img/hero/olympics", "w": 2200, "h": 941, "alt": "A packed stadium at night during an opening ceremony, performers filling the field", "focus": "50%" },
+    "hero": {
+      "src": "/assets/img/hero/olympics",
+      "w": 2200,
+      "h": 941,
+      "alt": "A packed stadium at night during an opening ceremony, performers filling the field",
+      "focus": "50%"
+    },
     "name": "Olympics & grandscale",
     "blurb": "Delegations and multi-venue programs",
     "line": "Premium hospitality. Multi-wave programs. Multi-day & multi-venue experiences. Corporate partner & delegation programs.",
@@ -570,7 +640,6 @@
       ]
     },
     "action": {
-      "placeholder": true,
       "title": [
         "Thousands of journeys,",
         "but millions of details."
@@ -581,28 +650,44 @@
           "text": "Coordinate available inventory, assigned benefits and guest entitlements across corporate partners, groups and programs.",
           "shot": "Inventory & allocation management",
           "icon": "Chair01",
-          "demo": "stats"
+          "anim": {
+            "src": "/assets/anim/olympics/inventory.html",
+            "still": 6.2,
+            "label": "VOW animation: Inventory, allocations & entitlements"
+          }
         },
         {
           "title": "Multi-wave guest management",
           "text": "Manage guests, hosts and delegations across days, waves, venues, air, hotel, transport and more.",
           "shot": "Multi-event hospitality command center",
           "icon": "Globe02",
-          "demo": "waves"
+          "anim": {
+            "src": "/assets/anim/olympics/multiwave.html",
+            "still": 0.2,
+            "label": "VOW animation: Multi-wave guest management"
+          }
         },
         {
           "title": "Personalized guest itineraries",
           "text": "Deliver branded individual schedules, access passes, hospitality details and live updates across every official session and private event.",
           "shot": "Mobile guest app & personal itineraries",
           "icon": "UserMultiple02",
-          "demo": "phones"
+          "anim": {
+            "src": "/assets/anim/olympics/itineraries.html",
+            "still": 11,
+            "label": "VOW animation: Personalized guest itineraries"
+          }
         },
         {
           "title": "Connected operations",
           "text": "Coordinate organizing teams, hospitality providers and collaborators with permissioned access across integrated systems.",
           "shot": "Roles, permissions & enterprise integrations",
           "icon": "Notification01",
-          "demo": "perms"
+          "anim": {
+            "src": "/assets/anim/olympics/operations.html",
+            "still": 15,
+            "label": "VOW animation: Connected operations"
+          }
         }
       ]
     },
