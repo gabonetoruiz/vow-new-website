@@ -222,7 +222,7 @@
 .sectors .grid{align-items:start}
 .sectors .intro{grid-column:1/7;position:sticky;top:104px}
 .sector-frame{position:relative;margin-top:36px;aspect-ratio:16/9;border-radius:var(--r-tile);overflow:hidden;border:1px solid var(--rule);background:var(--midnight)}
-.sector-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .6s var(--ease),transform 1.2s var(--ease)}
+.sector-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx,50%) 50%;opacity:0;transform:scale(1.04);transition:opacity .6s var(--ease),transform 1.2s var(--ease)}
 .sector-frame img.on{opacity:1;transform:none}
 .sector-list{grid-column:7/13;list-style:none;border-top:1px solid var(--rule)}
 .sector{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-content:center;padding:28px 4px;border-bottom:1px solid var(--rule)}
@@ -308,7 +308,7 @@
   .tile.lead{grid-column:1/-1;grid-row:auto;min-height:440px}
   .sector-frame{display:none}
   .sector{grid-template-columns:64px minmax(0,1fr) auto;column-gap:16px}
-  .sector .thumb{display:block;grid-column:1;grid-row:1/3;align-self:center;width:64px;height:64px;border-radius:12px;object-fit:cover}
+  .sector .thumb{display:block;grid-column:1;grid-row:1/3;align-self:center;width:64px;height:64px;border-radius:12px;object-fit:cover;object-position:var(--fx,50%) 50%}
   .sector .name,.sector .desc{grid-column:2}
   .sector .name{font-size:26px}
   .peek{grid-column:3}

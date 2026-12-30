@@ -74,14 +74,14 @@ motion: [hero, reveal, hover, depth, marquee, cta, products, promises, laptops]
       <p class="lede">Explore each ecosystem using the eye icon.</p>
       <figure class="sector-frame" id="sectorFrame" aria-hidden="true">
         {%- for s in sectors %}
-        <img{% if loop.first %} class="on"{% endif %} data-key="{{ s.slug }}" src="{{ s.image }}" alt="" width="{{ s.imageW }}" height="{{ s.imageH }}" loading="lazy" decoding="async">
+        <img{% if loop.first %} class="on"{% endif %} data-key="{{ s.slug }}" src="{{ s.hero.src }}-1440.webp" srcset="{{ s.hero.src }}-800.webp 800w, {{ s.hero.src }}-1440.webp 1440w, {{ s.hero.src }}-2200.webp 2200w" sizes="(max-width:900px) 100vw, 640px" style="--fx:{{ s.hero.focus }}" alt="" width="{{ s.hero.w }}" height="{{ s.hero.h }}" loading="lazy" decoding="async">
         {%- endfor %}
       </figure>
     </div>
     <ul class="sector-list">
       {%- for s in sectors %}
       <li class="sector{% if loop.first %} on{% endif %}" data-key="{{ s.slug }}">
-        <img class="thumb" src="{{ s.image }}" alt="" width="128" height="128" loading="lazy" decoding="async">
+        <img class="thumb" src="{{ s.hero.src }}-800.webp" style="--fx:{{ s.hero.focus }}" alt="" width="128" height="128" loading="lazy" decoding="async">
         <h3 class="name"><a href="/sectors/{{ s.slug }}/">{{ s.name }}</a></h3>
         <p class="desc">{{ s.line }}</p>
         <div class="peek">
