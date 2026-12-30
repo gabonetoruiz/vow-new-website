@@ -8,6 +8,8 @@ export default function (eleventyConfig) {
   // the site's path prefix at build time, so the same source works on GitHub Pages (/vow-new-website/) and
   // on a custom domain (/). Set the prefix with the PATH_PREFIX environment variable.
   eleventyConfig.addPlugin(HtmlBasePlugin);
+  // Files in assets are copied as they are; without this the animation .html files are also built as pages (sitemap.xml)
+  eleventyConfig.ignores.add("src/assets/**");
 
   // {% icon "Calendar03", "extra-class" %}: every icon on the site, from HugeIcons (see lib/icon.js)
   eleventyConfig.addShortcode("icon", icon);
