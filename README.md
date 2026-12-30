@@ -125,9 +125,13 @@ To add a case, add an entry to `src/_data/caseStudies.json` (see `team-usa` for 
 Media blocks are `full` (one photo), `device` (product screen over a tinted photo) and `pair` (two photos).
 The photos zoom and travel with the scroll, so their edges are cropped; set `"focus": "76% 50%"` on a `pair` photo to keep its subject in view. Replace the draft copy and the illustrative figures with real ones before launch.
 
+## Home animations
+
+"Built for your reality" (3:2) and "Meet VOW" (1:1) play Yuliia's standalone files from `assets/anim/home/*.html` (30 Dec), set as `anim` (`src`, `still`, `label`) in `_data/reality.json` and `_data/products.json`. The VOW GO one is provisional until Gabriel's version with the app screens is ready. Without an `anim`, a card falls back to its earlier visual (`demo`), described below.
+
 ## Laptop screens
 
-On the home page the desktop product screens (Built for your reality, VOW PRO, VOW HOST) sit on a laptop that opens when it comes into view: `_includes/laptop.njk`, `css/laptop.css`, `js/motion-laptops.js` (GSAP). The three images in `assets/img/product/laptop-*.webp` are Blender renders from a single camera (licensed 3D model, logo removed); the geometry in `laptop.css` matches that camera, so re-rendering means updating those numbers too.
+Fallback visuals, not shown while the cards have an `anim`: a desktop product screen sits on a laptop that opens when it comes into view: `_includes/laptop.njk`, `css/laptop.css`, `js/motion-laptops.js` (GSAP). The three images in `assets/img/product/laptop-*.webp` are Blender renders from a single camera (licensed 3D model, logo removed); the geometry in `laptop.css` matches that camera, so re-rendering means updating those numbers too.
 
 ## Scroll story (sector "VOW in action")
 

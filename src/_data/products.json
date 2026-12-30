@@ -16,7 +16,12 @@
     "imageH": 821,
     "alt": "VOW PRO: a theatre seating map filling up beside a guest list with seat assignments",
     "demo": "theater",
-    "icon": "DashboardSquare01"
+    "icon": "DashboardSquare01",
+    "anim": {
+      "src": "/assets/anim/home/pro.html",
+      "still": 9,
+      "label": "VOW PRO: a guest is edited in the guest list, then seated in the theatre"
+    }
   },
   {
     "key": "go",
@@ -35,7 +40,12 @@
     "imageH": 1153,
     "alt": "VOW GO on three phones: an event access pass, the guest help screen and hotel accommodations",
     "demo": "phones",
-    "icon": "SmartPhone01"
+    "icon": "SmartPhone01",
+    "anim": {
+      "src": "/assets/anim/home/go.html",
+      "still": 4.6,
+      "label": "VOW GO on three phones: event home, access pass and live itinerary"
+    }
   },
   {
     "key": "host",
@@ -49,6 +59,11 @@
     ],
     "icon": "UserGroup",
     "alt": "VOW HOST: a group is selected and its host panel opens with hosts and access settings",
-    "demo": "groups"
+    "demo": "groups",
+    "anim": {
+      "src": "/assets/anim/home/host.html",
+      "still": 5.6,
+      "label": "VOW HOST: a host seats a party of three and sends their passes"
+    }
   }
 ]

@@ -141,7 +141,10 @@ motion: [hero, reveal, hover, depth, marquee, cta, products, promises, laptops]
     <div class="prod-grid{% if not platformVisuals %} is-plain{% endif %}">
       {%- for p in products %}
       <article class="prod {{ p.key }}" aria-labelledby="{{ p.key }}-title">
-        {%- if p.demo and platformVisuals %}
+        {%- if p.anim and platformVisuals %}
+        {#- Yuliia's animation (30 Dec), 1:1, plays on its own (js/anim-cards.js) #}
+        <div class="prod-visual has-demo has-anim"><iframe class="shot-anim" title="{{ p.anim.label }}" data-src="{{ p.anim.src | url }}" data-still="{{ p.anim.still }}" tabindex="-1"></iframe></div>
+        {%- elif p.demo and platformVisuals %}
         <div class="prod-visual has-demo{% if p.demo != "phones" %} has-mac{% endif %}">
           {%- set i = { demo: p.demo, shot: p.alt, cutout: p.demo == "phones" } %}{% if anims[p.demo] %}{% set anim = anims[p.demo] %}{% set animLabel = p.alt %}{% include "module-anim.njk" %}{% elif p.demo == "phones" %}{% include "shot-demo.njk" %}{% else %}{% include "laptop.njk" %}{% endif %}
         </div>
@@ -152,7 +155,7 @@ motion: [hero, reveal, hover, depth, marquee, cta, products, promises, laptops]
         </div>
         {%- endif %}
         <div class="prod-copy">
-          {%- if not ((p.demo or p.image) and platformVisuals) and p.icon %}{% icon p.icon, "prod-icon" %}{% endif %}
+          {%- if not ((p.anim or p.demo or p.image) and platformVisuals) and p.icon %}{% icon p.icon, "prod-icon" %}{% endif %}
           <p class="for">{{ p.for }}</p>
           <h3 id="{{ p.key }}-title" translate="no"><b>VOW</b> {{ p.name }}</h3>
           <p>{{ p.text }}</p>
