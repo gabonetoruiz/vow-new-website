@@ -3,24 +3,44 @@
     "title": "All your data, live.",
     "text": "Guests, groups, hosts, inventory and event details. One continuously updated source of truth.",
     "icon": "Database01",
-    "demo": "stats"
+    "demo": "stats",
+    "anim": {
+      "src": "/assets/anim/home/data.html",
+      "still": 0.2,
+      "label": "VOW animation: All your data, live."
+    }
   },
   {
     "title": "Everyone, on the same page.",
     "text": "Internal teams, external stakeholders and collaborators working together, with the right access and visibility.",
     "icon": "UserGroup",
-    "demo": "owners"
+    "demo": "owners",
+    "anim": {
+      "src": "/assets/anim/home/everyone.html",
+      "still": 15,
+      "label": "VOW animation: Everyone, on the same page."
+    }
   },
   {
     "title": "Every change, connected.",
     "text": "Updates flow across people, data, workflows, experiences and views in real-time. No manual reconciliation.",
     "icon": "Refresh04",
-    "demo": "partners"
+    "demo": "partners",
+    "anim": {
+      "src": "/assets/anim/home/connected.html",
+      "still": 12.5,
+      "label": "VOW animation: Every change, connected."
+    }
   },
   {
     "title": "Every interaction, personalized.",
     "text": "Tailored communications, access and experiences for each stakeholder across every journey.",
     "icon": "Message01",
-    "demo": "invite"
+    "demo": "invite",
+    "anim": {
+      "src": "/assets/anim/home/personalized.html",
+      "still": 18.2,
+      "label": "VOW animation: Every interaction, personalized."
+    }
   }
 ]
